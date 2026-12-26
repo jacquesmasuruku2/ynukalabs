@@ -62,6 +62,11 @@
     "treesPlanted": "Arbres plantés"
   },
   "home": {
+    "heroRotating": ["Afrique Centrale", "Éducation", "Incubation", "Communauté"],
+    "pills": ["Blockchain", "Web3", "Éducation", "Incubation", "Communauté", "Données", "Créativité", "Hackathons", "Ateliers"],
+    "scrollHint": "Découvrir la suite",
+    "connectCaption": "Appuie sur ce « petit » bouton pour rejoindre la communauté",
+    "connectLabel": "Rejoindre",
     "whatTitle": "Qu'est-ce que Ynuka Labs ?",
     "whatSubtitle": "Un centre d'innovation Web3 dédié au développement de l'infrastructure blockchain et des talents en Afrique Centrale.",
     "whatDesc": "Nous croyons que les technologies décentralisées peuvent transformer les communautés. À travers des ateliers, des hackathons et l'incubation de projets, nous créons un écosystème vibrant où l'innovation prospère au pied du volcan Nyiragongo.",

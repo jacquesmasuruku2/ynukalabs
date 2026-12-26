@@ -1,0 +1,109 @@
+/* Animations « motion » : reveal flou, texte rotatif, bandeau, pastilles, CTA 3D.
+   Les états finaux valent `none` pour ne pas casser backdrop-filter / position: fixed. */
+
+@keyframes yn-blur-fade {
+  from { opacity: 0; filter: blur(8px); translate: 0 14px; }
+  to { opacity: 1; filter: none; translate: none; }
+}
+.yn-reveal { opacity: 0; }
+.yn-reveal[data-visible="true"] {
+  opacity: 1;
+  animation: yn-blur-fade 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--yn-delay, 0s) backwards;
+}
+
+/* Bandeau partenaires */
+@keyframes yn-marquee { to { transform: translateX(-50%); } }
+.yn-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.yn-marquee-track { display: flex; width: max-content; animation: yn-marquee 45s linear infinite; }
+.yn-marquee:hover .yn-marquee-track,
+.yn-marquee:focus-within .yn-marquee-track { animation-play-state: paused; }
+
+/* Photos inclinées et flottantes */
+@keyframes yn-float { 50% { translate: 0 -8px; } }
+.yn-float {
+  rotate: var(--yn-tilt, 0deg);
+  animation: yn-float var(--yn-float, 6s) ease-in-out infinite;
+  transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.yn-float:hover { rotate: 0deg; }
+
+/* Flèche d'invitation au scroll */
+@keyframes yn-nudge { 0%, 45%, 100% { translate: 0 0; } 22% { translate: 0 6px; } }
+.yn-nudge { animation: yn-nudge 2.6s ease-in-out infinite; }
+
+/* Reflet qui parcourt la bordure d'un bouton */
+@keyframes yn-shine { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+.yn-shine { position: relative; display: inline-flex; border-radius: 0.9rem; }
+.yn-shine::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(transparent 20%, #fff 32%, #ffb800 45%, #00e7df 55%, transparent 70%) 0 0 / 300% 300%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: yn-shine 5s linear infinite alternate;
+}
+
+/* Pastilles physiques */
+.yn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  padding: 0.5rem 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.55);
+  user-select: none;
+}
+.yn-pit[data-live="true"] .yn-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  will-change: transform;
+}
+.yn-pit[data-live="true"] .yn-pill:active { cursor: grabbing; }
+
+/* CTA 3D */
+.yn-connect {
+  display: block;
+  rotate: -3deg;
+  border-radius: 999px;
+  padding: 6px 6px 18px;
+  background: linear-gradient(#ffdf85, #d99a00);
+  box-shadow: 0 0 28px 2px rgb(255 184 0 / 0.45), 0 0 90px 20px rgb(255 184 0 / 0.22);
+  transition: box-shadow 0.4s ease, rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.yn-connect-face {
+  display: block;
+  border-radius: 999px;
+  padding: 0.2em 0.62em 0.28em;
+  font-size: clamp(2.6rem, 10.5vw, 6.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #ffe6a3;
+  background: linear-gradient(#1d4270, #0a1b33);
+  transition: translate 0.16s ease-out;
+}
+.yn-connect:hover { rotate: 0deg; box-shadow: 0 0 40px 6px rgb(255 184 0 / 0.6), 0 0 120px 34px rgb(255 184 0 / 0.32); }
+.yn-connect:hover .yn-connect-face { translate: 0 4px; }
+.yn-connect:active .yn-connect-face { translate: 0 12px; }
+.yn-connect:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .yn-reveal { opacity: 1; }
+  .yn-reveal[data-visible="true"], .yn-float, .yn-nudge, .yn-shine::after { animation: none; }
+  .yn-marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .yn-marquee-track > [aria-hidden="true"] { display: none; }
+}

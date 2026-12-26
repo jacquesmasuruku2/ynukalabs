@@ -1,14 +1,14 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, ArrowUpRight, Check, Users, Calendar, Rocket, Trees } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Blocks, Calendar, Check, Code2, Database, Globe2, GraduationCap, Handshake, Lightbulb, Palette, Rocket, Trees, Users } from "lucide-react";
 import ModernButton from "@/components/ui/ModernButton";
 import ModernSectionWrapper from "@/components/ui/ModernSectionWrapper";
 import Container from "@/components/ui/Container";
 import { useHeroAnimations } from "@/hooks/useHeroAnimations";
 import { useCountUp } from "@/hooks/useCountUp";
-import { fetchBlogPosts, fetchProjects, fetchHomeProjects } from "@/lib/api";
+import { fetchBlogPosts, fetchProjects, fetchHomeProjects, fetchPartners } from "@/lib/api";
 import { DEMO_PROJECTS, USE_DEMO_PROJECTS } from "@/data/demoProjects";
 import { cn, withTimeout, stripHtml } from "@/lib/utils";
 import UpcomingEventsCarousel from "@/components/UpcomingEventsCarousel";
@@ -18,7 +18,32 @@ import {
   loadMergedCarouselEvents,
   pickRecentPreview,
 } from "@/services/events/eventsCatalog";
+import { BlurFade } from "@/components/motion/BlurFade";
+import { RotatingText } from "@/components/motion/RotatingText";
+import { FallingPills, type Pill } from "@/components/motion/FallingPills";
+import { LogoMarquee, type MarqueeLogo } from "@/components/motion/LogoMarquee";
+import { ConnectCta } from "@/components/motion/ConnectCta";
 import "@/styles/AboutDesign.css";
+
+const FALLBACK_PARTNERS: MarqueeLogo[] = [
+  { name: "Apex Fusion", logo: "/partners/apex.png", url: "https://apexfusion.com/" },
+  { name: "Wada", logo: "/partners/wada.png", url: "https://wada.org/" },
+  { name: "Catalyst", logo: "/partners/Catalyst.jpg", url: "https://projectcatalyst.io/" },
+  { name: "Ekival", logo: "/partners/Ekival.png", url: "https://ekival.com/", dark: true },
+  { name: "ISDR-GL", logo: "/partners/partner1.png", url: "https://isdrgl.com" },
+];
+
+const PILL_STYLES: Omit<Pill, "label">[] = [
+  { icon: Blocks, bg: "#ffb800", fg: "#0f2847" },
+  { icon: Globe2, bg: "#c9d6ff", fg: "#23307a" },
+  { icon: GraduationCap, bg: "#a7f3e4", fg: "#0b5a50" },
+  { icon: Rocket, bg: "#ffd3c2", fg: "#8a2f10" },
+  { icon: Handshake, bg: "#e2d1ff", fg: "#55249b" },
+  { icon: Database, bg: "#bfe6ff", fg: "#0b4a75" },
+  { icon: Palette, bg: "#ffd0e0", fg: "#8c1c48" },
+  { icon: Code2, bg: "#d8f5a2", fg: "#3d5a06" },
+  { icon: Lightbulb, bg: "#ffe9a8", fg: "#6b4a00" },
+];
 
 
 interface Event {
@@ -121,6 +146,9 @@ const ImpactStatCard = ({
     </motion.article>
   );
 };
+
+const tilt = (deg: number, seconds: number) =>
+  ({ "--yn-tilt": `${deg}deg`, "--yn-float": `${seconds}s` }) as CSSProperties;
 
 const HomeStatCounter = ({ value, suffix }: { value: number; suffix: string }) => {
   const { count, elementRef } = useCountUp({
@@ -242,6 +270,37 @@ const Index = () => {
     const points = t("home.innovationPoints", { returnObjects: true });
     return Array.isArray(points) ? (points as string[]) : [];
   }, [t, i18n.language]);
+
+  const heroWords = useMemo(() => {
+    const words = t("home.heroRotating", { returnObjects: true });
+    return Array.isArray(words) ? (words as string[]) : [];
+  }, [t, i18n.language]);
+
+  const pills = useMemo<Pill[]>(() => {
+    const labels = t("home.pills", { returnObjects: true });
+    return Array.isArray(labels)
+      ? (labels as string[]).map((label, i) => ({ label, ...PILL_STYLES[i % PILL_STYLES.length] }))
+      : [];
+  }, [t, i18n.language]);
+
+  const [partnerLogos, setPartnerLogos] = useState<MarqueeLogo[]>(FALLBACK_PARTNERS);
+
+  useEffect(() => {
+    let cancelled = false;
+    withTimeout(fetchPartners(50))
+      .then((items) => {
+        const logos = items
+          .filter((p) => p.name && p.logo_url && p.website_url)
+          .map((p) => ({ name: p.name, logo: p.logo_url as string, url: p.website_url as string, dark: /ekival/i.test(p.name) }));
+        if (!cancelled && logos.length) setPartnerLogos(logos);
+      })
+      .catch(() => {
+        /* logos par défaut */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const homeMosaicImages = useMemo(
     () => [
@@ -632,7 +691,8 @@ const Index = () => {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="mb-8 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-6 py-2.5 text-[0.9rem] font-medium text-white/90 backdrop-blur-md shadow-sm"
             >
-              Hub d'Innovation Web3 : Afrique Centrale
+              <span className="mr-1.5">Hub d'Innovation Web3 :</span>
+              <RotatingText words={heroWords} />
             </motion.div>
 
             <h1
@@ -655,15 +715,17 @@ const Index = () => {
               ref={buttonsRef}
               className="flex flex-col sm:flex-row gap-5 justify-center w-full sm:w-auto"
             >
+              <span className="yn-shine">
               <ModernButton
                 variant="primary"
                 size="lg"
                 href="/about"
-                className="!bg-[#ffb800] !text-[#0a1128] font-bold shadow-[0_0_40px_-10px_rgba(255,184,0,0.5)] hover:shadow-[0_0_60px_-10px_rgba(255,184,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] px-8 py-4 h-auto rounded-xl text-[1.05rem]"
+                className="w-full !bg-[#ffb800] !text-[#0a1128] font-bold shadow-[0_0_40px_-10px_rgba(255,184,0,0.5)] hover:shadow-[0_0_60px_-10px_rgba(255,184,0,0.7)] transition-all duration-300 px-8 py-4 h-auto rounded-xl text-[1.05rem]"
               >
                 Découvrir Ynuka Labs
                 <ArrowRight className="ml-2 h-5 w-5" />
               </ModernButton>
+              </span>
 
               <ModernButton
                 variant="outline"
@@ -674,12 +736,20 @@ const Index = () => {
                 Rejoindre la communauté
               </ModernButton>
             </div>
+
+            <a
+              href="#a-propos"
+              aria-label={t("home.scrollHint")}
+              className="yn-nudge mt-14 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white/80 transition-colors hover:border-[#ffb800] hover:text-[#ffb800]"
+            >
+              <ArrowDown className="h-5 w-5" />
+            </a>
           </div>
         </Container>
       </section>
 
       {/* Section About Ynuka (Transparente sans fond) */}
-      <section className="py-10 md:py-16 relative z-10 text-white">
+      <section id="a-propos" className="py-10 md:py-16 relative z-10 text-white">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Colonne gauche : Grille d'images */}
@@ -687,7 +757,7 @@ const Index = () => {
               <div className="grid grid-cols-2 gap-4 lg:gap-6">
                 {/* Image 1 (verticale) + Box */}
                 <div className="flex flex-col gap-4 lg:gap-6">
-                  <div className="w-full h-[300px] lg:h-[400px] rounded-2xl overflow-hidden relative shadow-lg">
+                  <div className="yn-float w-full h-[300px] lg:h-[400px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(-3, 6)}>
                     <img
                       src="/assets-about/about.jpg"
                       alt="About Ynuka Labs"
@@ -701,14 +771,14 @@ const Index = () => {
                 </div>
                 {/* Images 2 et 3 (empilées) */}
                 <div className="flex flex-col gap-4 lg:gap-6 pt-8 lg:pt-12">
-                  <div className="w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg">
+                  <div className="yn-float w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(2.5, 7)}>
                     <img
                       src="/assets-about/vision-computer.jpg"
                       alt="Vision"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg">
+                  <div className="yn-float w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(-1.5, 6.5)}>
                     <img
                       src="/hero-bg.jpg"
                       alt="Team"
@@ -720,7 +790,7 @@ const Index = () => {
             </div>
 
             {/* Colonne droite : Texte */}
-            <div className="flex flex-col">
+            <BlurFade className="flex flex-col">
               <span className="text-[#ffb800] text-sm font-bold uppercase tracking-widest mb-4">
                 À propos de Ynuka Labs
               </span>
@@ -741,13 +811,14 @@ const Index = () => {
                   En savoir plus
                 </ModernButton>
               </div>
-            </div>
+            </BlurFade>
           </div>
         </Container>
       </section>
 
       {/* Section Réalisations en chiffres (Floating Pill Bar) */}
       <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 my-6">
+        <FallingPills pills={pills} className="h-[300px] md:h-[260px]" />
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -782,23 +853,33 @@ const Index = () => {
         </motion.div>
       </div>
 
+      {/* Partenaires */}
+      <section className="relative z-10 py-10 text-white md:py-14">
+        <Container>
+          <BlurFade>
+            <h2 className="mb-8 text-center font-display">{t("home.partnersTitle")}</h2>
+            <LogoMarquee logos={partnerLogos} />
+          </BlurFade>
+        </Container>
+      </section>
+
       {/* Section Solutions / Projets Phares */}
       <section className="py-10 md:py-16 relative z-10 text-white">
         <Container>
-          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+          <BlurFade className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
             <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] leading-tight font-extrabold mb-4 sm:mb-6">
               Des solutions pour la communauté
             </h2>
             <p className="text-white/80 text-base md:text-lg leading-relaxed">
               Découvrez nos projets phares qui offrent des réponses concrètes aux besoins de la communauté.
             </p>
-          </div>
+          </BlurFade>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {showcaseProjects.map((project) => (
+            {showcaseProjects.map((project, i) => (
+              <BlurFade key={project.id || project.slug} delay={(i % 3) * 0.1} className="h-full">
               <div
-                key={project.id || project.slug}
-                className="bg-[#0f2847]/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl flex flex-col group border border-white/10 transition-all hover:bg-[#0f2847] hover:border-white/25 hover:-translate-y-1"
+                className="h-full bg-[#0f2847]/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl flex flex-col group border border-white/10 transition-all hover:bg-[#0f2847] hover:border-white/25 hover:-translate-y-1"
               >
                 <Link to={`/projects/${project.slug}`} className="block h-56 overflow-hidden relative bg-slate-900">
                   <img
@@ -831,6 +912,7 @@ const Index = () => {
                   </div>
                 </div>
               </div>
+              </BlurFade>
             ))}
           </div>
 
@@ -1046,6 +1128,8 @@ const Index = () => {
           )}
         </motion.div>
       </ModernSectionWrapper>
+
+      <ConnectCta caption={t("home.connectCaption")} label={t("home.connectLabel")} to="/blockchains#community" />
     </div>
   );
 };

@@ -1,9 +1,11 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MessageCircle, Send, X } from "lucide-react";
 import { FacebookLogo } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import { socialLinks } from "@/data/socialLinks";
+import { ScrollDial } from "@/components/motion/ScrollDial";
 
 const transition = { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const };
 
@@ -11,6 +13,7 @@ const external = (href: string) => ({ href, target: "_blank", rel: "noopener nor
 
 export function BlockchainCommunityJourney() {
   const { t } = useTranslation();
+  const stepsRef = useRef<HTMLDivElement>(null);
   const telegram = socialLinks.find((item) => item.ariaLabel === "Telegram");
   const x = socialLinks.find((item) => item.ariaLabel === "X");
   const pageUrl = typeof window === "undefined" ? "https://ynukalabs.com" : window.location.origin;
@@ -109,7 +112,13 @@ export function BlockchainCommunityJourney() {
           </motion.div>
 
           {/* Right Column: Numbered Items cleanly spaced without divider line clutter */}
-          <div className="flex flex-col space-y-6 sm:space-y-7 lg:col-span-7">
+          <div className="lg:col-span-7 lg:grid lg:grid-cols-[6rem_1fr] lg:gap-4">
+            <div className="hidden lg:block">
+              <div className="sticky top-[calc(50vh-150px)]">
+                <ScrollDial labels={steps.map((step) => step.number)} listRef={stepsRef} />
+              </div>
+            </div>
+            <div ref={stepsRef} className="flex flex-col space-y-6 sm:space-y-7 lg:space-y-24 lg:py-24">
             {steps.map((step, index) => (
               <motion.article
                 key={step.number}
@@ -119,8 +128,8 @@ export function BlockchainCommunityJourney() {
                 transition={{ ...transition, delay: index * 0.08 }}
                 className="relative"
               >
-                <div className="grid grid-cols-[2.5rem_1fr] items-start gap-3 sm:gap-4">
-                  <span className="pt-0.5 font-mono text-sm font-semibold text-slate-500 sm:text-base">
+                <div className="grid grid-cols-[2.5rem_1fr] items-start gap-3 sm:gap-4 lg:block">
+                  <span className="pt-0.5 font-mono text-sm font-semibold text-slate-500 sm:text-base lg:hidden">
                     {step.number}
                   </span>
                   <div>
@@ -187,6 +196,7 @@ export function BlockchainCommunityJourney() {
                 </div>
               </motion.article>
             ))}
+            </div>
           </div>
         </div>
       </div>
