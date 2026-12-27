@@ -17,6 +17,9 @@
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
+  # Un fichier de code absent (ancien déploiement) doit répondre 404, pas la page HTML
+  RewriteRule ^assets/ - [R=404,L]
+
   # 3) Routes virtuelles React (/events, /projects, …) → SPA
   RewriteRule ^ index.html [L]
 </IfModule>
@@ -49,3 +52,25 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 
+
+# ============ CACHE ET COMPRESSION ============
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>
+<IfModule mod_headers.c>
+  # Les fichiers de /assets/ ont une empreinte dans leur nom : cache définitif.
+  <If "%{REQUEST_URI} =~ m#^/assets/.+\.(js|css|woff2|png|jpg)$#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # La page HTML, elle, doit toujours être revalidée.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml
+</IfModule>
