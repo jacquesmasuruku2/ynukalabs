@@ -294,12 +294,6 @@ const Footer = () => {
               <Link to="/confidentialite" className="hover:text-gold">{t("legal.privacyLink")}</Link>
               <Link to="/mentions-legales" className="hover:text-gold">{t("legal.noticeLink")}</Link>
             </nav>
-            <div className="flex items-center gap-2 text-sm text-ink/50 font-medium">
-              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink/5 border border-ink/10">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                System Operational
-              </span>
-            </div>
             <p className="text-sm text-ink/50 font-medium text-center md:text-right">
               {t("footer.developedBy")}{" "}
               <a
