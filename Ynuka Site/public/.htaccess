@@ -1,86 +1,35 @@
-# ============ VITE + REACT ROUTER SPA ROUTING ============
-# Redirige toutes les routes vers index.html pour que React Router les gère
+# Ynuka Labs — Public Website (racine public_html)
+# Copié automatiquement dans dist/ par « npm run build » (dossier public/).
 
 <IfModule mod_rewrite.c>
-    RewriteEngine On
-    
-    # Base path pour le SPA
-    RewriteBase /
-    
-    # Pass Authorization header to PHP (pour les appels API)
-    RewriteCond %{HTTP:Authorization} ^(.+)$
-    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-    
-    # Si le fichier demandé existe, le servir directement
-    RewriteCond %{REQUEST_FILENAME} -f
-    RewriteRule ^ - [QSA,L]
-    
-    # Si le dossier demandé existe, le servir directement
-    RewriteCond %{REQUEST_FILENAME} -d
-    RewriteRule ^ - [QSA,L]
-    
-    # Pour tous les autres chemins, rediriger vers index.html
-    # Cela permet à React Router de gérer le routing côté client
-    RewriteRule ^ index.html [QSA,L]
+  RewriteEngine On
+  RewriteBase /
+
+  # 1) Laisser intact le backend PHP sous /php/ (api.php, config.php, etc.)
+  RewriteRule ^php(/|$) - [L,NC]
+
+  # 2) Fichiers qui existent réellement (assets/, images, favicon…) : servis tels quels.
+  #    Volontairement PAS de test « -d » : public/ contient des dossiers projects/, team/,
+  #    about/… qui portent le nom d'une page. Avec « -d », ces pages répondaient 403.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # 3) Routes virtuelles React (/events, /projects, …) → SPA
+  RewriteRule ^ index.html [L]
 </IfModule>
 
-# ============ GZIP COMPRESSION ============
-<IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html
-    AddOutputFilterByType DEFLATE text/plain
-    AddOutputFilterByType DEFLATE text/xml
-    AddOutputFilterByType DEFLATE text/css
-    AddOutputFilterByType DEFLATE text/javascript
-    AddOutputFilterByType DEFLATE application/xml
-    AddOutputFilterByType DEFLATE application/xhtml+xml
-    AddOutputFilterByType DEFLATE application/rss+xml
-    AddOutputFilterByType DEFLATE application/javascript
-    AddOutputFilterByType DEFLATE application/x-javascript
-    AddOutputFilterByType DEFLATE application/json
+# Sans ceci, Apache redirige /projects vers /projects/ avant nos règles
+<IfModule mod_dir.c>
+  DirectorySlash Off
 </IfModule>
 
-# ============ CACHING HEADERS ============
-<IfModule mod_expires.c>
-    ExpiresActive On
-    
-    # Images
-    ExpiresByType image/jpeg "access plus 1 year"
-    ExpiresByType image/gif "access plus 1 year"
-    ExpiresByType image/png "access plus 1 year"
-    ExpiresByType image/svg+xml "access plus 1 year"
-    ExpiresByType image/webp "access plus 1 year"
-    
-    # CSS et JS bundled (long expiration - cache busting via hash)
-    ExpiresByType text/css "access plus 1 year"
-    ExpiresByType application/javascript "access plus 1 year"
-    ExpiresByType text/javascript "access plus 1 year"
-    
-    # HTML (short expiration - check for updates)
-    ExpiresByType text/html "access plus 1 hour"
-    
-    # Favicons
-    ExpiresByType image/x-icon "access plus 1 year"
-    
-    # Default
-    ExpiresDefault "access plus 2 days"
-</IfModule>
+# Page d'accueil par défaut
+DirectoryIndex index.html
 
-# ============ SECURITY HEADERS ============
-<IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "SAMEORIGIN"
-    Header always set X-XSS-Protection "1; mode=block"
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
-</IfModule>
+# Pas de listing de répertoires
+Options -Indexes
 
-# ============ MIME TYPES ============
-<IfModule mod_mime.c>
-    AddType application/javascript js
-    AddType application/json json
-    AddType image/svg+xml svg svgz
-    AddEncoding gzip svgz
-</IfModule>
-
+# (CORS « * » supprimée : l'API PHP gère elle-même ses origines autorisées)
 # ============ EN-TÊTES DE SÉCURITÉ ============
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "SAMEORIGIN"
@@ -96,3 +45,4 @@
 <FilesMatch "(^\.|\.(env|sql|md|log|sh|ps1|bak|zip)$|^(config|database|google-oauth)\.php$)">
   Require all denied
 </FilesMatch>
+
