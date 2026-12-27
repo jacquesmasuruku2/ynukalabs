@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { corsOptions, jsonCors } from '@/lib/cors';
 import { requireAdmin } from '@/lib/admin-session';
+import { findSpamReason, SPAM_MESSAGE } from '@/lib/anti-spam';
 
 export async function OPTIONS() {
   return corsOptions();
@@ -29,8 +30,17 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    const spam = findSpamReason(body, { short: ['name', 'email', 'phone', 'subject'], text: ['message'] });
+    if (spam) {
+      console.warn('Formulaire refusé (contact) :', spam);
+      return jsonCors({ error: SPAM_MESSAGE, code: 'SPAM' }, { status: 422 });
+    }
+
     if (!body.name || !body.email || !body.message) {
       return jsonCors({ error: 'name, email and message required' }, { status: 400 });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(body.email))) {
+      return jsonCors({ error: 'Adresse email invalide.' }, { status: 400 });
     }
 
     const subject =

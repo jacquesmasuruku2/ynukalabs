@@ -9,6 +9,7 @@ import {
   Check,
   Sparkles,
 } from "lucide-react";
+import { useFormGuard } from "@/hooks/useFormGuard";
 import { subscribeToNewsletter } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import {
@@ -23,6 +24,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState("all");
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
+  const { field: guardField, guard } = useFormGuard();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "sending" | "done" | "already" | "error">("idle");
 
@@ -98,7 +100,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
     if (!email || newsletterStatus === "sending") return;
     setNewsletterStatus("sending");
     try {
-      await subscribeToNewsletter("", email);
+      await subscribeToNewsletter("", email, undefined, guard());
       setNewsletterEmail("");
       setNewsletterStatus("done");
     } catch (err) {
@@ -311,6 +313,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
               </p>
 
               <form onSubmit={handleNewsletterSubmit} className="relative mt-4">
+                {guardField}
                 <input
                   type="email"
                   required

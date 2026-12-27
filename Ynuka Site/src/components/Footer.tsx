@@ -5,12 +5,14 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { socialLinks } from "@/data/socialLinks";
 import { strapiFetch } from "@/lib/strapi";
+import { useFormGuard } from "@/hooks/useFormGuard";
 import { subscribeToNewsletter } from "@/lib/api";
 
 const Footer = () => {
   const { t } = useTranslation();
   const [newsletterName, setNewsletterName] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
+  const { field: guardField, guard } = useFormGuard();
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -230,7 +232,7 @@ const Footer = () => {
 
                 setSubmitting(true);
                 try {
-                  await subscribeToNewsletter(newsletterName, newsletterEmail);
+                  await subscribeToNewsletter(newsletterName, newsletterEmail, undefined, guard());
                   toast({ title: t("home.subscribeSuccess") });
                   setNewsletterName("");
                   setNewsletterEmail("");
@@ -255,6 +257,7 @@ const Footer = () => {
                 }
               }}
             >
+              {guardField}
               <input
                 type="text"
                 value={newsletterName}

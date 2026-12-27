@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useFormGuard } from "@/hooks/useFormGuard";
 import { fetchPartners, submitPartnershipForm } from "@/lib/api";
 
 const fadeUp = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.6 } };
@@ -100,6 +101,7 @@ const Partners = () => {
     phone: "",
     partnershipType: "sponsorship",
   });
+  const { field: guardField, guard } = useFormGuard();
   const [submitting, setSubmitting] = useState(false);
 
   return (
@@ -204,7 +206,7 @@ const Partners = () => {
                           email: form.email,
                           phone: form.phone,
                           partnershipType: form.partnershipType,
-                        });
+                        }, guard());
                         toast({ title: "Demande envoyée avec succès." });
                         setShowForm(false);
                         setForm({
@@ -227,6 +229,7 @@ const Partners = () => {
                       }
                     }}
                   >
+                    {guardField}
                     <div>
                       <Label htmlFor="companyName">{t("partners.companyName")} <span className="text-red-500">*</span></Label>
                       <Input

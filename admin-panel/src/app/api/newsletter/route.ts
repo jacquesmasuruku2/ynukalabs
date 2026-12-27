@@ -5,6 +5,7 @@ import { requireAdmin } from '@/lib/admin-session';
 import {
   isKnownNewsletterInterest,
 } from '@/lib/newsletterInterests';
+import { findSpamReason, SPAM_MESSAGE } from '@/lib/anti-spam';
 
 async function sendConfirmationSafely(email: string, name?: string | null) {
   try {
@@ -51,6 +52,12 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    const spam = findSpamReason(body, { short: ['name', 'email'], text: [] });
+    if (spam) {
+      console.warn('Formulaire refusé (newsletter) :', spam);
+      return jsonCors({ error: SPAM_MESSAGE, code: 'SPAM' }, { status: 422 });
+    }
+
     const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
     const name = typeof body?.name === 'string' ? body.name.trim() : '';
     const interests = Array.isArray(body?.interests)

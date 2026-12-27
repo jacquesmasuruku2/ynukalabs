@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { Mail, MapPin, RefreshCw, Send, ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useFormGuard } from "@/hooks/useFormGuard";
 import { submitContactForm } from "@/lib/api";
 import { socialLinks } from "@/data/socialLinks";
 import ModernSectionWrapper from "@/components/ui/ModernSectionWrapper";
@@ -33,6 +34,7 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
     subject: resolvedInitialSubject,
     message: "",
   });
+  const { field: guardField, guard } = useFormGuard();
   const [submitting, setSubmitting] = useState(false);
   const [notRobot, setNotRobot] = useState(false);
   const [challenge, setChallenge] = useState(makeCaptchaChallenge);
@@ -85,7 +87,7 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
         phone: formData.phone,
         subject: formData.subject || t("contact.defaultSubject"),
         message: formData.message,
-      });
+      }, guard());
       toast({ title: t("contact.sent") });
       setFormData({
         name: "",
@@ -131,6 +133,7 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
 
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
             <form onSubmit={handleSubmit} className="flex h-full flex-col space-y-6">
+              {guardField}
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <input
                   type="text"
