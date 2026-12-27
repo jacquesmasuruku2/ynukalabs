@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { lazy, Suspense, type ReactElement } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
@@ -9,36 +9,38 @@ import { StrapiAuthProvider } from "@/hooks/useStrapiAuth";
 import { useStrapiAuth } from "@/hooks/useStrapiAuth";
 import Layout from "./components/Layout";
 import Index from "./pages/Index-final";
-import About from "./pages/About";
-import Events from "./pages/Events";
-import EventDetail from "./pages/EventDetail";
-import EventEspace from "./pages/EventEspace";
-import Projects from "./pages/Projects";
-import ProjectDetail from "./pages/ProjectDetail";
-import Resources from "./pages/Resources";
-import LearningCourseDetail from "./pages/LearningCourseDetail";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import Partners from "./pages/Partners";
-import Blockchains from "./pages/Blockchains";
-import Contact from "./pages/Contact";
-import Validators from "./pages/Validators";
-import Documentation from "./pages/Documentation";
-import Tools from "./pages/Tools";
-import Soutenir from "./pages/Soutenir";
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
-import LumaEvents from "./pages/LumaEvents";
-import Gallery from "./pages/Gallery";
-import GomaDrep from "./pages/GomaDrep";
-import Opportunities from "./pages/Opportunities";
-import OpportunityDetail from "./pages/OpportunityDetail";
-import Team from "./pages/Team";
-import TeamMemberDetail from "./pages/TeamMemberDetail";
-import Catalog from "./pages/Catalog";
-import AuthCallback from "./pages/AuthCallback";
-import NotFound from "./pages/NotFound";
 import Seo from "./components/Seo";
+
+// Chaque page est téléchargée à la demande ; seule l'accueil est dans le paquet initial.
+const About = lazy(() => import("./pages/About"));
+const Events = lazy(() => import("./pages/Events"));
+const EventDetail = lazy(() => import("./pages/EventDetail"));
+const EventEspace = lazy(() => import("./pages/EventEspace"));
+const Projects = lazy(() => import("./pages/Projects"));
+const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
+const Resources = lazy(() => import("./pages/Resources"));
+const LearningCourseDetail = lazy(() => import("./pages/LearningCourseDetail"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const Partners = lazy(() => import("./pages/Partners"));
+const Blockchains = lazy(() => import("./pages/Blockchains"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Validators = lazy(() => import("./pages/Validators"));
+const Documentation = lazy(() => import("./pages/Documentation"));
+const Tools = lazy(() => import("./pages/Tools"));
+const Soutenir = lazy(() => import("./pages/Soutenir"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const LumaEvents = lazy(() => import("./pages/LumaEvents"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const GomaDrep = lazy(() => import("./pages/GomaDrep"));
+const Opportunities = lazy(() => import("./pages/Opportunities"));
+const OpportunityDetail = lazy(() => import("./pages/OpportunityDetail"));
+const Team = lazy(() => import("./pages/Team"));
+const TeamMemberDetail = lazy(() => import("./pages/TeamMemberDetail"));
+const Catalog = lazy(() => import("./pages/Catalog"));
+const AuthCallback = lazy(() => import("./pages/AuthCallback"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -66,6 +68,7 @@ const App = () => (
         <StrapiAuthProvider>
           <Seo />
           <Layout>
+            <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/about" element={<About />} />
@@ -109,6 +112,7 @@ const App = () => (
               />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
           </Layout>
         </StrapiAuthProvider>
       </BrowserRouter>
