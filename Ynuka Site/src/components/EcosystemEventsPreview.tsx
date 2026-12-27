@@ -9,6 +9,7 @@ import {
   Check,
   Sparkles,
 } from "lucide-react";
+import { subscribeToNewsletter } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import {
   loadMergedCarouselEvents,
@@ -23,7 +24,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
   const [activeFilter, setActiveFilter] = useState("all");
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
   const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterDone, setNewsletterDone] = useState(false);
+  const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "sending" | "done" | "already" | "error">("idle");
 
   useEffect(() => {
     let cancelled = false;
@@ -91,14 +92,19 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
     });
   };
 
-  const handleNewsletterSubmit = (e: FormEvent) => {
+  const handleNewsletterSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setNewsletterDone(true);
-    setTimeout(() => {
+    const email = newsletterEmail.trim();
+    if (!email || newsletterStatus === "sending") return;
+    setNewsletterStatus("sending");
+    try {
+      await subscribeToNewsletter("", email);
       setNewsletterEmail("");
-      setNewsletterDone(false);
-    }, 4000);
+      setNewsletterStatus("done");
+    } catch (err) {
+      const status = (err as { status?: number }).status;
+      setNewsletterStatus(status === 409 ? "already" : "error");
+    }
   };
 
   const handleCardClick = (event: UnifiedCarouselEvent) => {
@@ -315,17 +321,22 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                 />
                 <button
                   type="submit"
+                  disabled={newsletterStatus === "sending"}
                   aria-label="S'inscrire à la newsletter"
                   className="absolute right-1 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#091b36] hover:bg-[#ffb800] transition-all hover:scale-105"
                 >
-                  {newsletterDone ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Send className="h-3 w-3" />}
+                  {newsletterStatus === "done" ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Send className="h-3 w-3" />}
                 </button>
               </form>
-              {newsletterDone && (
-                <p className="mt-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                  Inscription confirmée avec succès !
-                </p>
-              )}
+              <p aria-live="polite" className="mt-2 text-[11px] font-semibold empty:hidden">
+                {newsletterStatus === "done" && (
+                  <span className="text-emerald-700 dark:text-emerald-400">{t("home.subscribeSuccess")}</span>
+                )}
+                {newsletterStatus === "already" && t("home.alreadySubscribed")}
+                {newsletterStatus === "error" && (
+                  <span className="text-rose-700 dark:text-rose-400">{t("home.subscribeError")}</span>
+                )}
+              </p>
             </div>
 
             {/* Widget 3: Propose an Event / Call for Speakers (ADVERTISEMENT spot in reference) */}

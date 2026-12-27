@@ -62,6 +62,7 @@
     "treesPlanted": "Arbres plantés"
   },
   "home": {
+    "subscribeError": "L'inscription n'a pas fonctionné. Réessaie dans un instant.",
     "heroBadge": "Ynuka Labs · Hub d'Innovation Web3, Afrique Centrale",
     "heroTitle": "L'innovation Web3",
     "heroSubtitle": "Former la prochaine génération de builders blockchain en RDC à travers l'éducation, l'incubation et la communauté.",
