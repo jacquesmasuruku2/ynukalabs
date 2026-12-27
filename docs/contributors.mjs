@@ -23,17 +23,17 @@ const rows = people
     const y = top + i * row;
     const w = Math.max(4, Math.round((count / max) * bar));
     return `  <text x="${left - 16}" y="${y + 17}" text-anchor="end" fill="#fff">${escape(name)}</text>
-  <rect x="${left}" y="${y}" width="${w}" height="24" rx="4" fill="#ffb800"/>
-  <text x="${left + w + 10}" y="${y + 17}" fill="#c9c9d1" font-weight="600">${count}</text>`;
+  <rect x="${left}" y="${y}" width="${w}" height="24" rx="4" fill="#f5e650"/>
+  <text x="${left + w + 10}" y="${y + 17}" fill="#dbe5f8" font-weight="600">${count}</text>`;
   })
   .join("\n");
 
 writeFileSync(
   new URL("./contributors.svg", import.meta.url),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" role="img" aria-label="Commits per contributor: ${escape(people.map((p) => `${p.name} ${p.count}`).join(", "))}">
-  <rect width="${width}" height="${height}" rx="12" fill="#0b0b10"/>
+  <rect width="${width}" height="${height}" rx="12" fill="#0f2a5a"/>
   <text x="24" y="36" fill="#fff" font-size="18" font-weight="700">Commits per contributor</text>
-  <text x="24" y="58" fill="#a3a3ae" font-size="13">${total} commits, merges excluded, as of ${date}</text>
+  <text x="24" y="58" fill="#a9c4f7" font-size="13">${total} commits, merges excluded, as of ${date}</text>
 ${rows}
 </svg>
 `
