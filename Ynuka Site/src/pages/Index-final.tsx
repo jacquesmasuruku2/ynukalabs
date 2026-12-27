@@ -368,7 +368,7 @@ const Index = () => {
                 <div className="flex flex-col gap-4 lg:gap-6">
                   <div className="yn-float w-full h-[300px] lg:h-[400px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(-1.5, 7)}>
                     <img
-                      src="/assets-about/about.jpg"
+                      src="/about/about.jpg"
                       alt="About Ynuka Labs"
                       className="w-full h-full object-cover"
                     />
@@ -382,7 +382,7 @@ const Index = () => {
                 <div className="flex flex-col gap-4 lg:gap-6 pt-8 lg:pt-12">
                   <div className="yn-float w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(1.5, 8)}>
                     <img
-                      src="/assets-about/vision-computer.jpg"
+                      src="/about/vision-computer.jpg"
                       alt="Vision"
                       className="w-full h-full object-cover"
                     />

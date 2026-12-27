@@ -101,7 +101,7 @@ const About = () => {
         ? heroTeamMembers[0]
         : null;
   const missionImage = "/onboarding/onboarding-2.jpg";
-  const visionImage = "/assets-about/vision-computer.jpg";
+  const visionImage = "/about/vision-computer.jpg";
 
   useEffect(() => {
     const fetchTeam = async () => {

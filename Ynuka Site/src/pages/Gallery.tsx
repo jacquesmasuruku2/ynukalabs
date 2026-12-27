@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ZoomIn, X } from "lucide-react";
 import { fetchGalleryEvents, type GalleryImageItem } from "@/lib/api";
 
-const RESOURCES_GALLERY_BASE_PATH = "/assets-resources/gallery";
+const RESOURCES_GALLERY_BASE_PATH = "/resources/gallery";
 
 type FlatGalleryImage = {
   key: string;
