@@ -221,7 +221,7 @@ export function EventSlideCard({
               e.stopPropagation();
               setIsBookmarked((prev) => !prev);
             }}
-            aria-label="Sauvegarder l'événement"
+            aria-label={t("events.save")}
             className={cn(
               "absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full shadow-md backdrop-blur-sm transition-all duration-200 cursor-pointer",
               isBookmarked
@@ -260,16 +260,16 @@ export function EventSlideCard({
           {event.isLive ? (
             <span className="inline-flex items-center gap-1 font-bold text-rose-500 shrink-0">
               <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-ping" />
-              Live
+              {t("events.live")}
             </span>
           ) : event.isPast ? (
             <span className="text-ink/60 font-semibold shrink-0">
-              Terminé
+              {t("events.ended")}
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400 shrink-0">
               <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
-              Trending
+              {t("events.soon")}
             </span>
           )}
         </div>

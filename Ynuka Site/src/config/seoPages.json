@@ -1,0 +1,86 @@
+{
+  "/": {
+    "title": "Ynuka Labs | Web3, IA et innovation en RD Congo",
+    "description": "Ynuka Labs développe les compétences et les projets numériques en RD Congo grâce à la formation, la communauté, la blockchain, l’IA et la collaboration."
+  },
+  "/about": {
+    "title": "À propos de Ynuka Labs | Innovation numérique en RD Congo",
+    "description": "Découvrez la mission, la vision et l’équipe de Ynuka Labs pour développer l’innovation numérique en RD Congo."
+  },
+  "/projects": {
+    "title": "Projets Web3 et numériques | Ynuka Labs",
+    "description": "Explorez les projets Web3, blockchain et numériques portés par Ynuka Labs et sa communauté."
+  },
+  "/events": {
+    "title": "Événements et formations | Ynuka Labs",
+    "description": "Participez aux événements, rencontres et formations de Ynuka Labs autour du Web3 et de l’innovation."
+  },
+  "/opportunities": {
+    "title": "Opportunités | Ynuka Labs",
+    "description": "Découvrez les opportunités, programmes et appels à participation proposés par Ynuka Labs."
+  },
+  "/blog": {
+    "title": "Actualités et analyses Web3 | Ynuka Labs",
+    "description": "Lisez les actualités, analyses et ressources de Ynuka Labs sur le Web3, la blockchain et l’intelligence artificielle."
+  },
+  "/team": {
+    "title": "Équipe Ynuka Labs | Experts du numérique en RD Congo",
+    "description": "Rencontrez l’équipe de Ynuka Labs, engagée pour la formation et l’innovation numérique en RD Congo."
+  },
+  "/resources": {
+    "title": "Ressources numériques et Web3 | Ynuka Labs",
+    "description": "Accédez aux ressources et outils sélectionnés par Ynuka Labs pour apprendre et construire dans le numérique."
+  },
+  "/partners": {
+    "title": "Partenaires de Ynuka Labs | Innovation et collaboration",
+    "description": "Découvrez les partenaires qui contribuent aux projets et programmes d’innovation de Ynuka Labs."
+  },
+  "/blockchains": {
+    "title": "Blockchain et Web3 | Ynuka Labs",
+    "description": "Explorez les écosystèmes blockchain et les initiatives Web3 suivis par Ynuka Labs."
+  },
+  "/validators": {
+    "title": "Validation blockchain | Ynuka Labs",
+    "description": "Découvrez les activités de validation blockchain et les initiatives techniques de Ynuka Labs."
+  },
+  "/documentation": {
+    "title": "Documentation | Ynuka Labs",
+    "description": "Consultez la documentation et les guides techniques de Ynuka Labs."
+  },
+  "/tools": {
+    "title": "Outils numériques et Web3 | Ynuka Labs",
+    "description": "Utilisez les outils numériques et Web3 proposés par Ynuka Labs."
+  },
+  "/gallery": {
+    "title": "Galerie | Ynuka Labs",
+    "description": "Découvrez les images et moments forts des activités de Ynuka Labs."
+  },
+  "/goma-drep": {
+    "title": "Goma DRep | Ynuka Labs",
+    "description": "Découvrez l’initiative Goma DRep et la participation de Ynuka Labs à la gouvernance blockchain."
+  },
+  "/catalog": {
+    "title": "Catalogue | Ynuka Labs",
+    "description": "Explorez le catalogue des formations, services et ressources de Ynuka Labs."
+  },
+  "/luma-events": {
+    "title": "Événements Ynuka Labs | Luma",
+    "description": "Retrouvez les événements et rencontres de Ynuka Labs."
+  },
+  "/contact": {
+    "title": "Contact | Ynuka Labs",
+    "description": "Contactez Ynuka Labs pour parler de formation, de collaboration, de projets et d’innovation numérique."
+  },
+  "/confidentialite": {
+    "title": "Politique de confidentialité | Ynuka Labs",
+    "description": "Les données collectées par Ynuka Labs, leur usage, les services tiers et tes droits."
+  },
+  "/mentions-legales": {
+    "title": "Mentions légales | Ynuka Labs",
+    "description": "Éditeur, hébergement et conditions d’utilisation des contenus du site Ynuka Labs."
+  },
+  "/soutenir": {
+    "title": "Soutenir Ynuka Labs | Contribuer à l’innovation en RD Congo",
+    "description": "Soutenez les programmes de Ynuka Labs et contribuez au développement des compétences numériques en RD Congo."
+  }
+}

@@ -1,3 +1,4 @@
+import { PageMeta } from "@/components/Seo";
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -294,6 +295,7 @@ const OpportunityDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <PageMeta title={title} description={desc} image={opportunity?.cover_url} />
       {/* Hero Section */}
       <section className="py-16 hero-gradient">
         <div className="container mx-auto px-4">
@@ -324,7 +326,7 @@ const OpportunityDetail = () => {
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
-                {new Date(opportunity.created_at).toLocaleDateString('fr-FR', { 
+                {new Date(opportunity.created_at).toLocaleDateString(isFr ? 'fr-FR' : 'en-US', { 
                   day: 'numeric', 
                   month: 'long', 
                   year: 'numeric' 

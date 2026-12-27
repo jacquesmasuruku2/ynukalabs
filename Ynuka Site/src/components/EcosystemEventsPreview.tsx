@@ -5,111 +5,17 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   Bookmark,
-  Calendar,
-  MapPin,
   Send,
-  Radio,
   Check,
   Sparkles,
 } from "lucide-react";
+import { useFormGuard } from "@/hooks/useFormGuard";
+import { subscribeToNewsletter } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import {
   loadMergedCarouselEvents,
   type UnifiedCarouselEvent,
 } from "@/services/events/eventsCatalog";
-
-const FALLBACK_EVENTS: UnifiedCarouselEvent[] = [
-  {
-    id: "event-1",
-    title: "Introduction au Web3, Blockchain & Smart Contracts",
-    date: "18 Octobre 2026",
-    type: "Workshop",
-    location: "Goma Innovation Center",
-    time: "14:00 - 18:00",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop",
-    description: "Atelier pratique pour comprendre l'architecture décentralisée et coder son premier smart contract.",
-    fullDescription: "Atelier pratique pour comprendre l'architecture décentralisée et coder son premier smart contract.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2026-10-18",
-    source: "site",
-  },
-  {
-    id: "event-2",
-    title: "Hackathon Goma Web3 Build : Solutions Locales",
-    date: "08 Novembre 2026",
-    type: "Hackathon",
-    location: "Virunga Tech Park",
-    time: "09:00 - 20:00",
-    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop",
-    description: "48 heures pour concevoir des applications décentralisées au service de l'agriculture et de l'environnement.",
-    fullDescription: "48 heures pour concevoir des applications décentralisées au service de l'agriculture et de l'environnement.",
-    isPast: false,
-    isLive: true,
-    sortDate: "2026-11-08",
-    source: "site",
-  },
-  {
-    id: "event-3",
-    title: "Meetup Communauté Cardano & Ynuka Labs Hub",
-    date: "05 Décembre 2026",
-    type: "Meetup",
-    location: "Ynuka Labs, Goma",
-    time: "17:00 - 19:00",
-    image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&h=600&fit=crop",
-    description: "Échanges ouverts sur les actualités de la blockchain, la gouvernance participative et le networking.",
-    fullDescription: "Échanges ouverts sur les actualités de la blockchain, la gouvernance participative et le networking.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2026-12-05",
-    source: "site",
-  },
-  {
-    id: "event-4",
-    title: "Web3 Pitch Night : Présentation des Projets Incubés",
-    date: "15 Janvier 2027",
-    type: "Pitch",
-    location: "Kivu Tech Hub",
-    time: "18:00 - 21:00",
-    image: "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?w=800&h=600&fit=crop",
-    description: "Soirée de présentation devant un panel de mentors, investisseurs et partenaires de l'écosystème.",
-    fullDescription: "Soirée de présentation devant un panel de mentors, investisseurs et partenaires de l'écosystème.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2027-01-15",
-    source: "site",
-  },
-  {
-    id: "event-5",
-    title: "Masterclass Blockchain Basics & Sécurité Numérique",
-    date: "10 Février 2027",
-    type: "Workshop",
-    location: "Ynuka Labs, Goma",
-    time: "10:00 - 15:00",
-    image: "https://images.unsplash.com/photo-1639762681485-074b7f4ec8e5?w=800&h=600&fit=crop",
-    description: "Fondamentaux de la cryptographie, gestion des portefeuilles et sécurité des transactions on-chain.",
-    fullDescription: "Fondamentaux de la cryptographie, gestion des portefeuilles et sécurité des transactions on-chain.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2027-02-10",
-    source: "site",
-  },
-  {
-    id: "event-6",
-    title: "Atelier Agriculture Régénérative & Traçabilité Web3",
-    date: "02 Mars 2027",
-    type: "Web3",
-    location: "Hub Régional Goma",
-    time: "14:00 - 17:30",
-    image: "https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=800&h=600&fit=crop",
-    description: "Comment la blockchain révolutionne la chaîne de valeur agricole et la certification carbone en RDC.",
-    fullDescription: "Comment la blockchain révolutionne la chaîne de valeur agricole et la certification carbone en RDC.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2027-03-02",
-    source: "site",
-  },
-];
 
 export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: boolean }) => {
   const { t, i18n } = useTranslation();
@@ -118,8 +24,9 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState("all");
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
+  const { field: guardField, guard } = useFormGuard();
   const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterDone, setNewsletterDone] = useState(false);
+  const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "sending" | "done" | "already" | "error">("idle");
 
   useEffect(() => {
     let cancelled = false;
@@ -144,32 +51,20 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
     };
   }, [i18n.language, t]);
 
-  // Merge live items with fallback to ensure we always have 6 rich cards + sidebar
-  const allEvents = useMemo(() => {
-    if (items.length >= 6) return items;
-    const combined = [...items];
-    for (const fb of FALLBACK_EVENTS) {
-      if (!combined.some((ev) => ev.title.toLowerCase() === fb.title.toLowerCase())) {
-        combined.push(fb);
-      }
-    }
-    return combined;
-  }, [items]);
-
   const categories = useMemo(() => {
     return [
-      { id: "all", label: "All" },
-      { id: "workshop", label: "Ateliers" },
+      { id: "all", label: t("events.all") },
+      { id: "workshop", label: t("events.catWorkshops") },
       { id: "meetup", label: "Meetups" },
       { id: "web3", label: "Web3" },
       { id: "hackathon", label: "Hackathons" },
-      { id: "pitch", label: "Pitch & Conf" },
+      { id: "pitch", label: t("events.catPitch") },
     ];
-  }, []);
+  }, [t]);
 
   const filteredEvents = useMemo(() => {
-    if (activeFilter === "all") return allEvents;
-    return allEvents.filter((ev) => {
+    if (activeFilter === "all") return items;
+    return items.filter((ev) => {
       const typeStr = (ev.type || "").toLowerCase();
       const titleStr = ev.title.toLowerCase();
       if (activeFilter === "workshop") return typeStr.includes("workshop") || typeStr.includes("atelier");
@@ -179,15 +74,15 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
       if (activeFilter === "pitch") return typeStr.includes("pitch") || typeStr.includes("masterclass");
       return true;
     });
-  }, [allEvents, activeFilter]);
+  }, [items, activeFilter]);
 
   const mainSixEvents = useMemo(() => {
     return filteredEvents.slice(0, 6);
   }, [filteredEvents]);
 
   const trendingEvents = useMemo(() => {
-    return allEvents.slice(0, 5);
-  }, [allEvents]);
+    return items.slice(0, 5);
+  }, [items]);
 
   const toggleBookmark = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -199,18 +94,23 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
     });
   };
 
-  const handleNewsletterSubmit = (e: FormEvent) => {
+  const handleNewsletterSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setNewsletterDone(true);
-    setTimeout(() => {
+    const email = newsletterEmail.trim();
+    if (!email || newsletterStatus === "sending") return;
+    setNewsletterStatus("sending");
+    try {
+      await subscribeToNewsletter("", email, undefined, guard());
       setNewsletterEmail("");
-      setNewsletterDone(false);
-    }, 4000);
+      setNewsletterStatus("done");
+    } catch (err) {
+      const status = (err as { status?: number }).status;
+      setNewsletterStatus(status === 409 ? "already" : "error");
+    }
   };
 
   const handleCardClick = (event: UnifiedCarouselEvent) => {
-    if (event.id && !event.id.startsWith("preview-") && !event.id.startsWith("luma-") && !event.id.startsWith("event-")) {
+    if (event.id && !event.id.startsWith("luma-")) {
       navigate(`/events/${event.id}`);
     } else if (event.viewUrl) {
       window.open(event.viewUrl, "_blank", "noopener,noreferrer");
@@ -232,10 +132,10 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-ink/10 pb-5">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
-              Événements & Ateliers
+              {t("events.previewTitle")}
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-ink/60 font-medium">
-              Nos prochains rendez-vous de la communauté • Mis à jour régulièrement
+              {t("events.previewSubtitle")}
             </p>
           </div>
 
@@ -266,6 +166,11 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 items-start">
           {/* Left Column: 6 Cards in 2 rows x 3 cols */}
           <div className="lg:col-span-8">
+            {mainSixEvents.length === 0 && (
+              <p className="rounded-2xl border border-dashed border-ink/15 px-6 py-16 text-center text-sm text-ink/60">
+                {loading ? t("common.loading") : t("home.noEvents")}
+              </p>
+            )}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
               <AnimatePresence mode="popLayout">
                 {mainSixEvents.map((event, idx) => {
@@ -305,7 +210,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                           <button
                             type="button"
                             onClick={(e) => toggleBookmark(eventId, e)}
-                            aria-label="Sauvegarder l'événement"
+                            aria-label={t("events.save")}
                             className={cn(
                               "absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full shadow-md backdrop-blur-sm transition-all duration-200",
                               isBookmarked
@@ -335,16 +240,16 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                         {isLive ? (
                           <span className="inline-flex items-center gap-1 font-bold text-rose-500 shrink-0">
                             <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-ping" />
-                            Live
+                            {t("events.live")}
                           </span>
                         ) : isPast ? (
                           <span className="text-slate-500 shrink-0">
-                            Terminé
+                            {t("events.ended")}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400 shrink-0">
                             <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
-                            Trending
+                            {t("events.soon")}
                           </span>
                         )}
                       </div>
@@ -358,15 +263,12 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
           {/* Right Column: 3 Sidebar Modules */}
           <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-4">
             {/* Widget 1: Trending Now */}
+            {trendingEvents.length > 0 && (
             <div className="rounded-2xl border border-ink/10 bg-night-card/85 p-5 shadow-sm backdrop-blur-md">
               <div className="mb-4 flex items-center justify-between border-b border-ink/10 pb-3">
                 <h3 className="font-display text-sm font-bold text-ink tracking-tight">
-                  Trending Now
+                  {t("events.agenda")}
                 </h3>
-                <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-rose-700 dark:text-rose-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
-                  Live
-                </span>
               </div>
 
               <div className="space-y-3.5">
@@ -391,60 +293,67 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                 ))}
               </div>
             </div>
+            )}
 
             {/* Widget 2: Get the Daily Briefing */}
             <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-night to-night p-5 text-ink shadow-md">
               <div className="flex items-center gap-2 text-gold mb-2">
                 <Sparkles className="h-4 w-4" />
-                <span className="text-[10px] font-bold uppercase tracking-widest">Newsletter Hub</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest">{t("events.newsletterEyebrow")}</span>
               </div>
               <h3 className="font-display text-base font-bold tracking-tight text-ink">
-                Get the daily briefing
+                {t("events.newsletterTitle")}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-ink/80">
-                Top rendez-vous, résumés d'ateliers et annonces exclusives. Sans spam.
+                {t("events.newsletterText")}
               </p>
 
               <form onSubmit={handleNewsletterSubmit} className="relative mt-4">
+                {guardField}
                 <input
                   type="email"
                   required
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="votre@email.com"
+                  placeholder={t("footer.newsletterEmailPlaceholder")}
                   className="w-full rounded-full border border-ink/15 bg-ink/10 px-4 py-2.5 text-xs text-ink placeholder:text-ink/40 focus:border-[#ffb800] focus:outline-none focus:ring-1 focus:ring-[#ffb800] pr-10"
                 />
                 <button
                   type="submit"
-                  aria-label="S'inscrire à la newsletter"
+                  disabled={newsletterStatus === "sending"}
+                  aria-label={t("events.newsletterSubmit")}
                   className="absolute right-1 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#091b36] hover:bg-[#ffb800] transition-all hover:scale-105"
                 >
-                  {newsletterDone ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Send className="h-3 w-3" />}
+                  {newsletterStatus === "done" ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Send className="h-3 w-3" />}
                 </button>
               </form>
-              {newsletterDone && (
-                <p className="mt-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                  Inscription confirmée avec succès !
-                </p>
-              )}
+              <p aria-live="polite" className="mt-2 text-[11px] font-semibold empty:hidden">
+                {newsletterStatus === "done" && (
+                  <span className="text-emerald-700 dark:text-emerald-400">{t("home.subscribeSuccess")}</span>
+                )}
+                {newsletterStatus === "already" && t("home.alreadySubscribed")}
+                {newsletterStatus === "error" && (
+                  <span className="text-rose-700 dark:text-rose-400">{t("home.subscribeError")}</span>
+                )}
+              </p>
             </div>
 
             {/* Widget 3: Propose an Event / Call for Speakers (ADVERTISEMENT spot in reference) */}
             <div className="rounded-2xl border border-dashed border-ink/20 bg-ink/[0.03] p-5 text-center flex flex-col items-center justify-center min-h-[140px] hover:border-ink/35 transition-colors">
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60 mb-1">
-                COMMUNAUTÉ & HUB
+                {t("events.proposeEyebrow")}
               </span>
               <h4 className="font-display text-sm font-bold text-ink mb-1">
-                Un sujet ou atelier à partager ?
+                {t("events.proposeTitle")}
               </h4>
               <p className="text-xs text-ink/60 mb-3 max-w-[240px]">
-                Devenez speaker ou co-organisez un meetup avec Ynuka Labs.
+                {t("events.proposeText")}
               </p>
               <Link
                 to="/events#proposer-evenement"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-gold hover:text-ink transition-colors"
               >
-                <span>Proposer un événement</span>
+                <span>{t("events.navPropose")}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

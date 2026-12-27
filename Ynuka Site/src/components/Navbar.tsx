@@ -151,7 +151,7 @@ const Navbar = () => {
         { key: "blockchains", path: "/blockchains#blockchains" },
         { key: "validators", path: "/blockchains#validators" },
         { key: "events", path: "/blockchains#events" },
-        { key: "opportunity", path: "/blockchains#opportunities" },
+        { key: "opportunity", path: "/opportunities" },
         { key: "community", path: "/blockchains#community" },
       ],
     },
@@ -189,7 +189,7 @@ const Navbar = () => {
             { key: "blockchains", path: "/blockchains#blockchains" },
             { key: "validators", path: "/blockchains#validators" },
             { key: "events", path: "/blockchains#events" },
-            { key: "opportunity", path: "/blockchains#opportunities" },
+            { key: "opportunity", path: "/opportunities" },
             { key: "community", path: "/blockchains#community" },
           ];
         }
@@ -329,7 +329,7 @@ const Navbar = () => {
               { key: "blockchains", path: "/blockchains#blockchains" },
               { key: "validators", path: "/blockchains#validators" },
               { key: "events", path: "/blockchains#events" },
-              { key: "opportunity", path: "/blockchains#opportunities" },
+              { key: "opportunity", path: "/opportunities" },
               { key: "community", path: "/blockchains#community" },
             ],
           },

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -28,6 +29,7 @@ export default function EventExchangeSpace({
   eventTitle,
   registrationId,
 }: EventExchangeSpaceProps) {
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const [user, setUser] = useState<AuthUser | null>(authService.getUser());
   const [showAuth, setShowAuth] = useState(!authService.isAuthenticated());
@@ -51,7 +53,7 @@ export default function EventExchangeSpace({
       setNotifications(notifs);
     } catch (err) {
       toast({
-        title: "Impossible de charger l'espace d'échange",
+        title: t("exchange.loadError"),
         description: err instanceof Error ? err.message : undefined,
         variant: "destructive",
       });
@@ -85,7 +87,7 @@ export default function EventExchangeSpace({
       setMessages((prev) => [...prev, msg]);
       setDraft("");
     } catch {
-      toast({ title: "Envoi impossible", variant: "destructive" });
+      toast({ title: t("exchange.sendError"), variant: "destructive" });
     } finally {
       setSending(false);
     }
@@ -131,8 +133,8 @@ export default function EventExchangeSpace({
           setUser(u);
           setShowAuth(false);
         }}
-        title="Accédez à votre espace"
-        description="Connectez-vous avec Google pour échanger avec l'équipe Ynuka Labs au sujet de cet événement."
+        title={t("exchange.access")}
+        description={t("exchange.accessText")}
       />
 
       <header className="border-b border-[#0f2847]/15 bg-night-card text-ink">
@@ -141,9 +143,9 @@ export default function EventExchangeSpace({
             to={`/events/${eventId}`}
             className="mb-3 inline-flex items-center gap-1 text-sm text-ink/70 hover:text-gold"
           >
-            <ArrowLeft className="h-4 w-4" /> Retour à l'événement
+            <ArrowLeft className="h-4 w-4" /> {t("exchange.back")}
           </Link>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">Espace d'échange</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">{t("exchange.title")}</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight md:text-3xl">{eventTitle}</h1>
           <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-ink/10 px-3 py-1.5 text-sm">
             <CheckCircle2 className="h-4 w-4 text-gold" />
@@ -155,17 +157,17 @@ export default function EventExchangeSpace({
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_280px]">
         <section className="flex min-h-[28rem] flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-night-card">
           <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
-            <h2 className="font-semibold text-[#0f2847] dark:text-white">Discussion avec l'équipe</h2>
-            <p className="text-xs text-slate-500">Posez vos questions — nous vous répondons ici.</p>
+            <h2 className="font-semibold text-[#0f2847] dark:text-white">{t("exchange.chat")}</h2>
+            <p className="text-xs text-slate-500">{t("exchange.chatText")}</p>
           </div>
 
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
             {loading ? (
               <div className="flex h-40 items-center justify-center text-slate-500">
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Chargement…
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" /> {t("common.loading")}
               </div>
             ) : messages.length === 0 ? (
-              <p className="py-10 text-center text-sm text-slate-500">Aucun message pour le moment.</p>
+              <p className="py-10 text-center text-sm text-slate-500">{t("exchange.empty")}</p>
             ) : (
               messages.map((m) => {
                 const mine = m.senderType === "user";
@@ -197,7 +199,7 @@ export default function EventExchangeSpace({
                         }`}
                       >
                         <span>
-                          {new Date(m.createdAt).toLocaleString("fr-FR", {
+                          {new Date(m.createdAt).toLocaleString(i18n.language.startsWith("fr") ? "fr-FR" : "en-US", {
                             day: "numeric",
                             month: "short",
                             hour: "2-digit",
@@ -220,7 +222,7 @@ export default function EventExchangeSpace({
                 <Textarea
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Écrire un message à l'équipe…"
+                  placeholder={t("exchange.placeholder")}
                   rows={2}
                   className="min-h-[2.75rem] resize-none"
                 />
@@ -232,7 +234,7 @@ export default function EventExchangeSpace({
           ) : (
             <div className="border-t border-slate-200 p-4 text-center dark:border-slate-700">
               <Button variant="glow" onClick={() => setShowAuth(true)}>
-                Se connecter pour écrire
+                {t("exchange.signIn")}
               </Button>
             </div>
           )}
@@ -241,10 +243,10 @@ export default function EventExchangeSpace({
         <aside className="h-fit rounded-md border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-night-card">
           <div className="mb-3 flex items-center gap-2">
             <Bell className="h-4 w-4 text-gold" />
-            <h3 className="font-semibold text-[#0f2847] dark:text-white">Notifications</h3>
+            <h3 className="font-semibold text-[#0f2847] dark:text-white">{t("notifications.title")}</h3>
           </div>
           {notifications.length === 0 ? (
-            <p className="text-sm text-slate-500">Aucune notification pour l'instant.</p>
+            <p className="text-sm text-slate-500">{t("notifications.empty")}</p>
           ) : (
             <ul className="space-y-2">
               {notifications.slice(0, 8).map((n) => (

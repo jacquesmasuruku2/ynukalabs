@@ -86,7 +86,7 @@ const EventEspace = () => {
             : "Sign in to access your exchange space."}
         </p>
         <Button variant="glow" onClick={() => setShowAuth(true)}>
-          Continuer avec Google
+          {t("exchange.google")}
         </Button>
         <div className="mt-4">
           <Button variant="outline" asChild>

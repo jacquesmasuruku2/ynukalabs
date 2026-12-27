@@ -71,8 +71,7 @@ function OpportunityCard({
 }) {
   const img = opportunity.cover_url?.trim() ? opportunity.cover_url : FALLBACK_IMG;
   const to =
-    opportunity.href ||
-    (opportunity.id.startsWith("preview-") ? "/opportunities" : `/opportunities/${opportunity.id}`);
+    opportunity.href || `/opportunities/${opportunity.id}`;
 
   return (
     <article
@@ -189,75 +188,15 @@ const OpportunitiesSection = ({ showHeading = true }: OpportunitiesSectionProps)
   const getExcerpt = (p: Opportunity) =>
     stripHtml((isFr && p.excerpt_fr ? p.excerpt_fr : p.excerpt) || "");
 
-  const fallbacks: Opportunity[] = [
-    {
-      id: "preview-1",
-      title: t("opportunities.fallback1Title"),
-      title_fr: t("opportunities.fallback1Title"),
-      excerpt: t("opportunities.fallback1Excerpt"),
-      excerpt_fr: t("opportunities.fallback1Excerpt"),
-      category: t("opportunities.fallback1Category"),
-      content: null,
-      content_fr: null,
-      created_at: "2026-09-01T00:00:00",
-      cover_url: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop",
-      href: "/onboarding",
-    },
-    {
-      id: "preview-2",
-      title: t("opportunities.fallback2Title"),
-      title_fr: t("opportunities.fallback2Title"),
-      excerpt: t("opportunities.fallback2Excerpt"),
-      excerpt_fr: t("opportunities.fallback2Excerpt"),
-      category: t("opportunities.fallback2Category"),
-      content: null,
-      content_fr: null,
-      created_at: "2026-08-15T00:00:00",
-      cover_url: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop",
-      href: "/validators",
-    },
-    {
-      id: "preview-3",
-      title: t("opportunities.fallback3Title"),
-      title_fr: t("opportunities.fallback3Title"),
-      excerpt: t("opportunities.fallback3Excerpt"),
-      excerpt_fr: t("opportunities.fallback3Excerpt"),
-      category: t("opportunities.fallback3Category"),
-      content: null,
-      content_fr: null,
-      created_at: "2026-03-10T00:00:00",
-      cover_url: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&h=600&fit=crop",
-      deadline: "2026-04-30",
-      status: "closed",
-      href: "/opportunities",
-    },
-  ];
-
   const byNewest = (a: Opportunity, b: Opportunity) =>
     new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
   const live = opportunities.filter((item) => !isOpportunityPast(item)).sort(byNewest);
   const past = opportunities.filter((item) => isOpportunityPast(item)).sort(byNewest);
   const ranked = [...live, ...past];
-  const available = fallbacks.filter((item) => !ranked.some((opp) => opp.id === item.id));
-  const paddingPool: Opportunity[] = [];
-  if (showHeading) {
-    if (live.length === 0) {
-      paddingPool.push(...available.filter((item) => !isOpportunityPast(item)));
-    }
-    if (past.length === 0) {
-      paddingPool.push(...available.filter((item) => isOpportunityPast(item)));
-    }
-    paddingPool.push(...available.filter((item) => !paddingPool.includes(item)));
-  }
-  const padding = paddingPool.slice(0, Math.max(0, 3 - ranked.length));
-  const displayList = showHeading
-    ? [
-        ...live,
-        ...padding.filter((item) => !isOpportunityPast(item)),
-        ...past,
-        ...padding.filter((item) => isOpportunityPast(item)),
-      ].slice(0, 3)
-    : ranked;
+  const displayList = showHeading ? ranked.slice(0, 3) : ranked;
+
+  // Aperçu (accueil, écosystème) : rien à montrer, donc pas de section vide.
+  if (showHeading && displayList.length === 0) return null;
 
   const heading = showHeading ? (
     <motion.div

@@ -110,7 +110,7 @@ const Catalog = () => {
         <div className="container mx-auto px-4 space-y-16">
           {sections.length === 0 ? (
             <div className="text-center text-muted-foreground py-12">
-              <p>Aucune ressource disponible pour le moment.</p>
+              <p>{t("learning.noResource")}</p>
             </div>
           ) : (
             sections.map((section, si) => (

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ZoomIn, X } from "lucide-react";
 import { fetchGalleryEvents, type GalleryImageItem } from "@/lib/api";
 
-const RESOURCES_GALLERY_BASE_PATH = "/assets-resources/gallery";
+const RESOURCES_GALLERY_BASE_PATH = "/resources/gallery";
 
 type FlatGalleryImage = {
   key: string;
@@ -23,21 +23,21 @@ const Gallery = () => {
       ...Array.from({ length: 6 }).map((_, i) => ({
         key: `onboarding-${i}`,
         imageUrl: `${RESOURCES_GALLERY_BASE_PATH}/cardano-summit-2022/photo-${i + 1}.jpg`,
-        alt: `Formation Onboarding — photo ${i + 1}`,
-        title: "Formation Onboarding",
-        description: "Session de formation Web3 pour les nouveaux membres de la communauté.",
-        category: "Formation",
+        alt: `${t("gallery.onboardingTitle")}, photo ${i + 1}`,
+        title: t("gallery.onboardingTitle"),
+        description: t("gallery.onboardingText"),
+        category: t("gallery.training"),
       })),
       ...Array.from({ length: 6 }).map((_, i) => ({
         key: `hackathon-${i}`,
         imageUrl: `${RESOURCES_GALLERY_BASE_PATH}/cardano-africa-tech-summit/photo-${i + 1}.jpg`,
-        alt: `Hackathon & événement — photo ${i + 1}`,
-        title: "Hackathon & événement",
-        description: "Moments forts des hackathons et événements organisés avec la communauté.",
-        category: "Événement",
+        alt: `${t("gallery.hackathonTitle")}, photo ${i + 1}`,
+        title: t("gallery.hackathonTitle"),
+        description: t("gallery.hackathonText"),
+        category: t("gallery.event"),
       })),
     ],
-    []
+    [t]
   );
 
   const [galleryImages, setGalleryImages] = useState<FlatGalleryImage[]>(fallbackImages);

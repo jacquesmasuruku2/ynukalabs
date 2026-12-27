@@ -4,12 +4,10 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 import { fetchProjects } from "@/lib/api";
-import { DEMO_PROJECTS, USE_DEMO_PROJECTS } from "@/data/demoProjects";
 import { cn } from "@/lib/utils";
 
 const ALL_CATEGORY = "__all__";
-const FALLBACK_IMAGE = "/mission5.jpg";
-const NAV_CATEGORIES = ["Education", "Environnement", "Blockchain"] as const;
+const FALLBACK_IMAGE = "/projects/mission5.jpg";
 /** Même largeur / paddings que la barre de menu */
 const PAGE_SHELL =
   "mx-auto w-full max-w-[1200px] px-4 sm:px-6 md:px-8 lg:px-10";
@@ -111,41 +109,15 @@ function ProjectCard({
 }
 
 const Projects = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const catFromUrl = searchParams.get("cat")?.trim() || "";
 
   const [activeCategory, setActiveCategory] = useState(catFromUrl || ALL_CATEGORY);
   const [searchQuery, setSearchQuery] = useState("");
-  const [apiProjects, setApiProjects] = useState<ProjectShowcase[]>([]);
+  const [projects, setProjects] = useState<ProjectShowcase[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
-
-  const demoProjects = useMemo((): ProjectShowcase[] => {
-    if (!USE_DEMO_PROJECTS) return [];
-    return DEMO_PROJECTS.map((demo) => ({
-      id: demo.id,
-      slug: demo.slug,
-      title: t(demo.titleKey),
-      category: demo.category,
-      shortPresentation: t(demo.descKey),
-      imageUrl: demo.imageUrl,
-      liveUrl: demo.liveUrl,
-      githubUrl: demo.githubUrl,
-    }));
-  }, [t, i18n.language]);
-
-  const projectShowcases = useMemo(() => {
-    if (!demoProjects.length) return apiProjects;
-
-    const apiTitles = new Set(apiProjects.map((p) => normalizeText(p.title)));
-    const apiSlugs = new Set(apiProjects.map((p) => p.slug));
-    const demosOnly = demoProjects.filter(
-      (demo) => !apiTitles.has(normalizeText(demo.title)) && !apiSlugs.has(demo.slug)
-    );
-
-    return [...apiProjects, ...demosOnly];
-  }, [apiProjects, demoProjects]);
 
   useEffect(() => {
     let cancelled = false;
@@ -153,11 +125,11 @@ const Projects = () => {
     const loadProjects = async () => {
       setLoadError(false);
       try {
-        const projects = await fetchProjects(100);
+        const rows = await fetchProjects(100);
         if (cancelled) return;
 
-        setApiProjects(
-          projects.map((project) => {
+        setProjects(
+          rows.map((project) => {
             const slug = (project.slug || "").trim() || slugify(project.title) || project.id;
             const liveUrl = project.live_url?.trim() || null;
             const repo = project.repository_url?.trim() || null;
@@ -178,7 +150,7 @@ const Projects = () => {
       } catch (error) {
         console.error("Failed to fetch projects:", error);
         if (!cancelled) {
-          setApiProjects([]);
+          setProjects([]);
           setLoadError(true);
         }
       } finally {
@@ -210,25 +182,20 @@ const Projects = () => {
 
   const categories = useMemo(() => {
     const fromData = Array.from(
-      new Set(projectShowcases.map((project) => project.category).filter(Boolean))
+      new Set(projects.map((project) => project.category).filter(Boolean))
     );
-    if (USE_DEMO_PROJECTS) {
-      NAV_CATEGORIES.forEach((cat) => {
-        if (!fromData.includes(cat)) fromData.push(cat);
-      });
-    }
     if (catFromUrl && !fromData.includes(catFromUrl)) {
       fromData.push(catFromUrl);
     }
     return fromData.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
-  }, [projectShowcases, catFromUrl]);
+  }, [projects, catFromUrl]);
 
   const filteredProjects = useMemo(() => {
     const normalizedQuery = normalizeText(searchQuery);
     const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
     const activeNorm = normalizeText(activeCategory);
 
-    return projectShowcases.filter((project) => {
+    return projects.filter((project) => {
       const categoryOk =
         activeCategory === ALL_CATEGORY ||
         normalizeText(project.category) === activeNorm;
@@ -241,7 +208,7 @@ const Projects = () => {
 
       return queryTokens.every((token) => searchCorpus.includes(token));
     });
-  }, [activeCategory, searchQuery, projectShowcases]);
+  }, [activeCategory, searchQuery, projects]);
 
   const emptyMessage = loadError
     ? t("projects.loadError", {
@@ -387,7 +354,7 @@ const Projects = () => {
                         )}
                         aria-hidden="true"
                       />
-                      <span>{pill.label}</span>
+                      <span>{t(`projects.topic-${pill.id}`)}</span>
                     </button>
                   );
                 })}
@@ -415,12 +382,12 @@ const Projects = () => {
                     />
                   </div>
                   <div className="inline-flex self-end rounded-xl border border-ink/15 bg-ink/5 p-1 text-xs font-semibold text-[#0f2847] shadow-sm sm:self-auto dark:border-white/15 dark:bg-white/5 dark:text-white">
-                    <span className="rounded-lg bg-ink/10 px-3 py-1.5 text-gold">▦ Grille</span>
-                    <span className="px-3 py-1.5 text-ink/60">☰ Liste</span>
+                    <span className="rounded-lg bg-ink/10 px-3 py-1.5 text-gold">▦ {t("projects.grid")}</span>
+                    <span className="px-3 py-1.5 text-ink/60">☰ {t("projects.list")}</span>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span className="mr-1 text-xs font-semibold text-ink/60">Filtres :</span>
+                  <span className="mr-1 text-xs font-semibold text-ink/60">{t("projects.filters")}</span>
                   <button type="button" onClick={() => selectCategory(ALL_CATEGORY)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === ALL_CATEGORY ? "border-[#ffb800] text-gold" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
                     {t("projects.all")}
                   </button>
@@ -429,8 +396,8 @@ const Projects = () => {
                       {category}
                     </button>
                   ))}
-                  <button type="button" onClick={() => { setSearchQuery(""); selectCategory(ALL_CATEGORY); }} className="px-2 py-2 text-xs font-medium text-gold">Réinitialiser</button>
-                  <span className="ml-auto py-2 text-xs text-ink/60">{filteredProjects.length} projet{filteredProjects.length > 1 ? "s" : ""} trouvé{filteredProjects.length > 1 ? "s" : ""}</span>
+                  <button type="button" onClick={() => { setSearchQuery(""); selectCategory(ALL_CATEGORY); }} className="px-2 py-2 text-xs font-medium text-gold">{t("projects.reset")}</button>
+                  <span className="ml-auto py-2 text-xs text-ink/60">{t("projects.found", { count: filteredProjects.length })}</span>
                 </div>
               </div>
 
@@ -474,15 +441,15 @@ const Projects = () => {
             <aside className="space-y-4 xl:sticky xl:top-24">
               <div className="rounded-2xl border border-[#ffb800]/45 p-5 text-ink">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffb800] text-base text-[#0f2847]">ϟ</span>
-                <h2 className="mt-3 font-display !text-lg font-bold">Vous avez un projet ?</h2>
-                <p className="mt-2 text-xs leading-relaxed text-ink/60">Nous sommes là pour vous accompagner et créer des solutions utiles pour votre communauté.</p>
-                <Link to="/about#services" className="mt-5 block rounded-full bg-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">Découvrir nos services</Link>
+                <h2 className="mt-3 font-display !text-lg font-bold">{t("projects.ctaTitle")}</h2>
+                <p className="mt-2 text-xs leading-relaxed text-ink/60">{t("projects.ctaText")}</p>
+                <Link to="/about#services" className="mt-5 block rounded-full bg-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">{t("projects.ctaServices")}</Link>
               </div>
               <div className="rounded-2xl border border-[#ffb800]/20 p-5 text-ink">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#ffb800]/20 text-sm text-gold">♧</span>
-                <h2 className="mt-3 font-display !text-lg font-bold">Parlez à nos experts</h2>
-                <p className="mt-2 text-xs leading-relaxed text-ink/60">Laissez-nous un message pour prendre rendez-vous avec nous.</p>
-                <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-gold">Prendre rendez-vous</Link>
+                <h2 className="mt-3 font-display !text-lg font-bold">{t("projects.ctaExperts")}</h2>
+                <p className="mt-2 text-xs leading-relaxed text-ink/60">{t("projects.ctaExpertsText")}</p>
+                <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-gold">{t("projects.ctaBook")}</Link>
               </div>
             </aside>
           </div>

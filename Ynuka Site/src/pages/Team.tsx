@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -23,6 +24,7 @@ const LinkedinIcon = ({ className }: { className?: string }) => (
 );
 
 const Team = () => {
+  const { t } = useTranslation();
   const [team, setTeam] = useState<TeamMember[]>(() => mergeTeamMembers(teamMembers, []));
 
   useEffect(() => {
@@ -51,7 +53,7 @@ const Team = () => {
             className="section-header"
           >
             <h2 className="section-title">
-              Notre <span style={{ color: "var(--accent-logo-blue)" }}>Équipe</span>
+              {t("team.titleOur")} <span style={{ color: "var(--accent-logo-blue)" }}>{t("team.titleTeam")}</span>
             </h2>
           </motion.div>
 

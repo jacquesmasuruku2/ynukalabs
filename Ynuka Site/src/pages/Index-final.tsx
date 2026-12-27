@@ -2,17 +2,15 @@ import { useState, useEffect, useMemo, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowDown, ArrowRight, ArrowUpRight, Blocks, Calendar, Check, Code2, Database, Globe2, GraduationCap, Handshake, Lightbulb, Palette, Rocket, Trees, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Blocks, Code2, Database, Globe2, GraduationCap, Handshake, Lightbulb, Palette, Rocket } from "lucide-react";
 import ModernButton from "@/components/ui/ModernButton";
 import ModernSectionWrapper from "@/components/ui/ModernSectionWrapper";
 import Container from "@/components/ui/Container";
 import { useCountUp } from "@/hooks/useCountUp";
-import { fetchBlogPosts, fetchProjects, fetchHomeProjects, fetchPartners } from "@/lib/api";
-import { DEMO_PROJECTS, USE_DEMO_PROJECTS } from "@/data/demoProjects";
+import { fetchBlogPosts, fetchProjects, fetchPartners } from "@/lib/api";
 import { cn, withTimeout, stripHtml } from "@/lib/utils";
 import UpcomingEventsCarousel from "@/components/UpcomingEventsCarousel";
 import OpportunitiesSection from "@/components/OpportunitiesSection";
-import ContactSection from "@/components/ContactSection";
 import {
   loadMergedCarouselEvents,
   pickRecentPreview,
@@ -22,6 +20,7 @@ import { RotatingText } from "@/components/motion/RotatingText";
 import { FallingPills, type Pill } from "@/components/motion/FallingPills";
 import { LogoMarquee, type MarqueeLogo } from "@/components/motion/LogoMarquee";
 import { HeroFinder } from "@/components/motion/HeroFinder";
+import { HeroVideo } from "@/components/motion/HeroVideo";
 import { ConnectCta } from "@/components/motion/ConnectCta";
 import { EcosystemGalaxy } from "@/components/motion/EcosystemGalaxy";
 import { TiltOnScroll } from "@/components/motion/TiltOnScroll";
@@ -84,76 +83,11 @@ interface HomeBlogPost {
 const BLOG_FALLBACK_IMG =
   "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&h=800&fit=crop";
 
-type ImpactStatCardProps = {
-  value: number;
-  suffix: string;
-  label: string;
-  points?: string[];
-  delay?: number;
-  locale: string;
-};
-
-const ImpactStatCard = ({
-  value,
-  suffix,
-  label,
-  points,
-  delay = 0,
-  locale,
-}: ImpactStatCardProps) => {
-  const { count, elementRef } = useCountUp({
-    end: value,
-    duration: 2200,
-    startOnView: true,
-  });
-  const isWide = Boolean(points?.length);
-  const formatted = count.toLocaleString(locale.startsWith("fr") ? "fr-FR" : "en-US");
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      viewport={{ once: true, margin: "-40px" }}
-      aria-label={`${formatted}${suffix} ${label}`}
-      className="h-full"
-    >
-      <div
-        style={{ animationDelay: `${0.4 + delay}s` }}
-        className={cn(
-          "impact-card h-full rounded-card border border-ink/20 bg-ink/[0.04] px-6 py-6 md:px-7 md:py-7",
-          isWide
-            ? "flex flex-col justify-center gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-            : "flex flex-col justify-center"
-        )}
-      >
-        <div ref={elementRef} className="min-w-0">
-          <p className="font-display text-[2rem] font-bold leading-none tracking-tight text-ink tabular-nums md:text-[2.35rem]">
-            {formatted}
-            <span>{suffix}</span>
-          </p>
-          <p className="typo-support mt-2.5 max-w-[18ch] text-pretty leading-snug text-ink/75">
-            {label}
-          </p>
-        </div>
-        {isWide ? (
-          <ul className="flex min-w-0 flex-col gap-1.5 border-ink/15 sm:border-l sm:pl-6">
-            {points!.map((point) => (
-              <li key={point} className="typo-support leading-snug text-ink/90">
-                {point}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-    </motion.article>
-  );
-};
-
 const tilt = (deg: number, seconds: number) =>
   ({ "--yn-tilt": `${deg}deg`, "--yn-float": `${seconds}s` }) as CSSProperties;
 
 const HomeStatCounter = ({ value, suffix }: { value: number; suffix: string }) => {
+  const { i18n } = useTranslation();
   const { count, elementRef } = useCountUp({
     end: value,
     duration: 4800,
@@ -162,116 +96,15 @@ const HomeStatCounter = ({ value, suffix }: { value: number; suffix: string }) =
 
   return (
     <div ref={elementRef} className="yn-figure gradient-text tabular-nums" aria-label={`${value}${suffix}`}>
-      {count.toLocaleString("fr-FR")}{suffix}
+      {count.toLocaleString(i18n.language.startsWith("fr") ? "fr-FR" : "en-US")}{suffix}
     </div>
   );
 };
-
-type HomeProject = {
-  name: string;
-  category: string;
-  description: string;
-  tags: string[];
-  logoUrl?: string | null;
-  href?: string;
-};
-
-const TAG_STOPWORDS = new Set([
-  "de", "la", "le", "les", "et", "pour", "du", "des", "aux", "au", "en", "un", "une",
-  "the", "of", "and", "a", "an", "for", "to", "in",
-]);
-
-function tagsFromText(...parts: Array<string | string[] | null | undefined>) {
-  const collected: string[] = [];
-  parts.forEach((part) => {
-    if (!part) return;
-    const values = Array.isArray(part) ? part : String(part).split(/[,|;/]+|\s+/);
-    values.forEach((value) => {
-      const tag = value.trim();
-      if (tag.length < 2) return;
-      if (TAG_STOPWORDS.has(tag.toLowerCase())) return;
-      if (collected.some((item) => item.toLowerCase() === tag.toLowerCase())) return;
-      collected.push(tag);
-    });
-  });
-  return collected.slice(0, 4);
-}
-
-function HomeProjectCard({ project, delay }: { project: HomeProject; delay: number }) {
-  const inner = (
-    <>
-      <div className="flex items-start justify-between gap-4 mb-2">
-        {project.logoUrl ? (
-          <img
-            src={project.logoUrl}
-            alt=""
-            className="h-12 max-w-[160px] object-contain object-left transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <span className="font-display text-[1.8rem] font-bold leading-none tracking-tight text-[#0f2847] dark:text-white transition-colors group-hover:text-gold">
-            {project.name}
-          </span>
-        )}
-        <span className="shrink-0 pt-1 text-sm font-bold uppercase tracking-wider text-gold">
-          {project.category}
-        </span>
-      </div>
-      <p className="mt-4 flex-1 text-base leading-relaxed text-slate-600 dark:text-white/70">
-        {project.description}
-      </p>
-      {project.tags.length ? (
-        <div className="mt-8 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-white/80"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      ) : null}
-    </>
-  );
-
-  const cardClass =
-    "group flex h-full min-h-[240px] flex-col rounded-[1.5rem] border border-slate-200/80 bg-white px-8 py-8 transition-all duration-300 hover:shadow-[0_20px_40px_-15px_rgba(15,40,71,0.08)] hover:-translate-y-1 dark:border-white/10 dark:bg-night-card/40 dark:hover:bg-night-card/70 dark:hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]";
-  const isExternal = Boolean(project.href && /^https?:\/\//i.test(project.href));
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay }}
-      viewport={{ once: true }}
-      className="h-full"
-    >
-      {project.href ? (
-        isExternal ? (
-          <a href={project.href} target="_blank" rel="noopener noreferrer" className={cardClass}>
-            {inner}
-          </a>
-        ) : (
-          <Link to={project.href} className={cardClass}>
-            {inner}
-          </Link>
-        )
-      ) : (
-        <div className={cardClass}>{inner}</div>
-      )}
-    </motion.article>
-  );
-}
 
 const Index = () => {
   const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const innovationPoints = useMemo(() => {
-    const points = t("home.innovationPoints", { returnObjects: true });
-    return Array.isArray(points) ? (points as string[]) : [];
-  }, [t, i18n.language]);
-
   const heroWords = useMemo(() => {
     const words = t("home.heroRotating", { returnObjects: true });
     return Array.isArray(words) ? (words as string[]) : [];
@@ -302,16 +135,6 @@ const Index = () => {
       cancelled = true;
     };
   }, []);
-
-  const homeMosaicImages = useMemo(
-    () => [
-      "/onboarding/onboarding-1.jpg",
-      "/onboarding/onboarding-2.jpg",
-      "/onboarding/onboarding-3.jpg",
-      "/onboarding/onboarding-4.jpg",
-    ],
-    []
-  );
 
   const handleOpenModal = (event: Event) => {
     if (event.isPast) {
@@ -345,116 +168,14 @@ const Index = () => {
       navigate("/luma-events");
       return;
     }
-    if (event.id && !event.id.startsWith("preview-")) {
+    if (event.id) {
       navigate(`/events/${event.id}`);
       return;
     }
     navigate("/events");
   };
 
-  const fallbackEvents = useMemo<Event[]>(() => {
-    const locale = i18n.language === "fr" ? "fr-FR" : "en-US";
-    const formatDate = (iso: string) =>
-      new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
-    return [
-      {
-        id: "preview-1",
-        title: t("events.event1Title"),
-        date: formatDate("2026-10-18"),
-        type: t("events.workshop"),
-        location: "Goma Innovation Center",
-        time: "14:00 - 18:00",
-        image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop",
-        description: t("events.event1Desc"),
-        fullDescription: t("events.event1Desc"),
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2026-10-18",
-      },
-      {
-        id: "preview-2",
-        title: t("events.event2Title"),
-        date: formatDate("2026-11-08"),
-        type: t("events.hackathon"),
-        location: "Virunga Tech Park",
-        time: "09:00 - 20:00",
-        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop",
-        description: t("events.event2Desc"),
-        fullDescription: t("events.event2Desc"),
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2026-11-08",
-      },
-      {
-        id: "preview-3",
-        title: t("events.event3Title"),
-        date: formatDate("2026-12-05"),
-        type: t("events.meetup"),
-        location: "Ynuka Labs, Goma",
-        time: "17:00 - 19:00",
-        image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&h=600&fit=crop",
-        description: t("events.event3Desc"),
-        fullDescription: t("events.event3Desc"),
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2026-12-05",
-      },
-      {
-        id: "preview-4",
-        title: "Web3 Pitch Night",
-        date: formatDate("2027-01-15"),
-        type: "Pitch",
-        location: "Kivu Tech Hub",
-        time: "18:00 - 21:00",
-        image: "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?w=800&h=600&fit=crop",
-        description: "Une soirée dédiée aux startups Web3 pour présenter leurs projets devant un panel d'investisseurs locaux et internationaux.",
-        fullDescription: "Une soirée dédiée aux startups Web3 pour présenter leurs projets devant un panel d'investisseurs locaux et internationaux.",
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2027-01-15",
-      },
-      {
-        id: "preview-5",
-        title: "Masterclass Blockchain Basics",
-        date: formatDate("2027-02-10"),
-        type: "Masterclass",
-        location: "Ynuka Labs, Goma",
-        time: "10:00 - 15:00",
-        image: "https://images.unsplash.com/photo-1639762681485-074b7f4ec8e5?w=800&h=600&fit=crop",
-        description: "Apprenez les bases de la technologie blockchain et comment elle transforme les secteurs clés en Afrique.",
-        fullDescription: "Apprenez les bases de la technologie blockchain et comment elle transforme les secteurs clés en Afrique.",
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2027-02-10",
-      },
-    ];
-  }, [t, i18n.language]);
-
-  const impactLocale = i18n.language || "fr";
-  const projectPoints = useMemo(
-    () => [t("home.proj1Category"), t("home.proj2Category"), t("home.proj3Category")],
-    [t]
-  );
-  const memberPoints = useMemo(
-    () => [t("home.statsMemberBuilders"), t("home.statsMemberLearners"), t("home.statsMemberMentors")],
-    [t]
-  );
-  const treePoints = useMemo(
-    () => [t("home.statsSiteBweremana"), t("home.statsSiteShaha"), t("home.statsSiteMukwija")],
-    [t]
-  );
-  const eventPoints = useMemo(
-    () => [t("events.workshop"), t("events.hackathon"), t("events.meetup")],
-    [t]
-  );
-
   useEffect(() => {
-    setUpcomingEvents(fallbackEvents.slice(0, 4));
     const fetchUpcoming = async () => {
       try {
         const result = await withTimeout(
@@ -485,56 +206,13 @@ const Index = () => {
           timezone: event.timezone,
           sortDate: event.sortDate,
         }));
-        setUpcomingEvents(preview.length > 0 ? preview : fallbackEvents.slice(0, 4));
+        setUpcomingEvents(preview);
       } catch {
-        setUpcomingEvents(fallbackEvents.slice(0, 4));
+        setUpcomingEvents([]);
       }
     };
     void fetchUpcoming();
-  }, [i18n.language, fallbackEvents, t]);
-
-  const hardcodedProjects: HomeProject[] = useMemo(
-    () => [
-      {
-        name: t("home.proj1Name"),
-        category: t("home.proj1Category"),
-        description: t("home.proj1Desc"),
-        tags: tagsFromText(t("home.proj1Tags", { returnObjects: true }) as string[]),
-        href: "/projects",
-      },
-      {
-        name: t("home.proj2Name"),
-        category: t("home.proj2Category"),
-        description: t("home.proj2Desc"),
-        tags: tagsFromText(t("home.proj2Tags", { returnObjects: true }) as string[]),
-        href: "/projects",
-      },
-      {
-        name: t("home.proj3Name"),
-        category: t("home.proj3Category"),
-        description: t("home.proj3Desc"),
-        tags: tagsFromText(t("home.proj3Tags", { returnObjects: true }) as string[]),
-        href: "/projects",
-      },
-      {
-        name: t("home.proj4Name"),
-        category: t("home.proj4Category"),
-        description: t("home.proj4Desc"),
-        tags: tagsFromText(t("home.proj4Tags", { returnObjects: true }) as string[]),
-        href: "/projects",
-      },
-    ],
-    [t]
-  );
-
-  const [projectsList, setProjectsList] = useState<HomeProject[]>([]);
-  const [usedFallbackProjects, setUsedFallbackProjects] = useState(false);
-
-  useEffect(() => {
-    if (usedFallbackProjects) setProjectsList(hardcodedProjects.slice(0, 4));
-  }, [hardcodedProjects, usedFallbackProjects]);
-
-  const displayHomeProjects = projectsList.slice(0, 4);
+  }, [i18n.language, t]);
 
   const [latestBlogPosts, setLatestBlogPosts] = useState<HomeBlogPost[]>([]);
   const [blogPostsLoading, setBlogPostsLoading] = useState(true);
@@ -573,32 +251,6 @@ const Index = () => {
     fetchLatestBlog();
   }, []);
 
-  useEffect(() => {
-    const loadProjects = async () => {
-      try {
-        const items = await withTimeout(fetchHomeProjects(4));
-        const mapped: HomeProject[] = items.map((project) => {
-          const description = stripHtml(project.description);
-          return {
-            name: project.title,
-            category: project.category || t("home.projFallbackCategory"),
-            description,
-            tags: tagsFromText(project.tags, project.category, description),
-            logoUrl: project.featured_image,
-            href: `/projects/${project.slug}`,
-          };
-        });
-
-        setProjectsList(mapped);
-        setUsedFallbackProjects(false);
-      } catch {
-        setUsedFallbackProjects(true);
-      }
-    };
-
-    loadProjects();
-  }, [t]);
-
   const [apiProjects, setApiProjects] = useState<Awaited<ReturnType<typeof fetchProjects>>>([]);
 
   useEffect(() => {
@@ -620,51 +272,15 @@ const Index = () => {
   }, []);
 
   const showcaseProjects = useMemo(() => {
-    const demos = USE_DEMO_PROJECTS
-      ? DEMO_PROJECTS.map((demo) => ({
-          id: demo.id,
-          slug: demo.slug,
-          title: t(demo.titleKey),
-          category: demo.category,
-          shortPresentation: t(demo.descKey),
-          imageUrl: demo.imageUrl,
-          liveUrl: demo.liveUrl,
-        }))
-      : [];
-
-    if (!demos.length) {
-      return apiProjects.map((p) => ({
-        id: p.id,
-        slug: p.slug || p.id,
-        title: p.title,
-        category: p.category || 'Projet',
-        shortPresentation: stripHtml(p.description),
-        imageUrl: p.featured_image || '/projects/mission5.jpg',
-        liveUrl: p.live_url || null,
-      }));
-    }
-
-    const apiSlugs = new Set(apiProjects.map((p) => p.slug));
-    const apiTitles = new Set(apiProjects.map((p) => (p.title || '').toLowerCase().trim()));
-    const demosOnly = demos.filter(
-      (d) => !apiSlugs.has(d.slug) && !apiTitles.has(d.title.toLowerCase().trim())
-    );
-
-    const merged = [
-      ...apiProjects.map((p) => ({
-        id: p.id,
-        slug: p.slug || p.id,
-        title: p.title,
-        category: p.category || 'Projet',
-        shortPresentation: stripHtml(p.description),
-        imageUrl: p.featured_image || '/projects/mission5.jpg',
-        liveUrl: p.live_url || null,
-      })),
-      ...demosOnly,
-    ];
-
-    return merged.slice(0, 6);
-  }, [apiProjects, t, i18n.language]);
+    return apiProjects.slice(0, 6).map((p) => ({
+      id: p.id,
+      slug: p.slug || p.id,
+      title: p.title,
+      category: p.category || t("home.projFallbackCategory"),
+      shortPresentation: stripHtml(p.description),
+      imageUrl: p.featured_image || "/projects/mission5.jpg",
+    }));
+  }, [apiProjects, t]);
 
   return (
     <div className="relative min-h-screen text-foreground transition-colors duration-300">
@@ -673,13 +289,7 @@ const Index = () => {
         className="relative flex min-h-screen items-center overflow-hidden bg-night pb-14 pt-36 md:pt-40"
       >
         <div className="absolute inset-0 overflow-hidden">
-          <iframe
-            src="https://www.youtube.com/embed/3Lp9Zj2tSRo?autoplay=1&mute=1&loop=1&controls=0&playlist=3Lp9Zj2tSRo&showinfo=0&modestbranding=1&iv_load_policy=3&disablekb=1&rel=0&fs=0"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] min-h-full w-[177.78%] min-w-full max-w-none -translate-x-1/2 -translate-y-1/2 md:h-[150%] md:w-[200%] opacity-20 mix-blend-luminosity dark:opacity-35"
-            allow="autoplay; encrypted-media"
-            title="Ynuka Labs"
-            tabIndex={-1}
-          />
+          <HeroVideo />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgb(var(--night)/0.35),rgb(var(--night))_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-night" />
         </div>
@@ -754,21 +364,21 @@ const Index = () => {
                 <div className="flex flex-col gap-4 lg:gap-6">
                   <div className="yn-float w-full h-[300px] lg:h-[400px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(-1.5, 7)}>
                     <img
-                      src="/assets-about/about.jpg"
+                      src="/about/about.jpg"
                       alt="About Ynuka Labs"
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="yn-card p-6 flex flex-col items-center justify-center text-center shadow-lg">
                     <span className="text-4xl font-extrabold text-gold mb-1">5+</span>
-                    <span className="text-sm font-medium text-ink/80 uppercase tracking-widest">Années d'Expertise</span>
+                    <span className="text-sm font-medium text-ink/80 uppercase tracking-widest">{t("home.statYears")}</span>
                   </div>
                 </div>
                 {/* Images 2 et 3 (empilées) */}
                 <div className="flex flex-col gap-4 lg:gap-6 pt-8 lg:pt-12">
                   <div className="yn-float w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(1.5, 8)}>
                     <img
-                      src="/assets-about/vision-computer.jpg"
+                      src="/about/vision-computer.jpg"
                       alt="Vision"
                       className="w-full h-full object-cover"
                     />
@@ -787,14 +397,14 @@ const Index = () => {
             {/* Colonne droite : Texte */}
             <BlurFade className="flex flex-col">
               <span className="text-gold text-sm font-bold uppercase tracking-widest mb-4">
-                À propos de Ynuka Labs
+                {t("home.aboutEyebrow")}
               </span>
               <h2 className="font-display text-[clamp(1.8rem,4vw,2.5rem)] leading-tight font-extrabold mb-6">
-                Ynuka Labs imagine un avenir où la technologie devient un véritable{" "}
-                <span className="yn-gradient-text">moteur de transformation.</span>
+                {t("home.aboutTitle")}{" "}
+                <span className="yn-gradient-text">{t("home.aboutTitleHighlight")}</span>
               </h2>
               <p className="text-ink/80 text-lg leading-relaxed mb-8">
-                Nous réunissons innovation, Web3, données et créativité pour aider les organisations et les communautés à relever les défis de demain et à créer de nouvelles opportunités.
+                {t("home.aboutText")}
               </p>
 
               <div>
@@ -804,7 +414,7 @@ const Index = () => {
                   href="/about"
                   className="!bg-[#ffb800] !text-[#0a1128] font-bold shadow-[0_0_20px_-5px_rgba(255,184,0,0.4)] hover:!bg-[#ffb800]/90 transition-all rounded-full px-8 py-3 h-auto"
                 >
-                  En savoir plus
+                  {t("home.learnMore")}
                 </ModernButton>
               </div>
             </BlurFade>
@@ -827,10 +437,10 @@ const Index = () => {
           <i style={{ left: 0, top: "100%" }} />
           <i style={{ left: "100%", top: "100%" }} />
           {[
-            { value: 500, suffix: "+", label: "Membres de la communauté" },
-            { value: 30, suffix: "+", label: "Événements organisés" },
-            { value: 15, suffix: "+", label: "Projets incubés" },
-            { value: 10000, suffix: "+", label: "Arbres plantés" },
+            { value: 500, suffix: "+", label: t("home.statMembers") },
+            { value: 30, suffix: "+", label: t("home.statEvents") },
+            { value: 15, suffix: "+", label: t("home.statProjects") },
+            { value: 10000, suffix: "+", label: t("home.statTrees") },
           ].map((stat) => (
             <div key={stat.label} className="px-3 py-9 text-center md:py-12">
               <HomeStatCounter value={stat.value} suffix={stat.suffix} />
@@ -851,19 +461,27 @@ const Index = () => {
       </section>
 
       {/* Section Solutions / Projets Phares */}
+      {showcaseProjects.length > 0 && (
       <section className="overflow-x-clip relative z-10 py-16 text-ink md:py-24">
         <Container>
           <BlurFade className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
             <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] leading-tight font-extrabold mb-4 sm:mb-6">
-              Des solutions pour <span className="yn-gradient-text">la communauté</span>
+              {t("home.showcaseTitle")} <span className="yn-gradient-text">{t("home.showcaseHighlight")}</span>
             </h2>
             <p className="text-ink/80 text-base md:text-lg leading-relaxed">
-              Découvrez nos projets phares qui offrent des réponses concrètes aux besoins de la communauté.
+              {t("home.showcaseText")}
             </p>
           </BlurFade>
 
           <TiltOnScroll>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div
+            className={cn(
+              "mx-auto grid grid-cols-1 gap-6 lg:gap-8",
+              showcaseProjects.length === 1 && "max-w-md",
+              showcaseProjects.length === 2 && "max-w-4xl md:grid-cols-2",
+              showcaseProjects.length > 2 && "md:grid-cols-2 lg:grid-cols-3",
+            )}
+          >
             {showcaseProjects.map((project, i) => (
               <BlurFade key={project.id || project.slug} delay={(i % 3) * 0.1} className="h-full">
               <div
@@ -896,7 +514,7 @@ const Index = () => {
                       to={`/projects/${project.slug}`}
                       className="w-full py-2.5 rounded-xl bg-ink/5 hover:bg-ink/10 border border-ink/10 text-ink text-[0.8rem] font-bold transition-all flex items-center justify-center gap-2 group-hover:bg-[#ffb800] group-hover:text-[#0f2847] group-hover:border-[#ffb800]"
                     >
-                      Voir le projet <ArrowRight className="w-4 h-4" />
+                      {t("home.showcaseOpen")} <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>
@@ -912,16 +530,18 @@ const Index = () => {
               href="/projects"
               className="rounded-full bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
             >
-              Découvrir tous les projets
+              {t("home.showcaseAll")}
               <ArrowRight className="ml-2 h-4 w-4" />
             </ModernButton>
           </div>
         </Container>
       </section>
+      )}
 
       <EcosystemGalaxy />
 
       {/* Events — compact editorial carousel */}
+      {upcomingEvents.length > 0 && (
       <ModernSectionWrapper className="py-10 md:py-14">
         <div id="upcoming-events" className="relative">
           <motion.div
@@ -940,9 +560,6 @@ const Index = () => {
             </div>
 
             <UpcomingEventsCarousel events={upcomingEvents} onRegister={handleOpenModal} />
-            {upcomingEvents.length === 0 && (
-              <p className="text-center text-muted-foreground">{t("home.noEvents")}</p>
-            )}
 
             <div className="mt-8 text-center">
               <ModernButton
@@ -957,6 +574,7 @@ const Index = () => {
           </motion.div>
         </div>
       </ModernSectionWrapper>
+      )}
 
       {/* Opportunities from the published database content */}
       <OpportunitiesSection />
@@ -971,13 +589,13 @@ const Index = () => {
         >
           <div className="mb-10 border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <span className="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">Research & Insights</span>
+              <span className="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">{t("home.blogEyebrow")}</span>
               <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold uppercase tracking-tight text-[#0f2847] dark:text-white leading-[1.1]">
-                Ideas that <br /><span className="yn-gradient-text">Move Forward.</span>
+                {t("home.blogTitle")} <br /><span className="yn-gradient-text">{t("home.blogTitleHighlight")}</span>
               </h2>
             </div>
             <ModernButton href="/blog" variant="outline" className="hidden md:flex rounded-full px-6 py-2 border-slate-300 dark:border-white/20 text-[#0f2847] dark:text-white font-semibold">
-              View all publications <ArrowUpRight className="ml-2 h-4 w-4" />
+              {t("home.blogAll")} <ArrowUpRight className="ml-2 h-4 w-4" />
             </ModernButton>
           </div>
 

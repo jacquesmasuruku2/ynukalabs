@@ -1,16 +1,19 @@
 import { Link } from "react-router-dom";
+import { PrivacyNote } from "@/components/PrivacyNote";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { socialLinks } from "@/data/socialLinks";
 import { strapiFetch } from "@/lib/strapi";
+import { useFormGuard } from "@/hooks/useFormGuard";
 import { subscribeToNewsletter } from "@/lib/api";
 
 const Footer = () => {
   const { t } = useTranslation();
   const [newsletterName, setNewsletterName] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
+  const { field: guardField, guard } = useFormGuard();
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -120,7 +123,7 @@ const Footer = () => {
               Ynuka <span className="text-gold">Labs</span>
             </h3>
             <p className="text-ink/60 font-medium text-[0.95rem] leading-relaxed max-w-xs">
-              Building Africa's next future through decentralized technologies, AI, and ecological resilience.
+              {t("footer.tagline")}
             </p>
             <div className="flex items-center gap-2 text-ink/60 text-[0.95rem] font-medium">
               <MapPin className="h-4 w-4" />
@@ -230,7 +233,7 @@ const Footer = () => {
 
                 setSubmitting(true);
                 try {
-                  await subscribeToNewsletter(newsletterName, newsletterEmail);
+                  await subscribeToNewsletter(newsletterName, newsletterEmail, undefined, guard());
                   toast({ title: t("home.subscribeSuccess") });
                   setNewsletterName("");
                   setNewsletterEmail("");
@@ -246,15 +249,16 @@ const Footer = () => {
                   ) {
                     toast({ title: t("home.alreadySubscribed"), variant: "destructive" });
                   } else if (error.code === "NETWORK_ERROR" || errorMessage.toLowerCase().includes("failed to fetch")) {
-                    toast({ title: "Impossible de joindre le service newsletter. Vérifiez votre connexion et réessayez.", variant: "destructive" });
+                    toast({ title: t("home.subscribeError"), variant: "destructive" });
                   } else {
-                    toast({ title: errorMessage || "Impossible de vous inscrire à la newsletter.", variant: "destructive" });
+                    toast({ title: errorMessage || t("home.subscribeError"), variant: "destructive" });
                   }
                 } finally {
                   setSubmitting(false);
                 }
               }}
             >
+              {guardField}
               <input
                 type="text"
                 value={newsletterName}
@@ -276,6 +280,7 @@ const Footer = () => {
               >
                 {submitting ? "..." : t("home.subscribe")}
               </button>
+              <PrivacyNote />
             </form>
           </div>
         </div>
@@ -285,12 +290,10 @@ const Footer = () => {
             <p className="text-sm text-ink/50 font-medium">
               © {new Date().getFullYear()} Ynuka Labs. {t("footer.rights")}
             </p>
-            <div className="flex items-center gap-2 text-sm text-ink/50 font-medium">
-              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink/5 border border-ink/10">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                System Operational
-              </span>
-            </div>
+            <nav aria-label={t("legal.noticeLink")} className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-ink/60">
+              <Link to="/confidentialite" className="hover:text-gold">{t("legal.privacyLink")}</Link>
+              <Link to="/mentions-legales" className="hover:text-gold">{t("legal.noticeLink")}</Link>
+            </nav>
             <p className="text-sm text-ink/50 font-medium text-center md:text-right">
               {t("footer.developedBy")}{" "}
               <a

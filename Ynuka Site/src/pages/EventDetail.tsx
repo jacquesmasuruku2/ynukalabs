@@ -1,3 +1,4 @@
+import { PageMeta } from "@/components/Seo";
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -196,6 +197,7 @@ const EventDetail = () => {
 
   return (
     <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
+      <PageMeta title={title} description={desc} image={event.imageUrl} />
       <header className="border-b border-[#0f2847]/15 bg-night-card text-ink">
         <div className="mx-auto max-w-3xl px-4 py-5 sm:px-6 md:py-6">
           <Link

@@ -1,3 +1,4 @@
+import { PageMeta } from "@/components/Seo";
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -251,6 +252,7 @@ const BlogPost = () => {
 
   return (
     <div>
+      <PageMeta title={title} description={post.excerpt || post.content} image={post.cover_url} type="article" />
       <section className="py-20 hero-gradient">
         <div className="container mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto">
@@ -318,8 +320,8 @@ const BlogPost = () => {
             <button
               type="button"
               onClick={copyLink}
-              aria-label="Copier le lien"
-              title="Copier le lien"
+              aria-label={t("share.copy")}
+              title={t("share.copy")}
               className="p-2 rounded-lg bg-secondary hover:bg-primary/20 transition-colors"
             >
               <LinkIcon className="h-4 w-4" />
@@ -368,7 +370,7 @@ const BlogPost = () => {
                   {submitting ? t("events.submitting") : t("blog.submitComment")}
                 </Button>
                 <Button type="button" variant="outline" onClick={() => setIsCommentFormOpen(false)}>
-                  Annuler
+                  {t("events.formCancel")}
                 </Button>
               </div>
             </form>}
@@ -395,7 +397,7 @@ const BlogPost = () => {
             <div className="flex flex-col gap-3">
               <div id="google-signin-button-blog" className="w-full"></div>
               <Button variant="outline" onClick={() => setShowAuthDialog(false)}>
-                {isFr ? "Annuler" : "Cancel"}
+                {isFr ? t("events.formCancel") : "Cancel"}
               </Button>
             </div>
           </motion.div>

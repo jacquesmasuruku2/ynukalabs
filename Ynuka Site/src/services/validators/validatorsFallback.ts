@@ -2,7 +2,7 @@ import type { YnukaValidator } from "./types";
 
 /**
  * Fallback FE tant que l’API `validators` n’est pas peuplée.
- * Stats Apex = simulation temporaire (à remplacer par les vraies données).
+ * Les chiffres Safrochain sont un relevé manuel : les mettre à jour depuis l’explorateur.
  */
 export const VALIDATORS_FALLBACK: YnukaValidator[] = [
   {
@@ -39,14 +39,15 @@ export const VALIDATORS_FALLBACK: YnukaValidator[] = [
       "UjuziLabs operates a validator on Apex Fusion, contributing to cross-chain security and network resilience.",
     descriptionFr:
       "UjuziLabs opère un validateur sur Apex Fusion, contribuant à la sécurité cross-chain et à la résilience du réseau.",
-    // Simulations — à remplacer dès que les chiffres officiels sont disponibles
-    rank: "#12",
-    votingPower: "2.40M APEX",
-    votingPowerPct: "1.85%",
-    tokensStaked: "2.40M APEX",
-    commission: "8.00%",
-    delegators: "24",
-    uptime: "99.8%",
+    // Pas de chiffres tant que les statistiques officielles ne sont pas disponibles :
+    // la carte masque les champs vides.
+    rank: null,
+    votingPower: null,
+    votingPowerPct: null,
+    tokensStaked: null,
+    commission: null,
+    delegators: null,
+    uptime: null,
     sortOrder: 2,
   },
 ];

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { authService } from "@/lib/auth";
@@ -16,6 +17,7 @@ import { authService } from "@/lib/auth";
  */
 
 const AuthCallback = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
@@ -88,8 +90,8 @@ const AuthCallback = () => {
         {status === "loading" && (
           <div className="space-y-4">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-            <h2 className="text-xl font-semibold">Authentication in progress...</h2>
-            <p className="text-muted-foreground">Please wait while we sign you in.</p>
+            <h2 className="text-xl font-semibold">{t("signIn.progress")}</h2>
+            <p className="text-muted-foreground">{t("signIn.wait")}</p>
           </div>
         )}
         
@@ -100,8 +102,8 @@ const AuthCallback = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-xl font-semibold text-green-600">Authentication successful!</h2>
-            <p className="text-muted-foreground">Redirecting you back...</p>
+            <h2 className="text-xl font-semibold text-green-600">{t("signIn.success")}</h2>
+            <p className="text-muted-foreground">{t("signIn.back")}</p>
           </div>
         )}
         
@@ -112,9 +114,9 @@ const AuthCallback = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </div>
-            <h2 className="text-xl font-semibold text-red-600">Authentication failed</h2>
+            <h2 className="text-xl font-semibold text-red-600">{t("signIn.failed")}</h2>
             <p className="text-muted-foreground">{errorMessage || "An error occurred during authentication"}</p>
-            <p className="text-sm text-muted-foreground">Redirecting to blog...</p>
+            <p className="text-sm text-muted-foreground">{t("signIn.blog")}</p>
           </div>
         )}
       </div>

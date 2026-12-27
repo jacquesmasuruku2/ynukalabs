@@ -61,7 +61,7 @@ const About = () => {
 
   type AboutPartner = { name: string; logo: string; url: string };
   const hardcodedAboutPartners: AboutPartner[] = [
-    { name: "Wada", logo: "/partners/wada.jpg", url: "https://wada.org/" },
+    { name: "Wada", logo: "/partners/wada.png", url: "https://wada.org/" },
     { name: "Catalyst", logo: "/partners/Catalyst.jpg", url: "https://projectcatalyst.io/" },
     { name: "Ekival", logo: "/partners/Ekival.png", url: "https://ekival.com/" },
     { name: "ISDR-GL", logo: "/partners/partner1.png", url: "https://isdrgl.com" },
@@ -101,7 +101,7 @@ const About = () => {
         ? heroTeamMembers[0]
         : null;
   const missionImage = "/onboarding/onboarding-2.jpg";
-  const visionImage = "/assets-about/vision-computer.jpg";
+  const visionImage = "/about/vision-computer.jpg";
 
   useEffect(() => {
     const fetchTeam = async () => {
@@ -329,7 +329,7 @@ const About = () => {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
-                  Notre <span className="text-gold">Mission</span>
+                  {t("team.titleOur")} <span className="text-gold">Mission</span>
                 </h2>
                 <p className="mv-copy mt-4">{t("about.missionDesc")}</p>
               </motion.div>
@@ -341,7 +341,7 @@ const About = () => {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
-                  Notre <span className="text-gold">Vision</span>
+                  {t("team.titleOur")} <span className="text-gold">Vision</span>
                 </h2>
                 <p className="mv-copy mt-4">{t("about.visionDesc")}</p>
               </motion.div>

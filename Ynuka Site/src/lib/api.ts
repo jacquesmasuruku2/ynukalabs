@@ -3,6 +3,8 @@
  * Set VITE_ADMIN_API_URL (e.g. http://localhost:3000 or https://admin.ynukalabs.com).
  */
 
+import type { FormGuardData } from "@/hooks/useFormGuard";
+
 const ADMIN_API_BASE = (
   import.meta.env.VITE_ADMIN_API_URL ||
   import.meta.env.VITE_API_URL ||
@@ -99,12 +101,14 @@ export async function fetchFromApi<T = unknown>(
 export async function subscribeToNewsletter(
   name: string,
   email: string,
-  interests: string[] = ["actualites"]
+  interests: string[] = ["actualites"],
+  guard?: FormGuardData
 ): Promise<{ success: boolean; message?: string }> {
   const result = await adminPost<{ message?: string }>("/newsletter", {
     name: name.trim() || undefined,
     email: email.trim(),
     interests,
+    ...guard,
   });
   return { success: true, message: result.message };
 }
@@ -115,8 +119,8 @@ export async function submitContactForm(data: {
   phone?: string;
   subject?: string;
   message: string;
-}): Promise<{ success: boolean; message?: string }> {
-  await adminPost("/contact", data);
+}, guard?: FormGuardData): Promise<{ success: boolean; message?: string }> {
+  await adminPost("/contact", { ...data, ...guard });
   return { success: true };
 }
 
@@ -129,7 +133,7 @@ export async function submitPartnershipForm(data: {
   phone?: string;
   partnershipType: string;
   description?: string;
-}): Promise<{ success: boolean; id?: string; message?: string }> {
+}, guard?: FormGuardData): Promise<{ success: boolean; id?: string; message?: string }> {
   const result = await adminPost<{ success?: boolean; id?: string; message?: string }>(
     "/partnerships",
     {
@@ -141,6 +145,7 @@ export async function submitPartnershipForm(data: {
       phone: data.phone || null,
       partnershipType: data.partnershipType,
       description: data.description || null,
+      ...guard,
     }
   );
   return { success: true, id: result.id, message: result.message };

@@ -1,10 +1,10 @@
+import { PageMeta } from "@/components/Seo";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { GithubLogo } from "@phosphor-icons/react";
 import { fetchProjectBySlug } from "@/lib/api";
-import { DEMO_PROJECTS, USE_DEMO_PROJECTS } from "@/data/demoProjects";
 import RichTextDisplay from "@/components/RichTextDisplay";
 
 const FALLBACK_IMAGE = "/logo.png";
@@ -52,22 +52,6 @@ const ProjectDetail = () => {
           setProject(data);
           return;
         }
-        if (USE_DEMO_PROJECTS) {
-          const demo = DEMO_PROJECTS.find((p) => p.slug === slug);
-          if (demo) {
-            setProject({
-              id: demo.id,
-              slug: demo.slug,
-              title: t(demo.titleKey),
-              category: demo.category,
-              description: `<p>${t(demo.descKey)}</p>`,
-              featured_image: demo.imageUrl,
-              repository_url: demo.githubUrl,
-              live_url: demo.liveUrl,
-            });
-            return;
-          }
-        }
         setProject(null);
         setNotFound(true);
       } catch {
@@ -84,7 +68,7 @@ const ProjectDetail = () => {
     return () => {
       cancelled = true;
     };
-  }, [slug, t]);
+  }, [slug]);
 
   if (loading) {
     return (
@@ -115,6 +99,7 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-night dark:via-background dark:to-night">
+      <PageMeta title={project.title} description={project.description} image={project.featured_image} />
       <header className="relative overflow-hidden bg-night-card text-ink">
         <div className={`${PAGE_SHELL} relative z-10 py-10 md:py-14`}>
           <Link

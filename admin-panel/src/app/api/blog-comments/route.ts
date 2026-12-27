@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { corsOptions, jsonCors } from '@/lib/cors';
+import { findSpamReason, SPAM_MESSAGE } from '@/lib/anti-spam';
 
 export async function OPTIONS() {
   return corsOptions();
@@ -21,6 +22,12 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    const spam = findSpamReason(body, { short: ['authorName', 'authorEmail'], text: ['content'] });
+    if (spam) {
+      console.warn('Formulaire refusé (blog-comments) :', spam);
+      return jsonCors({ error: SPAM_MESSAGE, code: 'SPAM' }, { status: 422 });
+    }
+
     const articleId = typeof body.articleId === 'string' ? body.articleId.trim() : '';
     const authorName = typeof body.authorName === 'string' ? body.authorName.trim() : '';
     const authorEmail = typeof body.authorEmail === 'string' ? body.authorEmail.trim().toLowerCase() : '';
