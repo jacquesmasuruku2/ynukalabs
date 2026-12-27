@@ -8,6 +8,7 @@ import { useGlobalLoader } from "@/hooks/useGlobalLoader";
 import { useSubpageScrollReveal } from "@/hooks/useSubpageScrollReveal";
 import { usePageBlurTransition } from "@/hooks/usePageBlurTransition";
 import { ScrollProgress } from "./motion/ScrollProgress";
+import { ErrorBoundary } from "./ErrorBoundary";
 import { cn } from "@/lib/utils";
 
 const Layout = ({ children }: { children: ReactNode }) => {
@@ -25,7 +26,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <Preloader onComplete={handlePreloaderComplete} />
       <Navbar />
       <main ref={mainRef} className={cn("flex-1 relative z-10", !isHome && "site-inner-pages pt-[120px] lg:pt-[140px]")}>
-        {children}
+        <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>
       </main>
       <Footer />
     </div>

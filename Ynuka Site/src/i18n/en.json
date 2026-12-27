@@ -1,4 +1,10 @@
 {
+  "errorPage": {
+    "title": "This page ran into a problem",
+    "text": "Please reload the page. If it keeps happening, write to contact@ynukalabs.com.",
+    "reload": "Reload",
+    "home": "Back to home"
+  },
   "nav": {
     "home": "Home",
     "about": "About",
