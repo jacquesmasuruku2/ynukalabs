@@ -610,6 +610,9 @@
     "alreadyRegistered": "Vous êtes déjà inscrit à cet événement."
   },
   "projects": {
+    "list": "Liste",
+    "found_one": "{{count}} projet trouvé",
+    "found_other": "{{count}} projets trouvés",
     "topic-technologie": "Technologie",
     "topic-web3": "Web3",
     "topic-agriculture": "Agriculture",

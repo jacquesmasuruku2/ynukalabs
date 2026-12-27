@@ -383,7 +383,7 @@ const Projects = () => {
                   </div>
                   <div className="inline-flex self-end rounded-xl border border-ink/15 bg-ink/5 p-1 text-xs font-semibold text-[#0f2847] shadow-sm sm:self-auto dark:border-white/15 dark:bg-white/5 dark:text-white">
                     <span className="rounded-lg bg-ink/10 px-3 py-1.5 text-gold">▦ {t("projects.grid")}</span>
-                    <span className="px-3 py-1.5 text-ink/60">☰ Liste</span>
+                    <span className="px-3 py-1.5 text-ink/60">☰ {t("projects.list")}</span>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -397,7 +397,7 @@ const Projects = () => {
                     </button>
                   ))}
                   <button type="button" onClick={() => { setSearchQuery(""); selectCategory(ALL_CATEGORY); }} className="px-2 py-2 text-xs font-medium text-gold">{t("projects.reset")}</button>
-                  <span className="ml-auto py-2 text-xs text-ink/60">{filteredProjects.length} projet{filteredProjects.length > 1 ? "s" : ""} trouvé{filteredProjects.length > 1 ? "s" : ""}</span>
+                  <span className="ml-auto py-2 text-xs text-ink/60">{t("projects.found", { count: filteredProjects.length })}</span>
                 </div>
               </div>
 

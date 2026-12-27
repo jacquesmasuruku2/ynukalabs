@@ -32,7 +32,7 @@ describe("traductions", () => {
   it("définit chaque clé utilisée dans le code", () => {
     const missing = sources.flatMap(({ file, code }) =>
       [...code.matchAll(/\bt\(\s*["']([\w-]+(?:\.[\w-]+)+)["']\s*([,)])/g)]
-        .filter(([, key]) => !has(fr, key))
+        .filter(([, key]) => !has(fr, key) && !has(fr, `${key}_other`))
         .map(([, key]) => `${file}: ${key}`)
     );
     expect(missing).toEqual([]);
