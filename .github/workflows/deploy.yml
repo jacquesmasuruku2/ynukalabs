@@ -1,0 +1,60 @@
+name: Deploy
+
+# Started by hand only: Actions > Deploy > Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: What to do
+        type: choice
+        default: check
+        options: [check, restart, site, admin, all]
+      dry_run:
+        description: Dry run (change nothing on the server)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare the SSH key
+        if: inputs.command != 'check'
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$SSH_PRIVATE_KEY" ] || [ -z "$SSH_KNOWN_HOSTS" ]; then
+            echo "::error::Add the SSH_PRIVATE_KEY and SSH_KNOWN_HOSTS secrets first (see README, Deployment)."
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Run the script
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+          SITE_DIR: ${{ vars.SITE_DIR }}
+          ADMIN_DIR: ${{ vars.ADMIN_DIR }}
+          ADMIN_NODE_SETUP: ${{ vars.ADMIN_NODE_SETUP }}
+          COMMAND: ${{ inputs.command }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            scripts/deploy.sh "$COMMAND" --yes --dry-run
+          else
+            scripts/deploy.sh "$COMMAND" --yes
+          fi
