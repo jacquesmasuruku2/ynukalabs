@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useId, useRef } from "react";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -67,6 +68,7 @@ export default function GoogleSignInDialog({
   description,
   buttonId,
 }: GoogleSignInDialogProps) {
+  const { t } = useTranslation();
   const autoId = useId().replace(/:/g, "");
   const mountId = buttonId || `google-signin-${autoId}`;
   const rendered = useRef(false);
@@ -143,7 +145,7 @@ export default function GoogleSignInDialog({
         <div className="relative -mt-5 px-6 pb-6">
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <p className="mb-4 text-center text-sm text-slate-600">
-              Connexion sécurisée avec votre compte Google
+              {t("signIn.secure")}
             </p>
             <div className="flex justify-center">
               <div id={mountId} className="min-h-[44px]" />
@@ -154,7 +156,7 @@ export default function GoogleSignInDialog({
               </p>
             ) : null}
             <Button type="button" variant="ghost" className="mt-4 w-full" onClick={onClose}>
-              Annuler
+              {t("events.formCancel")}
             </Button>
           </div>
         </div>

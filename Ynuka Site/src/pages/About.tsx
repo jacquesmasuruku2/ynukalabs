@@ -329,7 +329,7 @@ const About = () => {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
-                  Notre <span className="text-gold">Mission</span>
+                  {t("team.titleOur")} <span className="text-gold">Mission</span>
                 </h2>
                 <p className="mv-copy mt-4">{t("about.missionDesc")}</p>
               </motion.div>
@@ -341,7 +341,7 @@ const About = () => {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
-                  Notre <span className="text-gold">Vision</span>
+                  {t("team.titleOur")} <span className="text-gold">Vision</span>
                 </h2>
                 <p className="mv-copy mt-4">{t("about.visionDesc")}</p>
               </motion.div>

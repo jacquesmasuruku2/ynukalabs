@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Bell } from "lucide-react";
@@ -57,6 +58,7 @@ function showBrowserNotification(n: SiteNotification) {
 }
 
 export default function NotificationBell() {
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<SiteNotification[]>([]);
@@ -159,8 +161,8 @@ export default function NotificationBell() {
         type="button"
         onClick={() => void onToggle()}
         className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#0f2847] transition hover:bg-black/[0.05] dark:text-white dark:hover:bg-white/10"
-        aria-label="Notifications"
-        title="Notifications"
+        aria-label={t("notifications.title")}
+        title={t("notifications.title")}
       >
         <Bell className="h-5 w-5" />
         {unread > 0 ? (
@@ -173,20 +175,20 @@ export default function NotificationBell() {
       {open ? (
         <div className="absolute right-0 z-[60] mt-2 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-md border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-night-card">
           <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2.5 dark:border-slate-700">
-            <p className="text-sm font-semibold text-[#0f2847] dark:text-white">Notifications</p>
+            <p className="text-sm font-semibold text-[#0f2847] dark:text-white">{t("notifications.title")}</p>
             {unread > 0 ? (
               <button
                 type="button"
                 onClick={() => void markAll()}
                 className="text-xs font-medium text-[#315795] hover:text-gold dark:text-slate-300"
               >
-                Tout marquer lu
+                {t("notifications.markAll")}
               </button>
             ) : null}
           </div>
           <ul className="max-h-80 overflow-y-auto">
             {items.length === 0 ? (
-              <li className="px-4 py-8 text-center text-sm text-slate-500">Aucune notification</li>
+              <li className="px-4 py-8 text-center text-sm text-slate-500">{t("notifications.empty")}</li>
             ) : (
               items.slice(0, 20).map((n) => (
                 <li key={n.id} className="border-b border-slate-100 last:border-0 dark:border-slate-800">
@@ -201,7 +203,7 @@ export default function NotificationBell() {
                     <p className="text-sm font-medium text-[#0f2847] dark:text-white">{n.title}</p>
                     <p className="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{n.body}</p>
                     <p className="mt-1 text-[10px] text-ink/60">
-                      {new Date(n.createdAt).toLocaleString("fr-FR", {
+                      {new Date(n.createdAt).toLocaleString(i18n.language.startsWith("fr") ? "fr-FR" : "en-US", {
                         day: "numeric",
                         month: "short",
                         hour: "2-digit",
@@ -219,7 +221,7 @@ export default function NotificationBell() {
               onClick={() => setOpen(false)}
               className="text-xs font-medium text-[#315795] hover:text-gold dark:text-slate-300"
             >
-              Voir les événements →
+              {t("notifications.events")}
             </Link>
           </div>
         </div>

@@ -87,6 +87,7 @@ const tilt = (deg: number, seconds: number) =>
   ({ "--yn-tilt": `${deg}deg`, "--yn-float": `${seconds}s` }) as CSSProperties;
 
 const HomeStatCounter = ({ value, suffix }: { value: number; suffix: string }) => {
+  const { i18n } = useTranslation();
   const { count, elementRef } = useCountUp({
     end: value,
     duration: 4800,
@@ -95,7 +96,7 @@ const HomeStatCounter = ({ value, suffix }: { value: number; suffix: string }) =
 
   return (
     <div ref={elementRef} className="yn-figure gradient-text tabular-nums" aria-label={`${value}${suffix}`}>
-      {count.toLocaleString("fr-FR")}{suffix}
+      {count.toLocaleString(i18n.language.startsWith("fr") ? "fr-FR" : "en-US")}{suffix}
     </div>
   );
 };

@@ -326,7 +326,7 @@ const OpportunityDetail = () => {
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
-                {new Date(opportunity.created_at).toLocaleDateString('fr-FR', { 
+                {new Date(opportunity.created_at).toLocaleDateString(isFr ? 'fr-FR' : 'en-US', { 
                   day: 'numeric', 
                   month: 'long', 
                   year: 'numeric' 

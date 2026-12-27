@@ -335,8 +335,8 @@ const Events = () => {
           setUser(authUser);
           setShowAuth(false);
         }}
-        title="S'inscrire à l'événement"
-        description="Connectez-vous avec Google pour vous inscrire, puis échanger avec l'équipe Ynuka Labs."
+        title={t("events.formTitle")}
+        description={t("events.signInText")}
       />
 
       <Dialog

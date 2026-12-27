@@ -188,7 +188,7 @@ const Partners = () => {
               <Card className="border border-border animate-fade-in">
                 <CardHeader>
                   <CardTitle className="text-center text-2xl font-bold mb-2">
-                    Become a partner at Ynuka Labs
+                    {t("partners.formTitle")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -208,7 +208,7 @@ const Partners = () => {
                           phone: form.phone,
                           partnershipType: form.partnershipType,
                         }, guard());
-                        toast({ title: "Demande envoyée avec succès." });
+                        toast({ title: t("partners.formSuccess") });
                         setShowForm(false);
                         setForm({
                           companyName: "",
@@ -221,7 +221,7 @@ const Partners = () => {
                         });
                       } catch (err) {
                         toast({
-                          title: "Erreur lors de l'envoi.",
+                          title: t("partners.formError"),
                           description: err instanceof Error ? err.message : undefined,
                           variant: "destructive",
                         });
@@ -305,7 +305,7 @@ const Partners = () => {
                       />
                     </div>
                     <div className="md:col-span-2">
-                      <Label htmlFor="partnershipType">What type of partnership are you interested in? <span className="text-red-500">*</span></Label>
+                      <Label htmlFor="partnershipType">{t("partners.formType")} <span className="text-red-500">*</span></Label>
                       <Select
                         required
                         name="partnershipType"
@@ -313,18 +313,18 @@ const Partners = () => {
                         onValueChange={(v) => setForm({ ...form, partnershipType: v })}
                       >
                         <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Sponsorship" />
+                          <SelectValue placeholder={t("partners.typeSponsorship")} />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="sponsorship">Sponsorship</SelectItem>
-                          <SelectItem value="media">Media Partner</SelectItem>
-                          <SelectItem value="ecosystem">Ecosystem Partner</SelectItem>
-                          <SelectItem value="startup">Startup Showcase</SelectItem>
+                          <SelectItem value="sponsorship">{t("partners.typeSponsorship")}</SelectItem>
+                          <SelectItem value="media">{t("partners.typeMedia")}</SelectItem>
+                          <SelectItem value="ecosystem">{t("partners.typeEcosystem")}</SelectItem>
+                          <SelectItem value="startup">{t("partners.typeStartup")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     <div className="md:col-span-2 flex justify-center mt-4">
-                      <Button type="submit" className="w-full md:w-1/2" size="lg">Register</Button>
+                      <Button type="submit" className="w-full md:w-1/2" size="lg">{t("partners.formSubmit")}</Button>
                     </div>
                     <PrivacyNote className="md:col-span-2" />
                   </form>

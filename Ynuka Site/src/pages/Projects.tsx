@@ -354,7 +354,7 @@ const Projects = () => {
                         )}
                         aria-hidden="true"
                       />
-                      <span>{pill.label}</span>
+                      <span>{t(`projects.topic-${pill.id}`)}</span>
                     </button>
                   );
                 })}
@@ -382,12 +382,12 @@ const Projects = () => {
                     />
                   </div>
                   <div className="inline-flex self-end rounded-xl border border-ink/15 bg-ink/5 p-1 text-xs font-semibold text-[#0f2847] shadow-sm sm:self-auto dark:border-white/15 dark:bg-white/5 dark:text-white">
-                    <span className="rounded-lg bg-ink/10 px-3 py-1.5 text-gold">▦ Grille</span>
+                    <span className="rounded-lg bg-ink/10 px-3 py-1.5 text-gold">▦ {t("projects.grid")}</span>
                     <span className="px-3 py-1.5 text-ink/60">☰ Liste</span>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span className="mr-1 text-xs font-semibold text-ink/60">Filtres :</span>
+                  <span className="mr-1 text-xs font-semibold text-ink/60">{t("projects.filters")}</span>
                   <button type="button" onClick={() => selectCategory(ALL_CATEGORY)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === ALL_CATEGORY ? "border-[#ffb800] text-gold" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
                     {t("projects.all")}
                   </button>
@@ -396,7 +396,7 @@ const Projects = () => {
                       {category}
                     </button>
                   ))}
-                  <button type="button" onClick={() => { setSearchQuery(""); selectCategory(ALL_CATEGORY); }} className="px-2 py-2 text-xs font-medium text-gold">Réinitialiser</button>
+                  <button type="button" onClick={() => { setSearchQuery(""); selectCategory(ALL_CATEGORY); }} className="px-2 py-2 text-xs font-medium text-gold">{t("projects.reset")}</button>
                   <span className="ml-auto py-2 text-xs text-ink/60">{filteredProjects.length} projet{filteredProjects.length > 1 ? "s" : ""} trouvé{filteredProjects.length > 1 ? "s" : ""}</span>
                 </div>
               </div>
@@ -441,15 +441,15 @@ const Projects = () => {
             <aside className="space-y-4 xl:sticky xl:top-24">
               <div className="rounded-2xl border border-[#ffb800]/45 p-5 text-ink">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffb800] text-base text-[#0f2847]">ϟ</span>
-                <h2 className="mt-3 font-display !text-lg font-bold">Vous avez un projet ?</h2>
-                <p className="mt-2 text-xs leading-relaxed text-ink/60">Nous sommes là pour vous accompagner et créer des solutions utiles pour votre communauté.</p>
-                <Link to="/about#services" className="mt-5 block rounded-full bg-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">Découvrir nos services</Link>
+                <h2 className="mt-3 font-display !text-lg font-bold">{t("projects.ctaTitle")}</h2>
+                <p className="mt-2 text-xs leading-relaxed text-ink/60">{t("projects.ctaText")}</p>
+                <Link to="/about#services" className="mt-5 block rounded-full bg-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">{t("projects.ctaServices")}</Link>
               </div>
               <div className="rounded-2xl border border-[#ffb800]/20 p-5 text-ink">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#ffb800]/20 text-sm text-gold">♧</span>
-                <h2 className="mt-3 font-display !text-lg font-bold">Parlez à nos experts</h2>
-                <p className="mt-2 text-xs leading-relaxed text-ink/60">Laissez-nous un message pour prendre rendez-vous avec nous.</p>
-                <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-gold">Prendre rendez-vous</Link>
+                <h2 className="mt-3 font-display !text-lg font-bold">{t("projects.ctaExperts")}</h2>
+                <p className="mt-2 text-xs leading-relaxed text-ink/60">{t("projects.ctaExpertsText")}</p>
+                <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-gold">{t("projects.ctaBook")}</Link>
               </div>
             </aside>
           </div>

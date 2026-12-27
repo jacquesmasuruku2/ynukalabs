@@ -320,8 +320,8 @@ const BlogPost = () => {
             <button
               type="button"
               onClick={copyLink}
-              aria-label="Copier le lien"
-              title="Copier le lien"
+              aria-label={t("share.copy")}
+              title={t("share.copy")}
               className="p-2 rounded-lg bg-secondary hover:bg-primary/20 transition-colors"
             >
               <LinkIcon className="h-4 w-4" />
@@ -370,7 +370,7 @@ const BlogPost = () => {
                   {submitting ? t("events.submitting") : t("blog.submitComment")}
                 </Button>
                 <Button type="button" variant="outline" onClick={() => setIsCommentFormOpen(false)}>
-                  Annuler
+                  {t("events.formCancel")}
                 </Button>
               </div>
             </form>}
@@ -397,7 +397,7 @@ const BlogPost = () => {
             <div className="flex flex-col gap-3">
               <div id="google-signin-button-blog" className="w-full"></div>
               <Button variant="outline" onClick={() => setShowAuthDialog(false)}>
-                {isFr ? "Annuler" : "Cancel"}
+                {isFr ? t("events.formCancel") : "Cancel"}
               </Button>
             </div>
           </motion.div>

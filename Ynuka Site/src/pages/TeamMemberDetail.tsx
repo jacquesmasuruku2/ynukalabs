@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { PageMeta } from "@/components/Seo";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -14,6 +15,7 @@ import { fetchTeamMembers } from "@/lib/api";
 import { sanitizeHtml } from "@/lib/sanitize";
 
 const TeamMemberDetail = () => {
+  const { t } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const [member, setMember] = useState<TeamMember | null>(
     () => teamMembers.find((item) => item.slug === slug) ?? null
@@ -42,14 +44,14 @@ const TeamMemberDetail = () => {
     loadMember();
   }, [slug]);
 
-  if (!member) return <div className="py-32 text-center text-ink">Membre introuvable.</div>;
+  if (!member) return <div className="py-32 text-center text-ink">{t("team.notFound")}</div>;
 
   return (
     <div className="min-h-screen bg-[var(--dark-bg)] py-16 text-ink">
       <PageMeta title={member.name} description={member.role} image={member.image?.startsWith("TO_ADD_") ? null : member.image} />
       <div className="container mx-auto max-w-4xl px-4">
         <Link to="/team" className="mb-8 inline-flex items-center gap-2 text-ink/70 hover:text-ink">
-          <ArrowLeft className="h-4 w-4" /> Retour à l&apos;équipe
+          <ArrowLeft className="h-4 w-4" /> {t("team.back")}
         </Link>
         <article className="grid gap-8 rounded-3xl bg-ink/5 p-6 ring-1 ring-white/10 md:grid-cols-[240px_1fr] md:p-10">
           <div className="mx-auto h-56 w-56 overflow-hidden rounded-2xl bg-ink/10">
