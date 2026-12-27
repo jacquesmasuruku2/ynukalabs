@@ -53,14 +53,14 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
 
   const categories = useMemo(() => {
     return [
-      { id: "all", label: "All" },
-      { id: "workshop", label: "Ateliers" },
+      { id: "all", label: t("events.all") },
+      { id: "workshop", label: t("events.catWorkshops") },
       { id: "meetup", label: "Meetups" },
       { id: "web3", label: "Web3" },
       { id: "hackathon", label: "Hackathons" },
-      { id: "pitch", label: "Pitch & Conf" },
+      { id: "pitch", label: t("events.catPitch") },
     ];
-  }, []);
+  }, [t]);
 
   const filteredEvents = useMemo(() => {
     if (activeFilter === "all") return items;
@@ -132,10 +132,10 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-ink/10 pb-5">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
-              Événements & Ateliers
+              {t("events.previewTitle")}
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-ink/60 font-medium">
-              Nos prochains rendez-vous de la communauté • Mis à jour régulièrement
+              {t("events.previewSubtitle")}
             </p>
           </div>
 
@@ -210,7 +210,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                           <button
                             type="button"
                             onClick={(e) => toggleBookmark(eventId, e)}
-                            aria-label="Sauvegarder l'événement"
+                            aria-label={t("events.save")}
                             className={cn(
                               "absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full shadow-md backdrop-blur-sm transition-all duration-200",
                               isBookmarked
@@ -240,16 +240,16 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                         {isLive ? (
                           <span className="inline-flex items-center gap-1 font-bold text-rose-500 shrink-0">
                             <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-ping" />
-                            Live
+                            {t("events.live")}
                           </span>
                         ) : isPast ? (
                           <span className="text-slate-500 shrink-0">
-                            Terminé
+                            {t("events.ended")}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400 shrink-0">
                             <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
-                            Trending
+                            {t("events.soon")}
                           </span>
                         )}
                       </div>
@@ -267,12 +267,8 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
             <div className="rounded-2xl border border-ink/10 bg-night-card/85 p-5 shadow-sm backdrop-blur-md">
               <div className="mb-4 flex items-center justify-between border-b border-ink/10 pb-3">
                 <h3 className="font-display text-sm font-bold text-ink tracking-tight">
-                  Trending Now
+                  {t("events.agenda")}
                 </h3>
-                <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-rose-700 dark:text-rose-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
-                  Live
-                </span>
               </div>
 
               <div className="space-y-3.5">
@@ -303,13 +299,13 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
             <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-night to-night p-5 text-ink shadow-md">
               <div className="flex items-center gap-2 text-gold mb-2">
                 <Sparkles className="h-4 w-4" />
-                <span className="text-[10px] font-bold uppercase tracking-widest">Newsletter Hub</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest">{t("events.newsletterEyebrow")}</span>
               </div>
               <h3 className="font-display text-base font-bold tracking-tight text-ink">
-                Get the daily briefing
+                {t("events.newsletterTitle")}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-ink/80">
-                Top rendez-vous, résumés d'ateliers et annonces exclusives. Sans spam.
+                {t("events.newsletterText")}
               </p>
 
               <form onSubmit={handleNewsletterSubmit} className="relative mt-4">
@@ -319,13 +315,13 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                   required
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="votre@email.com"
+                  placeholder={t("footer.newsletterEmailPlaceholder")}
                   className="w-full rounded-full border border-ink/15 bg-ink/10 px-4 py-2.5 text-xs text-ink placeholder:text-ink/40 focus:border-[#ffb800] focus:outline-none focus:ring-1 focus:ring-[#ffb800] pr-10"
                 />
                 <button
                   type="submit"
                   disabled={newsletterStatus === "sending"}
-                  aria-label="S'inscrire à la newsletter"
+                  aria-label={t("events.newsletterSubmit")}
                   className="absolute right-1 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#091b36] hover:bg-[#ffb800] transition-all hover:scale-105"
                 >
                   {newsletterStatus === "done" ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Send className="h-3 w-3" />}
@@ -345,19 +341,19 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
             {/* Widget 3: Propose an Event / Call for Speakers (ADVERTISEMENT spot in reference) */}
             <div className="rounded-2xl border border-dashed border-ink/20 bg-ink/[0.03] p-5 text-center flex flex-col items-center justify-center min-h-[140px] hover:border-ink/35 transition-colors">
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60 mb-1">
-                COMMUNAUTÉ & HUB
+                {t("events.proposeEyebrow")}
               </span>
               <h4 className="font-display text-sm font-bold text-ink mb-1">
-                Un sujet ou atelier à partager ?
+                {t("events.proposeTitle")}
               </h4>
               <p className="text-xs text-ink/60 mb-3 max-w-[240px]">
-                Devenez speaker ou co-organisez un meetup avec Ynuka Labs.
+                {t("events.proposeText")}
               </p>
               <Link
                 to="/events#proposer-evenement"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-gold hover:text-ink transition-colors"
               >
-                <span>Proposer un événement</span>
+                <span>{t("events.navPropose")}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

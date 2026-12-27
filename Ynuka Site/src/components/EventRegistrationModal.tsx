@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { PrivacyNote } from "@/components/PrivacyNote";
 import { useState } from 'react';
 import { X, Calendar, MapPin, Users, Mail, Phone, User } from 'lucide-react';
@@ -32,6 +33,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -62,7 +64,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
         }),
       });
 
-      toast({ title: "Inscription réussie !" });
+      toast({ title: t("events.registerSuccess") });
       onClose();
       setFormData({
         firstName: '',
@@ -73,7 +75,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
         message: ''
       });
     } catch {
-      toast({ title: "Impossible d'envoyer la demande.", variant: "destructive" });
+      toast({ title: t("events.registerError"), variant: "destructive" });
     } finally {
       setIsSubmitting(false);
     }
@@ -85,7 +87,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h2 className="modal-title">Inscription à l'événement</h2>
+          <h2 className="modal-title">{t("events.formTitle")}</h2>
           <button className="modal-close" onClick={onClose}>
             <X size={24} />
           </button>
@@ -114,7 +116,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
             <div className="form-group">
               <label htmlFor="firstName">
                 <User size={16} />
-                Prénom *
+                {t("events.formFirstName")}
               </label>
               <input
                 type="text"
@@ -123,13 +125,13 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
                 value={formData.firstName}
                 onChange={handleInputChange}
                 required
-                placeholder="Votre prénom"
+                placeholder={t("events.formFirstNameHint")}
               />
             </div>
             <div className="form-group">
               <label htmlFor="lastName">
                 <User size={16} />
-                Nom *
+                {t("events.formLastName")}
               </label>
               <input
                 type="text"
@@ -138,7 +140,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
                 value={formData.lastName}
                 onChange={handleInputChange}
                 required
-                placeholder="Votre nom"
+                placeholder={t("events.formLastNameHint")}
               />
             </div>
           </div>
@@ -162,7 +164,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
           <div className="form-group">
             <label htmlFor="phone">
               <Phone size={16} />
-              Téléphone
+              {t("events.formPhone")}
             </label>
             <input
               type="tel"
@@ -177,7 +179,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
           <div className="form-group">
             <label htmlFor="organization">
               <Users size={16} />
-              Organisation
+              {t("events.formOrganisation")}
             </label>
             <input
               type="text"
@@ -185,7 +187,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
               name="organization"
               value={formData.organization}
               onChange={handleInputChange}
-              placeholder="Votre organisation (optionnel)"
+              placeholder={t("events.formOrganisationHint")}
             />
           </div>
 
@@ -197,16 +199,16 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
               value={formData.message}
               onChange={handleInputChange}
               rows={4}
-              placeholder="Informations supplémentaires (optionnel)"
+              placeholder={t("events.formMessageHint")}
             />
           </div>
 
           <div className="form-actions">
             <button type="button" className="btn-cancel" onClick={onClose}>
-              Annuler
+              {t("events.formCancel")}
             </button>
             <button type="submit" className="btn-submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Inscription en cours...' : 'Confirmer l\'inscription'}
+              {isSubmitting ? t("events.formSending") : t("events.formSubmit")}
             </button>
           </div>
           <PrivacyNote />
