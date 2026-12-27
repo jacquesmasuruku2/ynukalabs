@@ -26,6 +26,17 @@ declare global {
   }
 }
 
+const GSI_SRC = "https://accounts.google.com/gsi/client";
+
+/** Le script Google n'est chargé que si le visiteur ouvre la fenêtre de connexion. */
+function loadGoogleScript() {
+  if (document.querySelector(`script[src="${GSI_SRC}"]`)) return;
+  const script = document.createElement("script");
+  script.src = GSI_SRC;
+  script.async = true;
+  document.head.appendChild(script);
+}
+
 function decodeGoogleCredential(credential: string): AuthUser | null {
   try {
     const base64Url = credential.split(".")[1];
@@ -65,6 +76,8 @@ export default function GoogleSignInDialog({
       rendered.current = false;
       return;
     }
+
+    loadGoogleScript();
 
     const render = () => {
       const el = document.getElementById(mountId);

@@ -20,6 +20,7 @@ import { RotatingText } from "@/components/motion/RotatingText";
 import { FallingPills, type Pill } from "@/components/motion/FallingPills";
 import { LogoMarquee, type MarqueeLogo } from "@/components/motion/LogoMarquee";
 import { HeroFinder } from "@/components/motion/HeroFinder";
+import { HeroVideo } from "@/components/motion/HeroVideo";
 import { ConnectCta } from "@/components/motion/ConnectCta";
 import { EcosystemGalaxy } from "@/components/motion/EcosystemGalaxy";
 import { TiltOnScroll } from "@/components/motion/TiltOnScroll";
@@ -287,13 +288,7 @@ const Index = () => {
         className="relative flex min-h-screen items-center overflow-hidden bg-night pb-14 pt-36 md:pt-40"
       >
         <div className="absolute inset-0 overflow-hidden">
-          <iframe
-            src="https://www.youtube.com/embed/3Lp9Zj2tSRo?autoplay=1&mute=1&loop=1&controls=0&playlist=3Lp9Zj2tSRo&showinfo=0&modestbranding=1&iv_load_policy=3&disablekb=1&rel=0&fs=0"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] min-h-full w-[177.78%] min-w-full max-w-none -translate-x-1/2 -translate-y-1/2 md:h-[150%] md:w-[200%] opacity-20 mix-blend-luminosity dark:opacity-35"
-            allow="autoplay; encrypted-media"
-            title="Ynuka Labs"
-            tabIndex={-1}
-          />
+          <HeroVideo />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgb(var(--night)/0.35),rgb(var(--night))_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-night" />
         </div>
