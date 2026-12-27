@@ -20,6 +20,14 @@
   # Un fichier de code absent (ancien déploiement) doit répondre 404, pas la page HTML
   RewriteRule ^assets/ - [R=404,L]
 
+  # Aperçus de partage : les robots des messageries n'exécutent pas JavaScript
+  RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|SkypeUriPreview|Pinterest) [NC]
+  RewriteRule ^(blog|projects|events|opportunities)/([\w-]+)/?$ share.php?type=$1&key=$2 [L]
+
+  # Pages dont les métadonnées sont écrites au build (tools/build-static-meta.mjs)
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([a-z-]+)/?$ $1.html [L]
+
   # 3) Routes virtuelles React (/events, /projects, …) → SPA
   RewriteRule ^ index.html [L]
 </IfModule>
