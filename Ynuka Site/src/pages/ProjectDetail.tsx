@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { GithubLogo } from "@phosphor-icons/react";
 import { fetchProjectBySlug } from "@/lib/api";
-import { DEMO_PROJECTS, USE_DEMO_PROJECTS } from "@/data/demoProjects";
 import RichTextDisplay from "@/components/RichTextDisplay";
 
 const FALLBACK_IMAGE = "/logo.png";
@@ -52,22 +51,6 @@ const ProjectDetail = () => {
           setProject(data);
           return;
         }
-        if (USE_DEMO_PROJECTS) {
-          const demo = DEMO_PROJECTS.find((p) => p.slug === slug);
-          if (demo) {
-            setProject({
-              id: demo.id,
-              slug: demo.slug,
-              title: t(demo.titleKey),
-              category: demo.category,
-              description: `<p>${t(demo.descKey)}</p>`,
-              featured_image: demo.imageUrl,
-              repository_url: demo.githubUrl,
-              live_url: demo.liveUrl,
-            });
-            return;
-          }
-        }
         setProject(null);
         setNotFound(true);
       } catch {
@@ -84,7 +67,7 @@ const ProjectDetail = () => {
     return () => {
       cancelled = true;
     };
-  }, [slug, t]);
+  }, [slug]);
 
   if (loading) {
     return (

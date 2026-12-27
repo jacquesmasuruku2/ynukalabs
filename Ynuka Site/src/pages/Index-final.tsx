@@ -2,17 +2,15 @@ import { useState, useEffect, useMemo, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowDown, ArrowRight, ArrowUpRight, Blocks, Calendar, Check, Code2, Database, Globe2, GraduationCap, Handshake, Lightbulb, Palette, Rocket, Trees, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Blocks, Code2, Database, Globe2, GraduationCap, Handshake, Lightbulb, Palette, Rocket } from "lucide-react";
 import ModernButton from "@/components/ui/ModernButton";
 import ModernSectionWrapper from "@/components/ui/ModernSectionWrapper";
 import Container from "@/components/ui/Container";
 import { useCountUp } from "@/hooks/useCountUp";
-import { fetchBlogPosts, fetchProjects, fetchHomeProjects, fetchPartners } from "@/lib/api";
-import { DEMO_PROJECTS, USE_DEMO_PROJECTS } from "@/data/demoProjects";
+import { fetchBlogPosts, fetchProjects, fetchPartners } from "@/lib/api";
 import { cn, withTimeout, stripHtml } from "@/lib/utils";
 import UpcomingEventsCarousel from "@/components/UpcomingEventsCarousel";
 import OpportunitiesSection from "@/components/OpportunitiesSection";
-import ContactSection from "@/components/ContactSection";
 import {
   loadMergedCarouselEvents,
   pickRecentPreview,
@@ -84,72 +82,6 @@ interface HomeBlogPost {
 const BLOG_FALLBACK_IMG =
   "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&h=800&fit=crop";
 
-type ImpactStatCardProps = {
-  value: number;
-  suffix: string;
-  label: string;
-  points?: string[];
-  delay?: number;
-  locale: string;
-};
-
-const ImpactStatCard = ({
-  value,
-  suffix,
-  label,
-  points,
-  delay = 0,
-  locale,
-}: ImpactStatCardProps) => {
-  const { count, elementRef } = useCountUp({
-    end: value,
-    duration: 2200,
-    startOnView: true,
-  });
-  const isWide = Boolean(points?.length);
-  const formatted = count.toLocaleString(locale.startsWith("fr") ? "fr-FR" : "en-US");
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      viewport={{ once: true, margin: "-40px" }}
-      aria-label={`${formatted}${suffix} ${label}`}
-      className="h-full"
-    >
-      <div
-        style={{ animationDelay: `${0.4 + delay}s` }}
-        className={cn(
-          "impact-card h-full rounded-card border border-ink/20 bg-ink/[0.04] px-6 py-6 md:px-7 md:py-7",
-          isWide
-            ? "flex flex-col justify-center gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-            : "flex flex-col justify-center"
-        )}
-      >
-        <div ref={elementRef} className="min-w-0">
-          <p className="font-display text-[2rem] font-bold leading-none tracking-tight text-ink tabular-nums md:text-[2.35rem]">
-            {formatted}
-            <span>{suffix}</span>
-          </p>
-          <p className="typo-support mt-2.5 max-w-[18ch] text-pretty leading-snug text-ink/75">
-            {label}
-          </p>
-        </div>
-        {isWide ? (
-          <ul className="flex min-w-0 flex-col gap-1.5 border-ink/15 sm:border-l sm:pl-6">
-            {points!.map((point) => (
-              <li key={point} className="typo-support leading-snug text-ink/90">
-                {point}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-    </motion.article>
-  );
-};
-
 const tilt = (deg: number, seconds: number) =>
   ({ "--yn-tilt": `${deg}deg`, "--yn-float": `${seconds}s` }) as CSSProperties;
 
@@ -167,111 +99,10 @@ const HomeStatCounter = ({ value, suffix }: { value: number; suffix: string }) =
   );
 };
 
-type HomeProject = {
-  name: string;
-  category: string;
-  description: string;
-  tags: string[];
-  logoUrl?: string | null;
-  href?: string;
-};
-
-const TAG_STOPWORDS = new Set([
-  "de", "la", "le", "les", "et", "pour", "du", "des", "aux", "au", "en", "un", "une",
-  "the", "of", "and", "a", "an", "for", "to", "in",
-]);
-
-function tagsFromText(...parts: Array<string | string[] | null | undefined>) {
-  const collected: string[] = [];
-  parts.forEach((part) => {
-    if (!part) return;
-    const values = Array.isArray(part) ? part : String(part).split(/[,|;/]+|\s+/);
-    values.forEach((value) => {
-      const tag = value.trim();
-      if (tag.length < 2) return;
-      if (TAG_STOPWORDS.has(tag.toLowerCase())) return;
-      if (collected.some((item) => item.toLowerCase() === tag.toLowerCase())) return;
-      collected.push(tag);
-    });
-  });
-  return collected.slice(0, 4);
-}
-
-function HomeProjectCard({ project, delay }: { project: HomeProject; delay: number }) {
-  const inner = (
-    <>
-      <div className="flex items-start justify-between gap-4 mb-2">
-        {project.logoUrl ? (
-          <img
-            src={project.logoUrl}
-            alt=""
-            className="h-12 max-w-[160px] object-contain object-left transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <span className="font-display text-[1.8rem] font-bold leading-none tracking-tight text-[#0f2847] dark:text-white transition-colors group-hover:text-gold">
-            {project.name}
-          </span>
-        )}
-        <span className="shrink-0 pt-1 text-sm font-bold uppercase tracking-wider text-gold">
-          {project.category}
-        </span>
-      </div>
-      <p className="mt-4 flex-1 text-base leading-relaxed text-slate-600 dark:text-white/70">
-        {project.description}
-      </p>
-      {project.tags.length ? (
-        <div className="mt-8 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-white/80"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      ) : null}
-    </>
-  );
-
-  const cardClass =
-    "group flex h-full min-h-[240px] flex-col rounded-[1.5rem] border border-slate-200/80 bg-white px-8 py-8 transition-all duration-300 hover:shadow-[0_20px_40px_-15px_rgba(15,40,71,0.08)] hover:-translate-y-1 dark:border-white/10 dark:bg-night-card/40 dark:hover:bg-night-card/70 dark:hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]";
-  const isExternal = Boolean(project.href && /^https?:\/\//i.test(project.href));
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay }}
-      viewport={{ once: true }}
-      className="h-full"
-    >
-      {project.href ? (
-        isExternal ? (
-          <a href={project.href} target="_blank" rel="noopener noreferrer" className={cardClass}>
-            {inner}
-          </a>
-        ) : (
-          <Link to={project.href} className={cardClass}>
-            {inner}
-          </Link>
-        )
-      ) : (
-        <div className={cardClass}>{inner}</div>
-      )}
-    </motion.article>
-  );
-}
-
 const Index = () => {
   const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const innovationPoints = useMemo(() => {
-    const points = t("home.innovationPoints", { returnObjects: true });
-    return Array.isArray(points) ? (points as string[]) : [];
-  }, [t, i18n.language]);
-
   const heroWords = useMemo(() => {
     const words = t("home.heroRotating", { returnObjects: true });
     return Array.isArray(words) ? (words as string[]) : [];
@@ -302,16 +133,6 @@ const Index = () => {
       cancelled = true;
     };
   }, []);
-
-  const homeMosaicImages = useMemo(
-    () => [
-      "/onboarding/onboarding-1.jpg",
-      "/onboarding/onboarding-2.jpg",
-      "/onboarding/onboarding-3.jpg",
-      "/onboarding/onboarding-4.jpg",
-    ],
-    []
-  );
 
   const handleOpenModal = (event: Event) => {
     if (event.isPast) {
@@ -435,24 +256,6 @@ const Index = () => {
     ];
   }, [t, i18n.language]);
 
-  const impactLocale = i18n.language || "fr";
-  const projectPoints = useMemo(
-    () => [t("home.proj1Category"), t("home.proj2Category"), t("home.proj3Category")],
-    [t]
-  );
-  const memberPoints = useMemo(
-    () => [t("home.statsMemberBuilders"), t("home.statsMemberLearners"), t("home.statsMemberMentors")],
-    [t]
-  );
-  const treePoints = useMemo(
-    () => [t("home.statsSiteBweremana"), t("home.statsSiteShaha"), t("home.statsSiteMukwija")],
-    [t]
-  );
-  const eventPoints = useMemo(
-    () => [t("events.workshop"), t("events.hackathon"), t("events.meetup")],
-    [t]
-  );
-
   useEffect(() => {
     setUpcomingEvents(fallbackEvents.slice(0, 4));
     const fetchUpcoming = async () => {
@@ -493,49 +296,6 @@ const Index = () => {
     void fetchUpcoming();
   }, [i18n.language, fallbackEvents, t]);
 
-  const hardcodedProjects: HomeProject[] = useMemo(
-    () => [
-      {
-        name: t("home.proj1Name"),
-        category: t("home.proj1Category"),
-        description: t("home.proj1Desc"),
-        tags: tagsFromText(t("home.proj1Tags", { returnObjects: true }) as string[]),
-        href: "/projects",
-      },
-      {
-        name: t("home.proj2Name"),
-        category: t("home.proj2Category"),
-        description: t("home.proj2Desc"),
-        tags: tagsFromText(t("home.proj2Tags", { returnObjects: true }) as string[]),
-        href: "/projects",
-      },
-      {
-        name: t("home.proj3Name"),
-        category: t("home.proj3Category"),
-        description: t("home.proj3Desc"),
-        tags: tagsFromText(t("home.proj3Tags", { returnObjects: true }) as string[]),
-        href: "/projects",
-      },
-      {
-        name: t("home.proj4Name"),
-        category: t("home.proj4Category"),
-        description: t("home.proj4Desc"),
-        tags: tagsFromText(t("home.proj4Tags", { returnObjects: true }) as string[]),
-        href: "/projects",
-      },
-    ],
-    [t]
-  );
-
-  const [projectsList, setProjectsList] = useState<HomeProject[]>([]);
-  const [usedFallbackProjects, setUsedFallbackProjects] = useState(false);
-
-  useEffect(() => {
-    if (usedFallbackProjects) setProjectsList(hardcodedProjects.slice(0, 4));
-  }, [hardcodedProjects, usedFallbackProjects]);
-
-  const displayHomeProjects = projectsList.slice(0, 4);
-
   const [latestBlogPosts, setLatestBlogPosts] = useState<HomeBlogPost[]>([]);
   const [blogPostsLoading, setBlogPostsLoading] = useState(true);
   const [blogPostsError, setBlogPostsError] = useState(false);
@@ -573,32 +333,6 @@ const Index = () => {
     fetchLatestBlog();
   }, []);
 
-  useEffect(() => {
-    const loadProjects = async () => {
-      try {
-        const items = await withTimeout(fetchHomeProjects(4));
-        const mapped: HomeProject[] = items.map((project) => {
-          const description = stripHtml(project.description);
-          return {
-            name: project.title,
-            category: project.category || t("home.projFallbackCategory"),
-            description,
-            tags: tagsFromText(project.tags, project.category, description),
-            logoUrl: project.featured_image,
-            href: `/projects/${project.slug}`,
-          };
-        });
-
-        setProjectsList(mapped);
-        setUsedFallbackProjects(false);
-      } catch {
-        setUsedFallbackProjects(true);
-      }
-    };
-
-    loadProjects();
-  }, [t]);
-
   const [apiProjects, setApiProjects] = useState<Awaited<ReturnType<typeof fetchProjects>>>([]);
 
   useEffect(() => {
@@ -620,51 +354,15 @@ const Index = () => {
   }, []);
 
   const showcaseProjects = useMemo(() => {
-    const demos = USE_DEMO_PROJECTS
-      ? DEMO_PROJECTS.map((demo) => ({
-          id: demo.id,
-          slug: demo.slug,
-          title: t(demo.titleKey),
-          category: demo.category,
-          shortPresentation: t(demo.descKey),
-          imageUrl: demo.imageUrl,
-          liveUrl: demo.liveUrl,
-        }))
-      : [];
-
-    if (!demos.length) {
-      return apiProjects.map((p) => ({
-        id: p.id,
-        slug: p.slug || p.id,
-        title: p.title,
-        category: p.category || 'Projet',
-        shortPresentation: stripHtml(p.description),
-        imageUrl: p.featured_image || '/projects/mission5.jpg',
-        liveUrl: p.live_url || null,
-      }));
-    }
-
-    const apiSlugs = new Set(apiProjects.map((p) => p.slug));
-    const apiTitles = new Set(apiProjects.map((p) => (p.title || '').toLowerCase().trim()));
-    const demosOnly = demos.filter(
-      (d) => !apiSlugs.has(d.slug) && !apiTitles.has(d.title.toLowerCase().trim())
-    );
-
-    const merged = [
-      ...apiProjects.map((p) => ({
-        id: p.id,
-        slug: p.slug || p.id,
-        title: p.title,
-        category: p.category || 'Projet',
-        shortPresentation: stripHtml(p.description),
-        imageUrl: p.featured_image || '/projects/mission5.jpg',
-        liveUrl: p.live_url || null,
-      })),
-      ...demosOnly,
-    ];
-
-    return merged.slice(0, 6);
-  }, [apiProjects, t, i18n.language]);
+    return apiProjects.slice(0, 6).map((p) => ({
+      id: p.id,
+      slug: p.slug || p.id,
+      title: p.title,
+      category: p.category || t("home.projFallbackCategory"),
+      shortPresentation: stripHtml(p.description),
+      imageUrl: p.featured_image || "/projects/mission5.jpg",
+    }));
+  }, [apiProjects, t]);
 
   return (
     <div className="relative min-h-screen text-foreground transition-colors duration-300">
@@ -851,6 +549,7 @@ const Index = () => {
       </section>
 
       {/* Section Solutions / Projets Phares */}
+      {showcaseProjects.length > 0 && (
       <section className="overflow-x-clip relative z-10 py-16 text-ink md:py-24">
         <Container>
           <BlurFade className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
@@ -863,7 +562,14 @@ const Index = () => {
           </BlurFade>
 
           <TiltOnScroll>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div
+            className={cn(
+              "mx-auto grid grid-cols-1 gap-6 lg:gap-8",
+              showcaseProjects.length === 1 && "max-w-md",
+              showcaseProjects.length === 2 && "max-w-4xl md:grid-cols-2",
+              showcaseProjects.length > 2 && "md:grid-cols-2 lg:grid-cols-3",
+            )}
+          >
             {showcaseProjects.map((project, i) => (
               <BlurFade key={project.id || project.slug} delay={(i % 3) * 0.1} className="h-full">
               <div
@@ -918,6 +624,7 @@ const Index = () => {
           </div>
         </Container>
       </section>
+      )}
 
       <EcosystemGalaxy />
 
