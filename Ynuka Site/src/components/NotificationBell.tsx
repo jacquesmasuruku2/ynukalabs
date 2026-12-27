@@ -43,7 +43,7 @@ function showBrowserNotification(n: SiteNotification) {
   try {
     const note = new Notification(n.title, {
       body: n.body,
-      icon: "/logo.PNG",
+      icon: "/logo.png",
       tag: n.id,
     });
     note.onclick = () => {

@@ -7,7 +7,7 @@ import { fetchProjects } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const ALL_CATEGORY = "__all__";
-const FALLBACK_IMAGE = "/mission5.jpg";
+const FALLBACK_IMAGE = "/projects/mission5.jpg";
 /** Même largeur / paddings que la barre de menu */
 const PAGE_SHELL =
   "mx-auto w-full max-w-[1200px] px-4 sm:px-6 md:px-8 lg:px-10";

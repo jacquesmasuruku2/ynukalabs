@@ -61,7 +61,7 @@ const About = () => {
 
   type AboutPartner = { name: string; logo: string; url: string };
   const hardcodedAboutPartners: AboutPartner[] = [
-    { name: "Wada", logo: "/partners/wada.jpg", url: "https://wada.org/" },
+    { name: "Wada", logo: "/partners/wada.png", url: "https://wada.org/" },
     { name: "Catalyst", logo: "/partners/Catalyst.jpg", url: "https://projectcatalyst.io/" },
     { name: "Ekival", logo: "/partners/Ekival.png", url: "https://ekival.com/" },
     { name: "ISDR-GL", logo: "/partners/partner1.png", url: "https://isdrgl.com" },
