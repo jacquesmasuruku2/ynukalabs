@@ -1,193 +1,88 @@
-# Welcome to GOMA HUB WEB3 Project
+# Site Ynuka Labs
 
-## Project info
+Le site public [ynukalabs.com](https://ynukalabs.com). Pour une vue d'ensemble avec les images, voir le [README du dépôt](../README.md).
 
-**URL du site quand le domaine sera acheté**: https://gomahub.com
+![Accueil du site](../docs/screenshots/accueil-sombre.jpg)
 
-**Project**: GOMA HUB WEB3 - Innovation Center in DR Congo
+## Installer et lancer
 
-**Development Team**:
-- **Lead Developer**: Jacques MASURUKU
-- **Collaboration**: Olivier MWATSIMULAMO
-- **Coordination**: Martin MUSAGARA & Boaz BANDU BALUME
-
-## How can I edit this code?
-
-There are several ways of editing your GOMA HUB WEB3 application.
-
-**Work with our development team**
-
-Contact our development team led by Jacques MASURUKU in collaboration with Olivier MWATSIMULAMO, coordinated by Martin MUSAGARA and Boaz BANDU BALUME.
-
-Changes made by our team will be manually committed to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in our development workflow.
-
-## Prerequisites
-
-- **Node.js** (v16+) or **Bun** (recommended)
-  - Install Node.js: [nvm](https://github.com/nvm-sh/nvm#installing-and-updating) or [nodejs.org](https://nodejs.org)
-  - Install Bun: [bun.sh](https://bun.sh)
-
-## Installation & Setup
-
-```sh
-# Step 1: Clone the repository
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install dependencies (choose one)
-# Option A: Using Bun (faster, recommended)
-bun install
-
-# Option B: Using npm
-npm ci
-
-# Step 4: Start the development server
-bun run dev    # if using bun
-npm run dev    # if using npm
-
-# Step 5: Build for production
-bun run build  # if using bun
-npm run build  # if using npm
-```
-
-## Important Notes
-
-⚠️ **Lock Files**: This project uses both `bun.lockb` and `package-lock.json` to ensure consistent dependency versions across all machines. **Always use `bun install` or `npm ci`** - never `npm install` or `bun add` to avoid changing lock files.
-
-✅ **Switching Machines**: When working on a different computer:
-```sh
-git clone <repo-url>
-cd <project-name>
-bun install  # This will use the exact versions from bun.lockb
-```
-
-All dependencies will be installed exactly as they were originally - nothing will be lost or changed.
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## Project Structure
-
-```
-ynukalabs/
-├── src/                  # Main application (React + TypeScript)
-├── public/              # Static assets for main site
-├── php/                 # Backend API for main site
-├── ynuka-admin/         # Admin panel (TanStack Start + React)
-│   ├── src/            # Admin UI components and pages
-│   ├── php-api/        # Admin API (separate from main API)
-│   └── ADMIN_SETUP.md  # Admin deployment instructions
-├── strapi/             # Headless CMS (optional)
-├── supabase/          # Database migrations
-├── .github/
-│   └── workflows/     # GitHub Actions for CI/CD
-└── dist/              # Build output (generated)
-```
-
-## 🛠️ Admin Panel
-
-The admin panel is located in the `ynuka-admin/` directory and provides a complete management interface for the website.
-
-**Access URL**: `https://admin.ynukalabs.com`
-
-### Quick Start (Development)
+Il faut Node.js 22.
 
 ```bash
-cd ynuka-admin
-npm install
-npm run dev  # Starts at http://localhost:5173
+npm ci
+npm run dev      # http://localhost:8080
 ```
 
-### Features
+| Commande | Rôle |
+| --- | --- |
+| `npm run dev` | Lance le site en développement |
+| `npm test` | Lance les tests |
+| `npm run build` | Produit `dist/`, avec les titres de chaque page et le sitemap |
+| `npm run preview` | Affiche le contenu de `dist/` |
+| `npm run lint` | Vérifie le style du code |
 
-- Complete CRUD interface for all database tables
-- User authentication with JWT tokens
-- Dashboard with key metrics
-- Responsive design with Radix UI
-- Real-time data updates with React Query
+Si les couleurs semblent fausses après un changement de `tailwind.config.ts`, relancez avec `npm run dev -- --force`.
 
-For complete setup instructions, see [ynuka-admin/ADMIN_SETUP.md](./ynuka-admin/ADMIN_SETUP.md)
+## Réglages
 
-## 📡 API Structure
+Le site s'ouvre sans réglage, mais l'API en ligne refuse les appels venant de `localhost`. Pour voir le contenu publié, lancez le [panneau admin](../admin-panel/README.md) et réglez `VITE_ADMIN_API_URL=http://localhost:3000`.
 
-### Main API (`/php/api.php`)
-- Public API for the website frontend
-- Handles: blog posts, events, donations, newsletter, etc.
-- Accessible at: `https://ynukalabs.com/php/api.php`
+Pour changer un réglage, créez un fichier `.env.local` (ignoré par Git). Ces valeurs sont **publiques** : n'y mettez aucun secret.
 
-### Admin API (`/ynuka-admin/php-api/api.php`)
-- Admin-only API with authentication
-- CRUD operations on all tables
-- JWT-based security
-- Deployed to: `https://admin.ynukalabs.com/api.php`
+| Variable | Rôle |
+| --- | --- |
+| `VITE_ADMIN_API_URL` | Adresse de l'API. Par défaut : `https://admin.ynukalabs.com` |
+| `VITE_GOOGLE_CLIENT_ID` | Connexion Google |
+| `VITE_FLUTTERWAVE_PUBLIC_KEY` | Dons par carte et Mobile Money |
+| `VITE_CARDANO_DONATION_ADDRESS_MAINNET`, `…_PREPROD` | Adresses de don Cardano |
+| `VITE_BLOCKFROST_PREPROD_PROJECT_ID` | Dons Cardano sur le réseau de test |
+| `VITE_LUMA_CALENDAR_ID`, `VITE_LUMA_EVENTS_URL` | Calendrier Luma |
+| `VITE_GOMA_DREP_ID`, `…_PROFILE_URL`, `…_DELEGATE_URL`, `…_COMMUNITY_URL` | Page Goma DRep |
+| `VITE_COMMUNITY_WHATSAPP_URL` | Lien du groupe WhatsApp |
 
-Both APIs share the same MySQL database.
+## Où se trouve quoi
 
-## 🚀 Deployment
-
-### GitHub Actions Workflow
-
-The project uses automated GitHub Actions for deployment:
-
-```yaml
-Workflow: .github/workflows/deploy-ssh.yml
-Triggers: Every push to main branch
-
-Steps:
-1. Build main frontend (Vite)
-2. Build admin panel (TanStack Start)
-3. Deploy to DirectAdmin via SSH + rsync
+```text
+src/
+├── pages/        une page par fichier (l'accueil est Index-final.tsx)
+├── components/   éléments réutilisables ; motion/ contient les animations
+├── data/         cours, équipe, réseaux sociaux, textes légaux
+├── config/       Luma, Goma DRep, identité légale, titres des pages
+├── i18n/         textes en français et en anglais
+├── lib/api.ts    tous les appels à l'API
+├── index.css     couleurs des modes sombre et clair
+└── test/         tests
+public/
+├── .htaccess       règles Apache : adresses, cache, compression
+├── luma-proxy.php  relaie le calendrier Luma
+└── share.php       aperçus WhatsApp, Facebook et LinkedIn
+tools/
+└── build-static-meta.mjs   titres des pages et sitemap, après le build
 ```
 
-### Manual Deployment
+`strapi/`, `supabase/` et une partie de `php/` viennent d'anciennes versions. Le contenu passe aujourd'hui par le [panneau admin](../admin-panel/README.md), mais les dons et la page `/admin` du site utilisent encore l'ancienne API PHP : ne supprimez pas ces dossiers sans vérifier.
 
-To trigger deployment manually:
-1. Go to GitHub repository → Actions tab
-2. Select "Deploy Ynukalabs to InterServer via SSH"
-3. Click "Run workflow"
+## Recettes
 
-## 📋 What technologies are used for this project?
+**Ajouter une page**
 
-**Main Frontend:**
-- Vite
-- TypeScript
-- React 18
-- shadcn-ui / Radix UI
-- Tailwind CSS
+1. Créez `src/pages/MaPage.tsx`.
+2. Ajoutez la route dans `src/App.tsx`.
+3. Ajoutez son titre et sa description dans `src/config/seoPages.json`.
+4. Ajoutez le lien dans `Navbar.tsx` ou `Footer.tsx`.
 
-**Admin Panel:**
-- Vite
-- TypeScript
-- TanStack Start (React)
-- TanStack Router & Query
-- Radix UI
-- Tailwind CSS
+**Ajouter un texte**
 
-**Backend:**
-- PHP 7.4+
-- MySQL
-- JWT Authentication
+Ajoutez la même clé dans `fr.json` et `en.json`, puis utilisez `t("section.cle")`. Un test échoue si une langue est oubliée.
 
-**Deployment:**
-- DirectAdmin (Shared Hosting)
-- GitHub Actions (CI/CD)
-- SSH + rsync
+**Ajouter une image**
 
+Mettez-la dans `public/`, à moins de 500 Ko et avec un nom en minuscules. Un test refuse les images trop lourdes ou introuvables.
 
+**Choisir une couleur**
+
+Utilisez `text-ink`, `text-gold`, `bg-night` et `bg-night-card`, qui s'adaptent seules aux deux modes. Vérifiez toujours le résultat en clair **et** en sombre.
+
+## Mettre en ligne
+
+Voir [Mettre en ligne](../README.md#mettre-en-ligne). L'erreur la plus fréquente est d'oublier `.htaccess`, qui est un fichier caché : sans lui, les pages donnent une erreur quand on ouvre leur lien direct.
