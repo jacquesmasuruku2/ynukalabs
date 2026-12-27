@@ -143,7 +143,7 @@ export const teamMembers: TeamMember[] = [
   slug: "jonas-makeke",
   name: "Jonas Makeke",
   role: "Communication Manager",
-  image: "/team/Jonas.png",
+  image: "/team/Jonas.jpg",
   description: "Membre de l'équipe Ynuka Labs.",
   social: {
     x: "https://x.com/jonas_makeke",
