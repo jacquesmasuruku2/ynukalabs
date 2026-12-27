@@ -81,6 +81,16 @@ Put it in `public/`, under 500 KB, with a lowercase name. A test rejects images 
 
 **Choose a colour**
 
+The palette comes from the logo:
+
+| Colour | Value | Use |
+| --- | --- | --- |
+| Logo blue | `#1b4591` | Accents in light mode, tints for dark backgrounds |
+| Logo yellow | `#f5e650` | Buttons, and accents in dark mode |
+| Dark blue | `#0f2a5a` | Text on yellow or white |
+
+Never put yellow text on white: it cannot be read. The `gold` token handles this by turning blue in light mode.
+
 Use `text-ink`, `text-gold`, `bg-night` and `bg-night-card`, which adapt to both modes. Always check the result in light **and** dark mode.
 
 ## Deployment
