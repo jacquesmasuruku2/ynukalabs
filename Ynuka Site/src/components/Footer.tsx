@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { PrivacyNote } from "@/components/PrivacyNote";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Mail, Phone, MapPin } from "lucide-react";
@@ -279,6 +280,7 @@ const Footer = () => {
               >
                 {submitting ? "..." : t("home.subscribe")}
               </button>
+              <PrivacyNote />
             </form>
           </div>
         </div>
@@ -288,6 +290,10 @@ const Footer = () => {
             <p className="text-sm text-ink/50 font-medium">
               © {new Date().getFullYear()} Ynuka Labs. {t("footer.rights")}
             </p>
+            <nav aria-label={t("legal.noticeLink")} className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-ink/60">
+              <Link to="/confidentialite" className="hover:text-gold">{t("legal.privacyLink")}</Link>
+              <Link to="/mentions-legales" className="hover:text-gold">{t("legal.noticeLink")}</Link>
+            </nav>
             <div className="flex items-center gap-2 text-sm text-ink/50 font-medium">
               <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink/5 border border-ink/10">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>

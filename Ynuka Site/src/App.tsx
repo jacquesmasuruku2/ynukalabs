@@ -40,6 +40,7 @@ const Team = lazy(() => import("./pages/Team"));
 const TeamMemberDetail = lazy(() => import("./pages/TeamMemberDetail"));
 const Catalog = lazy(() => import("./pages/Catalog"));
 const AuthCallback = lazy(() => import("./pages/AuthCallback"));
+const Legal = lazy(() => import("./pages/Legal"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -110,6 +111,8 @@ const App = () => (
                   </AdminRoute>
                 }
               />
+              <Route path="/confidentialite" element={<Legal kind="privacy" />} />
+              <Route path="/mentions-legales" element={<Legal kind="notice" />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>

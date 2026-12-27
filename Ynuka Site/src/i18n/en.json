@@ -1,4 +1,17 @@
 {
+  "legal": {
+    "privacyLink": "Privacy policy",
+    "noticeLink": "Legal notice",
+    "updated": "Last updated:",
+    "formNote": "Your information is only used to handle your request.",
+    "publisher": "Publisher",
+    "legalForm": "Legal form",
+    "registration": "Registration",
+    "director": "Publication manager",
+    "address": "Address",
+    "email": "Email",
+    "phone": "Phone"
+  },
   "errorPage": {
     "title": "This page ran into a problem",
     "text": "Please reload the page. If it keeps happening, write to contact@ynukalabs.com.",

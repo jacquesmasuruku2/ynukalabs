@@ -1,4 +1,17 @@
 {
+  "legal": {
+    "privacyLink": "Politique de confidentialité",
+    "noticeLink": "Mentions légales",
+    "updated": "Dernière mise à jour :",
+    "formNote": "Tes informations servent uniquement à traiter ta demande.",
+    "publisher": "Éditeur",
+    "legalForm": "Forme juridique",
+    "registration": "Immatriculation",
+    "director": "Responsable de publication",
+    "address": "Adresse",
+    "email": "Email",
+    "phone": "Téléphone"
+  },
   "errorPage": {
     "title": "Cette page a rencontré un problème",
     "text": "Recharge la page. Si le problème continue, écris-nous à contact@ynukalabs.com.",

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { PrivacyNote } from "@/components/PrivacyNote";
 import { useTranslation } from "react-i18next";
 import { Link2, Share2, Mail, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -365,6 +366,7 @@ const MotivationFormModal = ({
                 : (isFr ? "Soumettre" : "Submit")}
             </Button>
           </div>
+          <PrivacyNote />
         </form>
       </motion.div>
     </div>

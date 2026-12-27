@@ -1,3 +1,4 @@
+import { PrivacyNote } from "@/components/PrivacyNote";
 import { useState } from 'react';
 import { X, Calendar, MapPin, Users, Mail, Phone, User } from 'lucide-react';
 import './EventRegistrationModal.css';
@@ -208,6 +209,7 @@ const EventRegistrationModal = ({ isOpen, onClose, event }: EventRegistrationMod
               {isSubmitting ? 'Inscription en cours...' : 'Confirmer l\'inscription'}
             </button>
           </div>
+          <PrivacyNote />
         </form>
       </div>
     </div>

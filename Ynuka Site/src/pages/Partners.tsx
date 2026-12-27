@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { PrivacyNote } from "@/components/PrivacyNote";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/SectionHeading";
@@ -325,6 +326,7 @@ const Partners = () => {
                     <div className="md:col-span-2 flex justify-center mt-4">
                       <Button type="submit" className="w-full md:w-1/2" size="lg">Register</Button>
                     </div>
+                    <PrivacyNote className="md:col-span-2" />
                   </form>
                 </CardContent>
               </Card>

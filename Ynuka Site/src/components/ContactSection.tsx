@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { PrivacyNote } from "@/components/PrivacyNote";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { Mail, MapPin, RefreshCw, Send, ShieldCheck } from "lucide-react";
@@ -226,6 +227,7 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
                   <Send className="h-4 w-4" />
                 </button>
               </div>
+              <PrivacyNote />
             </form>
 
             <div className="flex h-full flex-col space-y-4">

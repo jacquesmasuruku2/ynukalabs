@@ -28,6 +28,8 @@ const pages: Record<string, { title: string; description: string }> = {
   '/luma-events': { title: 'Événements Ynuka Labs | Luma', description: 'Retrouvez les événements et rencontres de Ynuka Labs.' },
   '/contact': { title: 'Contact | Ynuka Labs', description: 'Contactez Ynuka Labs pour parler de formation, de collaboration, de projets et d’innovation numérique.' },
   '/services': { title: 'Services numériques et Web3 | Ynuka Labs', description: 'Découvrez les services de Ynuka Labs en formation, accompagnement, blockchain et innovation numérique.' },
+  '/confidentialite': { title: 'Politique de confidentialité | Ynuka Labs', description: 'Les données collectées par Ynuka Labs, leur usage, les services tiers et tes droits.' },
+  '/mentions-legales': { title: 'Mentions légales | Ynuka Labs', description: 'Éditeur, hébergement et conditions d’utilisation des contenus du site Ynuka Labs.' },
   '/soutenir': { title: 'Soutenir Ynuka Labs | Contribuer à l’innovation en RD Congo', description: 'Soutenez les programmes de Ynuka Labs et contribuez au développement des compétences numériques en RD Congo.' },
 };
 
