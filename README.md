@@ -27,7 +27,8 @@ The website and tools of **Ynuka Labs**, a Web3 innovation hub based in Goma, DR
 | [`admin-panel/`](admin-panel/README.md) | The admin panel and the API that serves the content | Next.js 16, Prisma, CockroachDB |
 | `mobile-app/` | The mobile app. It is still the Expo starter template | Expo, React Native |
 | `api/` | An old PHP script for activities | PHP |
-| `docs/screenshots/` | The images used in this README | |
+| `scripts/` | Deployment and restart script | Bash |
+| `docs/` | Images and contributors chart used in this README | |
 
 ## How it works
 
@@ -151,16 +152,41 @@ Read more in the [website guide](Ynuka%20Site/README.md) and the [admin panel gu
 
 ## Deployment
 
-Deployment is **manual**. Pushing to `main` runs the checks but does not update the website.
+Pushing to `main` runs the checks but does **not** update the website. Deployment starts by hand, from your computer or from GitHub.
 
-**The website** (Apache/PHP hosting at InterServer, behind Cloudflare)
+| Command | What it does |
+| --- | --- |
+| `scripts/deploy.sh site` | Tests, builds and uploads the website |
+| `scripts/deploy.sh admin` | Uploads the admin panel, builds it on the server, applies migrations, restarts it |
+| `scripts/deploy.sh restart` | Restarts the admin panel without deploying anything |
+| `scripts/deploy.sh all` | Deploys the admin panel, then the website |
+| `scripts/deploy.sh check` | Checks that the live website and API respond |
 
-1. In `Ynuka Site/`, run `npm run build`.
-2. Upload **everything** in `dist/` to the site root, including the hidden `.htaccess` file, `luma-proxy.php` and `share.php`.
-3. Do not delete the `php/` folder that is already on the server.
-4. Open `/about` and `/projects` directly in the browser to check that they work.
+Add `--dry-run` to see what would be uploaded without changing the server.
 
-**The admin panel:** see [its guide](admin-panel/README.md#deployment).
+### From your computer
+
+You need Node.js 22, `rsync` and SSH access to the server with a key. On Windows, use WSL.
+
+```bash
+cp scripts/deploy.env.example .env.deploy   # then fill it in, Git ignores it
+scripts/deploy.sh site --dry-run
+scripts/deploy.sh site
+```
+
+### From GitHub
+
+1. In **Settings → Secrets and variables → Actions**, add the secrets `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY` and `SSH_KNOWN_HOSTS` (the output of `ssh-keyscan -p PORT HOST`, run from a trusted network).
+2. In the **Variables** tab, add `SITE_DIR` and `ADMIN_DIR`. `SSH_PORT` and `ADMIN_NODE_SETUP` are optional.
+3. Open **Actions → Deploy → Run workflow** and choose a command. Dry run is on by default.
+
+### Good to know
+
+- The website is static: it never needs a restart. Only the admin panel does.
+- The script deletes nothing from the website folder, so `php/` and its configuration stay in place. It does not update `php/` either.
+- If the admin panel fails to build, the previous build is put back. Migrations already applied are not undone: back up the database first.
+- To go back to an earlier website version: `git switch --detach <commit>`, then `scripts/deploy.sh site`.
+- Without SSH, run `npm run build` in `Ynuka Site/` and upload everything in `dist/`, including the hidden `.htaccess` file.
 
 ## Security and data
 

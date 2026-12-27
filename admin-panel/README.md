@@ -73,7 +73,9 @@ The contact, newsletter, partnership and comment forms go through `src/lib/anti-
 ## Deployment
 
 1. Back up the database if the change contains a migration.
-2. On the server, run `npm run deploy` in `admin-panel/`. It installs, builds, then requests a restart.
+2. Run `scripts/deploy.sh admin` from the root of the repository. It uploads, builds on the server, then restarts. See [Deployment](../README.md#deployment).
 3. Open the admin panel and check that you can sign in, then check a page of the website.
+
+To restart without deploying, run `scripts/deploy.sh restart`.
 
 The move from the legacy PHP API to this one is described (in French) in [CUTOVER.md](CUTOVER.md).
