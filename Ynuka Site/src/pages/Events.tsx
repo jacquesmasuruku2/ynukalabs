@@ -165,11 +165,11 @@ const Events = () => {
 
   return (
     <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
-      <header className="border-b border-[#0f2847]/15 bg-night-card text-white">
+      <header className="border-b border-[#0f2847]/15 bg-night-card text-ink">
         <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6 md:px-8">
           <Link
             to="/blockchains#events"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-white/75 transition-colors hover:text-[#ffb800]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink/75 transition-colors hover:text-gold"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
             {t("events.navBackEcosystem")}
@@ -178,7 +178,7 @@ const Events = () => {
             <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
               {t("events.pageTitle")}
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm font-medium text-white/75 sm:text-base">
+            <p className="mt-1.5 max-w-2xl text-sm font-medium text-ink/75 sm:text-base">
               {t("events.pageIntro")}
             </p>
           </div>
@@ -191,8 +191,8 @@ const Events = () => {
                 className={cn(
                   "shrink-0 border-b-2 px-3 py-2.5 text-sm font-bold transition-colors sm:px-4",
                   activeAction === action.id
-                    ? "border-[#ffb800] text-[#ffb800]"
-                    : "border-transparent text-white/70 hover:text-white"
+                    ? "border-[#ffb800] text-gold"
+                    : "border-transparent text-ink/70 hover:text-ink"
                 )}
               >
                 {action.label}
@@ -205,16 +205,16 @@ const Events = () => {
       <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 md:px-8 md:py-10">
         {showAgenda ? (
           <section id="agenda" className="scroll-mt-28">
-            <aside className="mb-8 overflow-hidden bg-night-card text-white">
+            <aside className="mb-8 overflow-hidden bg-night-card text-ink">
               <div className="flex flex-col gap-4 px-5 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
                 <div className="min-w-0 text-center md:text-left">
-                  <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#ffb800]/90">
+                  <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-gold">
                     Luma
                   </p>
                   <h3 className="mt-1 text-lg font-extrabold tracking-tight">
                     {t("events.lumaTitle")}
                   </h3>
-                  <p className="mt-1.5 text-sm font-medium leading-snug text-white/75">
+                  <p className="mt-1.5 text-sm font-medium leading-snug text-ink/75">
                     {t("events.lumaInvite")}
                   </p>
                 </div>
@@ -230,7 +230,7 @@ const Events = () => {
                     href={LUMA_PUBLIC_PAGE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full inline-flex w-full items-center justify-center gap-2 border border-white/35 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 sm:w-auto"
+                    className="rounded-full inline-flex w-full items-center justify-center gap-2 border border-ink/35 px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-ink/10 sm:w-auto"
                   >
                     {t("events.lumaOpenExternal")}
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden />

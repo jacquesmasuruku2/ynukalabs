@@ -21,7 +21,7 @@ export function LogoMarquee({ logos }: { logos: MarqueeLogo[] }) {
               aria-hidden={copy || undefined}
               tabIndex={copy ? -1 : undefined}
               className={`mr-5 flex h-20 w-40 shrink-0 items-center justify-center rounded-2xl p-4 transition-transform duration-300 hover:-translate-y-1 md:mr-6 ${
-                item.dark ? "border border-white/20 bg-night-raised" : "bg-white"
+                item.dark ? "border border-white/20 bg-[#1b1926]" : "border border-ink/10 bg-white"
               }`}
             >
               <img src={item.logo} alt={copy ? "" : item.name} className="max-h-full max-w-full object-contain" />

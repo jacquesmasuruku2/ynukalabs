@@ -67,7 +67,7 @@ export function BlockchainCommunityJourney() {
   ];
 
   return (
-    <section id="community" className="relative scroll-mt-28 py-14 text-white md:py-20 bg-transparent">
+    <section id="community" className="relative scroll-mt-28 py-14 text-ink md:py-20 bg-transparent">
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 md:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Compact Glassmorphic Card (no extra empty space) */}
@@ -78,20 +78,20 @@ export function BlockchainCommunityJourney() {
             transition={transition}
             className="flex flex-col lg:col-span-5 lg:sticky lg:top-28"
           >
-            <div className="relative flex flex-col rounded-3xl border border-white/10 bg-night-card/80 p-6 shadow-2xl backdrop-blur-xl sm:p-8 md:p-9">
+            <div className="relative flex flex-col rounded-3xl border border-ink/10 bg-night-card/80 p-6 shadow-2xl backdrop-blur-xl sm:p-8 md:p-9">
               <div>
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#38bdf8]">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-sky-600 dark:text-[#38bdf8]">
                   {t("blockchainJourney.eyebrow")}
                 </p>
-                <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-white leading-[1.15] sm:text-3xl lg:text-[2.25rem]">
+                <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink leading-[1.15] sm:text-3xl lg:text-[2.25rem]">
                   {t("blockchainJourney.title")}
                 </h2>
-                <div className="mt-4 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-300/90">
+                <div className="mt-4 space-y-2.5 text-xs sm:text-sm leading-relaxed text-ink/80">
                   <p>{t("blockchainJourney.subtitle")}</p>
-                  <p className="text-slate-400">
+                  <p className="text-ink/60">
                     {t("blockchainJourney.subtitle2")}
                   </p>
-                  <p className="font-semibold text-white/95 pt-0.5">
+                  <p className="font-semibold text-ink/95 pt-0.5">
                     {t("blockchainJourney.subtitle3")}
                   </p>
                 </div>
@@ -133,10 +133,10 @@ export function BlockchainCommunityJourney() {
                     {step.number}
                   </span>
                   <div>
-                    <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+                    <h3 className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
                       {step.title}
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300/80">
+                    <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-ink/75">
                       {step.description}
                     </p>
 
@@ -144,7 +144,7 @@ export function BlockchainCommunityJourney() {
                       <div className="mt-2.5">
                         <Link
                           to={step.to}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38bdf8] transition-colors hover:text-white sm:text-sm"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-[#38bdf8] transition-colors hover:text-ink sm:text-sm"
                         >
                           <span>{step.action}</span>
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -158,36 +158,36 @@ export function BlockchainCommunityJourney() {
                           <a
                             {...external(telegram.href)}
                             aria-label="Telegram"
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-all hover:border-[#38bdf8]/50 hover:bg-white/15 hover:text-white"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-ink/5 px-3 py-1.5 text-xs font-semibold text-ink/90 transition-all hover:border-[#38bdf8]/50 hover:bg-ink/15 hover:text-ink"
                           >
-                            <Send className="h-3.5 w-3.5 text-[#38bdf8]" />
+                            <Send className="h-3.5 w-3.5 text-sky-600 dark:text-[#38bdf8]" />
                             <span>Telegram</span>
                           </a>
                         )}
                         <a
                           {...external(whatsappUrl)}
                           aria-label="WhatsApp"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-all hover:border-emerald-400/50 hover:bg-white/15 hover:text-white"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-ink/5 px-3 py-1.5 text-xs font-semibold text-ink/90 transition-all hover:border-emerald-400/50 hover:bg-ink/15 hover:text-ink"
                         >
-                          <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                          <MessageCircle className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                           <span>WhatsApp</span>
                         </a>
                         {x && (
                           <a
                             {...external(x.href)}
                             aria-label="X"
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-all hover:border-slate-400/50 hover:bg-white/15 hover:text-white"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-ink/5 px-3 py-1.5 text-xs font-semibold text-ink/90 transition-all hover:border-slate-400/50 hover:bg-ink/15 hover:text-ink"
                           >
-                            <X className="h-3.5 w-3.5 text-slate-300" />
+                            <X className="h-3.5 w-3.5 text-ink/80" />
                             <span>X</span>
                           </a>
                         )}
                         <a
                           {...external(facebookUrl)}
                           aria-label="Facebook"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-all hover:border-blue-400/50 hover:bg-white/15 hover:text-white"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-ink/5 px-3 py-1.5 text-xs font-semibold text-ink/90 transition-all hover:border-blue-400/50 hover:bg-ink/15 hover:text-ink"
                         >
-                          <FacebookLogo weight="fill" className="h-3.5 w-3.5 text-blue-400" />
+                          <FacebookLogo weight="fill" className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" />
                           <span>Facebook</span>
                         </a>
                       </div>

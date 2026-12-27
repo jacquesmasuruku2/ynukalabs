@@ -600,7 +600,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
                 {imagePreview ? (
                   <img src={imagePreview} alt="" className="h-full w-full object-cover" />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-xs text-slate-400">
+                  <div className="flex h-full items-center justify-center text-xs text-ink/60">
                     {t("events.proposalPosterPick")}
                   </div>
                 )}
@@ -618,7 +618,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
                   <MapPin className="h-3.5 w-3.5" aria-hidden />
                   {locationPreview}
                 </p>
-                <p className="text-[0.7rem] font-bold uppercase tracking-wide text-[#ffb800]">
+                <p className="text-[0.7rem] font-bold uppercase tracking-wide text-gold">
                   {form.category}
                 </p>
               </div>

@@ -21,10 +21,10 @@ const doodle = {
 /** Grand bouton en relief qui s'enfonce au clic, entouré de traits qui se dessinent. */
 export function ConnectCta({ caption, label, to }: { caption: string; label: string; to: string }) {
   return (
-    <section className="relative overflow-hidden px-4 py-24 text-center text-white md:py-32">
-      <p className="mx-auto mb-10 max-w-sm -rotate-2 text-lg italic text-white/80">{caption}</p>
+    <section className="relative overflow-hidden px-4 py-24 text-center text-ink md:py-32">
+      <p className="mx-auto mb-10 max-w-sm -rotate-2 text-lg italic text-ink/70">{caption}</p>
       <div className="relative mx-auto w-fit">
-        <svg {...doodle} viewBox="0 0 120 120" className="absolute -left-12 -top-16 h-20 w-20 text-[#ffb800] md:-left-28 md:h-28 md:w-28">
+        <svg {...doodle} viewBox="0 0 120 120" className="absolute -left-12 -top-16 h-20 w-20 text-gold md:-left-28 md:h-28 md:w-28">
           <motion.path d="M100 70 L72 14" {...draw(0.3)} />
           <motion.path d="M80 88 L22 48" {...draw(0.45)} />
           <motion.path d="M74 108 L8 104" {...draw(0.6)} />

@@ -48,7 +48,7 @@ const ToolsGridSection = ({ showHeading = true }: ToolsGridSectionProps) => {
               transition={{ ...fadeUp.transition, delay: i * 0.1 }}
               className="glass rounded-card p-6 hover:border-primary/30 transition-colors"
             >
-              <tool.icon className="h-8 w-8 text-primary mb-4" />
+              <tool.icon className="h-8 w-8 text-gold mb-4" />
               <h3 className="font-display text-lg font-semibold mb-2">{tool.title}</h3>
               <p className="text-sm text-muted-foreground mb-4">{tool.desc}</p>
               <Button variant="outline-glow" size="sm">

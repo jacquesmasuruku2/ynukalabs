@@ -2,7 +2,7 @@
    Les états finaux valent `none` pour ne pas casser backdrop-filter / position: fixed. */
 
 @keyframes yn-blur-fade {
-  from { opacity: 0; filter: blur(8px); translate: 0 14px; }
+  from { opacity: 0; filter: blur(6px); translate: 0 10px; }
   to { opacity: 1; filter: none; translate: none; }
 }
 .yn-reveal { opacity: 0; }
@@ -10,6 +10,9 @@
   opacity: 1;
   animation: yn-blur-fade 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--yn-delay, 0s) backwards;
 }
+
+/* Rien ne démarre sous l'écran de chargement */
+html:not([data-ready]) .yn-reveal { animation-play-state: paused; }
 
 /* Bandeau partenaires */
 @keyframes yn-marquee { to { transform: translateX(-50%); } }
@@ -23,11 +26,11 @@
 .yn-marquee:focus-within .yn-marquee-track { animation-play-state: paused; }
 
 /* Photos inclinées et flottantes */
-@keyframes yn-float { 50% { translate: 0 -8px; } }
+@keyframes yn-float { 50% { translate: 0 -5px; } }
 .yn-float {
   rotate: var(--yn-tilt, 0deg);
   animation: yn-float var(--yn-float, 6s) ease-in-out infinite;
-  transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: rotate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .yn-float:hover { rotate: 0deg; }
 
@@ -35,23 +38,12 @@
 @keyframes yn-nudge { 0%, 45%, 100% { translate: 0 0; } 22% { translate: 0 6px; } }
 .yn-nudge { animation: yn-nudge 2.6s ease-in-out infinite; }
 
-/* Reflet qui parcourt la bordure d'un bouton */
-@keyframes yn-shine { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
-.yn-shine { position: relative; display: inline-flex; border-radius: 999px; }
-.yn-shine::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  padding: 2px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(transparent 20%, #fff 32%, #ffb800 45%, #00e7df 55%, transparent 70%) 0 0 / 300% 300%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: yn-shine 5s linear infinite alternate;
+/* Pastilles physiques : elles entrent par le haut de leur zone, sans passer sur le texte */
+.yn-pit[data-live="true"] {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%);
+  mask-image: linear-gradient(transparent, #000 18%);
 }
-
-/* Pastilles physiques */
 .yn-pill {
   display: inline-flex;
   align-items: center;
@@ -103,24 +95,23 @@
 
 @media (prefers-reduced-motion: reduce) {
   .yn-reveal { opacity: 1; }
-  .yn-reveal[data-visible="true"], .yn-float, .yn-nudge, .yn-shine::after { animation: none; }
+  .yn-reveal[data-visible="true"], .yn-float, .yn-nudge { animation: none; }
   .yn-marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
   .yn-marquee-track > [aria-hidden="true"] { display: none; }
 }
 
 /* ---------- Mode sombre : dégradés, lueurs, orbites ---------- */
 
-/* Mots mis en avant : dégradé qui glisse lentement */
-@keyframes yn-gradient-x { to { background-position: 200% 50%; } }
+/* Mots mis en avant : dégradé fixe, teintes plus soutenues sur fond clair */
 .yn-gradient-text {
   color: transparent;
-  background: linear-gradient(90deg, #ffb800, #ff7a59, #a855f7, #00e7df, #a855f7, #ff7a59, #ffb800) 0 50% / 200% 100%;
+  background: linear-gradient(90deg, #b45309, #db2777 55%, #7c3aed);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  animation: yn-gradient-x 12s linear infinite;
 }
+.dark .yn-gradient-text { background-image: linear-gradient(90deg, #ffb800, #ff7a59 45%, #b57bff); }
 
 /* Point lumineux avec onde */
 @keyframes yn-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
@@ -179,12 +170,12 @@
     radial-gradient(circle at 36% 42%, rgb(168 85 247 / 0.28), transparent 46%),
     radial-gradient(circle at 66% 66%, rgb(255 184 0 / 0.14), transparent 40%);
 }
-.yn-star { position: absolute; border-radius: 50%; background: #fff; opacity: 0.1; animation: yn-twinkle 4s ease-in-out infinite; }
+.yn-star { position: absolute; border-radius: 50%; background: rgb(var(--ink)); opacity: 0.1; animation: yn-twinkle 4s ease-in-out infinite; }
 .yn-ring {
   position: absolute;
   inset: var(--yn-inset);
   border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 0.13);
+  border: 1px solid rgb(var(--ink) / 0.13);
   pointer-events: none;
   animation: yn-orbit var(--yn-turn) linear infinite;
 }
@@ -196,14 +187,14 @@
   position: absolute;
   inset: 33%;
   border-radius: 50%;
-  background: repeating-conic-gradient(rgb(255 255 255 / 0.4) 0 1.2deg, transparent 1.2deg 18deg);
+  background: repeating-conic-gradient(rgb(var(--ink) / 0.35) 0 1.2deg, transparent 1.2deg 18deg);
   -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%, #000 66%, transparent 70%);
   mask: radial-gradient(circle, transparent 52%, #000 54%, #000 66%, transparent 70%);
   animation: yn-orbit 90s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .yn-gradient-text, .yn-dot::after, .yn-beam::before, .yn-ring, .yn-planet > *, .yn-star, .yn-rays { animation: none; }
+  .yn-dot::after, .yn-beam::before, .yn-ring, .yn-planet > *, .yn-star, .yn-rays { animation: none; }
 }
 
 /* ---------- Mise en page : héros, cartes, cadre de chiffres ---------- */
@@ -216,9 +207,9 @@ h1.yn-hero-title {
 .yn-hero-title .yn-gradient-text { padding-bottom: 0.14em; }
 
 .yn-card {
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(var(--ink) / 0.1);
   border-radius: 1rem;
-  background: linear-gradient(rgb(255 255 255 / 0.055), transparent) #050409;
+  background: linear-gradient(rgb(var(--ink) / 0.04), transparent) rgb(var(--night-card));
 }
 
 /* Défilement horizontal discret des raccourcis */
@@ -230,7 +221,7 @@ h1.yn-hero-title {
 .yn-chips::-webkit-scrollbar { display: none; }
 
 /* Cadre avec repères « + » aux quatre coins */
-.yn-frame { position: relative; border: 1px solid rgb(255 255 255 / 0.14); background: #050409; }
+.yn-frame { position: relative; border: 1px solid rgb(var(--ink) / 0.14); background: rgb(var(--night-card)); }
 .yn-frame > i {
   position: absolute;
   z-index: 1;
@@ -239,8 +230,8 @@ h1.yn-hero-title {
   translate: -50% -50%;
   pointer-events: none;
   background:
-    linear-gradient(#fff 0 0) center / 13px 1px no-repeat,
-    linear-gradient(#fff 0 0) center / 1px 13px no-repeat;
+    linear-gradient(rgb(var(--ink)) 0 0) center / 13px 1px no-repeat,
+    linear-gradient(rgb(var(--ink)) 0 0) center / 1px 13px no-repeat;
   opacity: 0.75;
 }
 .yn-figure {
@@ -249,3 +240,13 @@ h1.yn-hero-title {
   font-weight: 600;
   letter-spacing: -0.045em;
 }
+
+/* ---------- Bouton clair / sombre ---------- */
+@keyframes yn-theme-icon { from { opacity: 0; rotate: -90deg; scale: 0.5; } }
+.yn-theme-icon { animation: yn-theme-icon 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* La nouvelle teinte s'ouvre en cercle depuis le bouton (voir ThemeToggle) */
+html[data-theme-switch]::view-transition-old(root),
+html[data-theme-switch]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Couleurs figées pendant la capture : pas de fondu parasite */
+html[data-theme-switch] *, html[data-theme-switch] *::before, html[data-theme-switch] *::after { transition: none !important; }

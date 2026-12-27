@@ -254,7 +254,7 @@ const GomaDrep = () => {
                   href={profileHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full inline-flex items-center justify-center gap-2 bg-night-raised px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-night-raised"
+                  className="rounded-full inline-flex items-center justify-center gap-2 bg-night-raised px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-night-raised"
                 >
                   {t("gomaDrep.viewProfile")}
                   <ExternalLink className="h-4 w-4" aria-hidden />
@@ -290,11 +290,11 @@ const GomaDrep = () => {
       </section>
 
       {/* 5. Communauté */}
-      <section id="communaute" className="scroll-mt-28 bg-night-card py-16 text-white md:py-20">
+      <section id="communaute" className="scroll-mt-28 bg-night-card py-16 text-ink md:py-20">
         <div className="container mx-auto px-4 text-center">
           <motion.div {...fadeUp} className="mx-auto max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{t("gomaDrep.communityTitle")}</h2>
-            <p className="mt-4 text-base leading-relaxed text-white/80 md:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-ink/80 md:text-lg">
               {t("gomaDrep.communitySubtitle")}
             </p>
             {communityHref ? (
@@ -309,10 +309,10 @@ const GomaDrep = () => {
               </a>
             ) : (
               <>
-                <span className="mt-8 inline-flex cursor-not-allowed rounded-full items-center justify-center gap-2 bg-white/20 px-7 py-3 text-sm font-bold text-white/70">
+                <span className="mt-8 inline-flex cursor-not-allowed rounded-full items-center justify-center gap-2 bg-ink/20 px-7 py-3 text-sm font-bold text-ink/70">
                   {t("gomaDrep.joinButton")}
                 </span>
-                <p className="mt-3 text-sm text-white/60">{t("gomaDrep.communityPending")}</p>
+                <p className="mt-3 text-sm text-ink/60">{t("gomaDrep.communityPending")}</p>
               </>
             )}
           </motion.div>

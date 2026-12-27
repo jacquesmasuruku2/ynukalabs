@@ -309,7 +309,7 @@ const OpportunityDetail = () => {
               </Link>
             </Button>
             
-            <span className="text-sm font-medium text-primary bg-primary/10 px-4 py-2 rounded-full inline-block mb-4">
+            <span className="text-sm font-medium text-gold bg-primary/10 px-4 py-2 rounded-full inline-block mb-4">
               {opportunity.category}
             </span>
             

@@ -17,11 +17,11 @@ const buttonVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/85 hover:scale-[1.02]",
         ghost: "hover:bg-muted/80 hover:text-foreground dark:hover:bg-white/10",
-        link: "text-primary underline-offset-4 hover:underline hover:scale-100",
+        link: "text-gold underline-offset-4 hover:underline hover:scale-100",
         glow:
           "bg-primary text-primary-foreground glow-cyan font-display font-semibold tracking-wide hover:scale-[1.05] hover:brightness-110 active:scale-[0.98]",
         "outline-glow":
-          "border border-primary/60 text-primary hover:bg-primary/10 hover:scale-[1.03] font-display font-semibold tracking-wide",
+          "border border-primary/60 text-gold hover:bg-primary/10 hover:scale-[1.03] font-display font-semibold tracking-wide",
       },
       size: {
         default: "h-10 px-4 py-2",

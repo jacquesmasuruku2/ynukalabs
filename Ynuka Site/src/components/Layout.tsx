@@ -10,8 +10,6 @@ import { usePageBlurTransition } from "@/hooks/usePageBlurTransition";
 import { ScrollProgress } from "./motion/ScrollProgress";
 import { cn } from "@/lib/utils";
 
-import CursorRingField from "./ui/CursorRingField";
-
 const Layout = ({ children }: { children: ReactNode }) => {
   const { isLoading, handlePreloaderComplete } = useGlobalLoader();
   const { pathname } = useLocation();
@@ -21,14 +19,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
   const isHome = pathname === "/";
 
   return (
-    <div className="min-h-screen flex flex-col bg-night-card text-foreground transition-colors duration-300 dark:bg-background relative">
-      <div className="fixed inset-0 z-[-1] opacity-40 pointer-events-none">
-        <CursorRingField 
-          background="#000000" 
-          colors={["#ffb800", "#00e7df", "#a855f7"]} 
-          density={130}
-        />
-      </div>
+    <div className="min-h-screen flex flex-col relative text-foreground">
       <ScrollProgress />
       <PresenceTracker />
       <Preloader onComplete={handlePreloaderComplete} />

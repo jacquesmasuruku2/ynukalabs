@@ -79,7 +79,7 @@ const EventEspace = () => {
   if (!id || !registrationId) {
     return (
       <div className="mx-auto max-w-lg px-4 py-24 text-center">
-        <MessageCircle className="mx-auto mb-4 h-10 w-10 text-[#ffb800]" />
+        <MessageCircle className="mx-auto mb-4 h-10 w-10 text-gold" />
         <p className="mb-4 text-[#0f2847] dark:text-white">
           {isFr
             ? "Connectez-vous pour accéder à votre espace d'échange."

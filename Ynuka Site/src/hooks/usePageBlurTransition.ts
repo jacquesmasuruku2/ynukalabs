@@ -12,10 +12,10 @@ export function usePageBlurTransition(ref: RefObject<HTMLElement>) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     ref.current?.animate(
       [
-        { opacity: 0, filter: "blur(8px)" },
+        { opacity: 0, filter: "blur(4px)" },
         { opacity: 1, filter: "blur(0px)" },
       ],
-      { duration: 420, easing: "ease-out" },
+      { duration: 280, easing: "ease-out" },
     );
   }, [pathname, ref]);
 }

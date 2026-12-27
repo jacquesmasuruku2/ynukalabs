@@ -116,7 +116,7 @@ const Catalog = () => {
             sections.map((section, si) => (
             <div key={si}>
               <div className="flex items-center gap-3 mb-8">
-                <section.icon className="h-6 w-6 text-primary" />
+                <section.icon className="h-6 w-6 text-gold" />
                 <h2 className="font-display text-2xl font-bold">{section.category}</h2>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
@@ -129,7 +129,7 @@ const Catalog = () => {
                   >
                     <h3 className="font-display font-semibold mb-2">{item.title}</h3>
                     <p className="text-sm text-muted-foreground mb-4">{item.desc}</p>
-                    <Button variant="link" className="p-0 h-auto text-primary">
+                    <Button variant="link" className="p-0 h-auto text-gold">
                       <Download className="mr-1 h-3 w-3" /> {t("resources.access")}
                     </Button>
                   </motion.div>

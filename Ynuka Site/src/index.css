@@ -16,6 +16,12 @@
   :root {
     color-scheme: light;
 
+    --ink: 20 18 30;
+    --gold: 158 98 0;
+    --night: 255 255 255;
+    --night-card: 249 249 251;
+    --night-raised: 238 238 243;
+
     --brand-navy: 218 52% 11%;
     --brand-navy-muted: 218 38% 18%;
     --brand-gold: 43 100% 50%;
@@ -86,6 +92,12 @@
   .dark {
     color-scheme: dark;
 
+    --ink: 255 255 255;
+    --gold: 255 184 0;
+    --night: 0 0 0;
+    --night-card: 10 9 16;
+    --night-raised: 27 25 38;
+
     --brand-navy: 0 0% 0%;
     --brand-navy-muted: 250 20% 12%;
 
@@ -130,7 +142,7 @@
     --sidebar-border: 250 6% 16%;
     --sidebar-ring: var(--brand-gold);
 
-    --ujuzi-border-subtle: rgba(255, 255, 255, 0.1);
+    --ujuzi-border-subtle: rgb(var(--ink) / 0.1);
   }
 }
 
@@ -145,17 +157,17 @@
     font-size: var(--text-body);
     font-weight: 400;
     line-height: 1.6;
-    transition: background-color 0.3s, color 0.3s;
-    background-color: hsl(var(--brand-navy));
-    background-image: linear-gradient(rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.9)), url('/network-motif.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
+    
+    background-color: rgb(var(--night));
+  }
+
+  /* Un bloc `.dark` isolé (photo sombre) garde ses couleurs en thème clair. */
+  .dark {
+    color: hsl(var(--foreground));
   }
 
   html {
-    scrollbar-color: #ffb800 #15131c;
+    scrollbar-color: #ffb800 transparent;
     scrollbar-width: thin;
   }
 
@@ -170,7 +182,10 @@
   }
 
   .dark body {
-    background-color: hsl(var(--brand-navy));
+    background-image: linear-gradient(rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.9)), url('/network-motif.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
   }
 
   html {
@@ -202,23 +217,23 @@
   .glass {
     backdrop-filter: blur(8px);
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgb(var(--ink) / 0.1);
     box-shadow: none;
     color: hsl(var(--foreground));
   }
 
   .dark .glass {
     background: transparent;
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: rgb(var(--ink) / 0.1);
     box-shadow: none;
     color: hsl(var(--foreground));
   }
 
   /* Cartes de contenu (pages sous main, hors accueil isolé) */
   main.site-inner-pages .glass {
-    background: linear-gradient(rgb(255 255 255 / 0.055), transparent) !important;
+    background: linear-gradient(rgb(var(--ink) / 0.045), transparent) !important;
     color: hsl(var(--foreground));
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgb(var(--ink) / 0.1) !important;
     border-radius: 1rem;
     box-shadow: none;
     backdrop-filter: blur(8px);
@@ -231,7 +246,7 @@
     border-color: rgba(255, 184, 0, 0.4) !important;
   }
 
-  main.site-inner-pages .glass .font-display,
+  main.site-inner-pages .glass .font-display:not(button),
   main.site-inner-pages .glass h3 {
     color: hsl(var(--foreground));
   }
@@ -317,7 +332,7 @@
     background: transparent;
     color: hsl(var(--foreground));
     border-radius: 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgb(var(--ink) / 0.1);
     box-shadow: none;
     backdrop-filter: blur(8px);
   }
@@ -537,7 +552,7 @@ h4.uppercase {
   animation-play-state: paused;
   transform: translateY(-8px);
   border-color: rgb(255 184 0 / 0.5);
-  background-color: rgb(255 255 255 / 0.08);
+  background-color: rgb(var(--ink) / 0.06);
 }
 
 @media (prefers-reduced-motion: reduce) {

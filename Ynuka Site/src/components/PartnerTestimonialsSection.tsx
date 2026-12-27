@@ -99,12 +99,12 @@ export function PartnerTestimonialsSection() {
   const isEn = i18n.language?.startsWith("en");
 
   return (
-    <section className="relative overflow-hidden py-12 md:py-18 bg-transparent text-white">
+    <section className="relative overflow-hidden py-12 md:py-18 bg-transparent text-ink">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 md:px-8">
         {/* Header : ligne courte + titre en lettres espacées */}
         <div className="flex flex-col items-center justify-center text-center mb-12 md:mb-16">
           <div className="h-[2px] w-12 bg-white/70 mb-4 rounded-full" aria-hidden="true" />
-          <h2 className="font-display text-lg sm:text-xl md:text-2xl font-extrabold uppercase tracking-[0.25em] text-white">
+          <h2 className="font-display text-lg sm:text-xl md:text-2xl font-extrabold uppercase tracking-[0.25em] text-ink">
             {isEn ? "WHAT THEY SAY ABOUT US" : "CE QU'ILS DISENT DE NOUS"}
           </h2>
         </div>
@@ -120,13 +120,13 @@ export function PartnerTestimonialsSection() {
               {/* Quote text without background */}
               <div className="flex items-start gap-2.5 min-h-[90px] px-2 text-left">
                 <svg
-                  className="h-5 w-5 shrink-0 fill-current text-white/30 mt-0.5"
+                  className="h-5 w-5 shrink-0 fill-current text-ink/30 mt-0.5"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                 </svg>
-                <p className="text-xs leading-relaxed text-slate-300 line-clamp-4">
+                <p className="text-xs leading-relaxed text-ink/80 line-clamp-4">
                   {getQuote(prevItem)}
                 </p>
               </div>
@@ -145,7 +145,7 @@ export function PartnerTestimonialsSection() {
                     className="h-full w-full object-cover grayscale-[20%]"
                   />
                 </div>
-                <h4 className="mt-2 font-display text-xs font-semibold text-slate-300 truncate max-w-[160px]">
+                <h4 className="mt-2 font-display text-xs font-semibold text-ink/80 truncate max-w-[160px]">
                   {prevItem.name}
                 </h4>
                 <p className="text-[11px] text-slate-500 truncate max-w-[160px]">
@@ -169,13 +169,13 @@ export function PartnerTestimonialsSection() {
                   <div className="relative w-full rounded-2xl bg-night-card px-6 py-6 sm:px-7 sm:py-7 shadow-[0_16px_40px_-10px_rgba(26,100,245,0.45)]">
                     <div className="flex items-start gap-3 sm:gap-3.5">
                       <svg
-                        className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 fill-current text-white/50"
+                        className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 fill-current text-ink/50"
                         viewBox="0 0 24 24"
                         aria-hidden="true"
                       >
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                       </svg>
-                      <p className="text-xs sm:text-sm font-medium leading-relaxed text-white">
+                      <p className="text-xs sm:text-sm font-medium leading-relaxed text-ink">
                         {getQuote(currentItem)}
                       </p>
                     </div>
@@ -188,17 +188,17 @@ export function PartnerTestimonialsSection() {
 
                   {/* Active Avatar & Author */}
                   <div className="flex flex-col items-center text-center">
-                    <div className="h-14 w-14 rounded-full ring-2 ring-[#0e2350] ring-offset-2 ring-offset-transparent shadow-lg overflow-hidden bg-white/10">
+                    <div className="h-14 w-14 rounded-full ring-2 ring-[#0e2350] ring-offset-2 ring-offset-transparent shadow-lg overflow-hidden bg-ink/10">
                       <img
                         src={currentItem.avatar}
                         alt={currentItem.name}
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <h3 className="mt-2.5 font-display text-sm sm:text-base font-bold text-white tracking-tight">
+                    <h3 className="mt-2.5 font-display text-sm sm:text-base font-bold text-ink tracking-tight">
                       {currentItem.name}
                     </h3>
-                    <p className="mt-0.5 text-xs text-slate-300/80 font-medium">
+                    <p className="mt-0.5 text-xs text-ink/75 font-medium">
                       {currentItem.role}
                     </p>
                   </div>
@@ -214,13 +214,13 @@ export function PartnerTestimonialsSection() {
               {/* Quote text without background */}
               <div className="flex items-start gap-2.5 min-h-[90px] px-2 text-left">
                 <svg
-                  className="h-5 w-5 shrink-0 fill-current text-white/30 mt-0.5"
+                  className="h-5 w-5 shrink-0 fill-current text-ink/30 mt-0.5"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                 </svg>
-                <p className="text-xs leading-relaxed text-slate-300 line-clamp-4">
+                <p className="text-xs leading-relaxed text-ink/80 line-clamp-4">
                   {getQuote(nextItem)}
                 </p>
               </div>
@@ -239,7 +239,7 @@ export function PartnerTestimonialsSection() {
                     className="h-full w-full object-cover grayscale-[20%]"
                   />
                 </div>
-                <h4 className="mt-2 font-display text-xs font-semibold text-slate-300 truncate max-w-[160px]">
+                <h4 className="mt-2 font-display text-xs font-semibold text-ink/80 truncate max-w-[160px]">
                   {nextItem.name}
                 </h4>
                 <p className="text-[11px] text-slate-500 truncate max-w-[160px]">
@@ -261,7 +261,7 @@ export function PartnerTestimonialsSection() {
                   "rounded-full transition-all duration-300",
                   activeIndex === i
                     ? "h-2.5 w-2.5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.85)] scale-110"
-                    : "h-2 w-2 border border-white/60 bg-transparent hover:bg-white/40"
+                    : "h-2 w-2 border border-ink/60 bg-transparent hover:bg-white/40"
                 )}
               />
             ))}

@@ -150,6 +150,8 @@
     "programPhotoAlt": "Programme d'innovation Ynuka Labs"
   },
   "common": {
+    "themeToLight": "Passer en thème clair",
+    "themeToDark": "Passer en thème sombre",
     "loading": "Chargement…",
     "menu": "Menu",
     "loadError": "Impossible de charger ce contenu pour le moment."

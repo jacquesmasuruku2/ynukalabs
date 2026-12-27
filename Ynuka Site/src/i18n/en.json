@@ -150,6 +150,8 @@
     "programPhotoAlt": "Ynuka Labs innovation programme"
   },
   "common": {
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
     "loading": "Loading…",
     "menu": "Menu",
     "loadError": "Unable to load this content right now."

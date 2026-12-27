@@ -12,11 +12,11 @@
   --light-muted: hsl(var(--muted-foreground));
 
   /* Horizonte Claro (secondaire) + Sol de Minas (or) */
-  --accent-orange: #ffb800;
+  --accent-orange: rgb(var(--gold));
   --accent-red: #e74c3c;
   --accent-yellow: #ffb800;
   --accent-logo-yellow: #ffb800;
-  --accent-logo-blue: #ffb800;
+  --accent-logo-blue: rgb(var(--gold));
   --accent-beige: #ffffff;
 
   --on-card: #0a0a0a;

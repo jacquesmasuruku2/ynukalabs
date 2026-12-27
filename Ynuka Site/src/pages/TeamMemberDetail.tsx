@@ -41,26 +41,26 @@ const TeamMemberDetail = () => {
     loadMember();
   }, [slug]);
 
-  if (!member) return <div className="py-32 text-center text-white">Membre introuvable.</div>;
+  if (!member) return <div className="py-32 text-center text-ink">Membre introuvable.</div>;
 
   return (
-    <div className="min-h-screen bg-[var(--dark-bg)] py-16 text-white">
+    <div className="min-h-screen bg-[var(--dark-bg)] py-16 text-ink">
       <div className="container mx-auto max-w-4xl px-4">
-        <Link to="/team" className="mb-8 inline-flex items-center gap-2 text-white/70 hover:text-white">
+        <Link to="/team" className="mb-8 inline-flex items-center gap-2 text-ink/70 hover:text-ink">
           <ArrowLeft className="h-4 w-4" /> Retour à l&apos;équipe
         </Link>
-        <article className="grid gap-8 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 md:grid-cols-[240px_1fr] md:p-10">
-          <div className="mx-auto h-56 w-56 overflow-hidden rounded-2xl bg-white/10">
+        <article className="grid gap-8 rounded-3xl bg-ink/5 p-6 ring-1 ring-white/10 md:grid-cols-[240px_1fr] md:p-10">
+          <div className="mx-auto h-56 w-56 overflow-hidden rounded-2xl bg-ink/10">
             {member.image && !member.image.startsWith("TO_ADD_") ? (
               <img src={member.image} alt={member.name} className="h-full w-full object-cover" />
             ) : (
-              <Users className="m-20 h-16 w-16 text-white/50" />
+              <Users className="m-20 h-16 w-16 text-ink/50" />
             )}
           </div>
           <div>
-            <p className="text-sm uppercase tracking-[0.2em] text-cyan-300">Ynuka Labs</p>
+            <p className="text-sm uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">Ynuka Labs</p>
             <h1 className="mt-3 text-3xl font-bold md:text-5xl">{member.name}</h1>
-            <p className="mt-3 text-xl text-amber-300">{member.role}</p>
+            <p className="mt-3 text-xl text-amber-700 dark:text-amber-300">{member.role}</p>
             <div
               className="prose prose-invert mt-8 max-w-none whitespace-pre-wrap"
               dangerouslySetInnerHTML={{
@@ -75,7 +75,7 @@ const TeamMemberDetail = () => {
                   rel="noreferrer"
                   aria-label="Portfolio"
                   title="Portfolio"
-                  className="rounded-full bg-white/10 p-3"
+                  className="rounded-full bg-ink/10 p-3"
                 >
                   <Globe weight="bold" className="h-5 w-5" />
                 </a>
@@ -87,7 +87,7 @@ const TeamMemberDetail = () => {
                   rel="noreferrer"
                   aria-label="X"
                   title="X"
-                  className="rounded-full bg-white/10 p-3"
+                  className="rounded-full bg-ink/10 p-3"
                 >
                   <XLogo weight="bold" className="h-5 w-5" />
                 </a>
@@ -99,7 +99,7 @@ const TeamMemberDetail = () => {
                   rel="noreferrer"
                   aria-label="LinkedIn"
                   title="LinkedIn"
-                  className="rounded-full bg-white/10 p-3"
+                  className="rounded-full bg-ink/10 p-3"
                 >
                   <LinkedinLogo weight="bold" className="h-5 w-5" />
                 </a>
@@ -111,7 +111,7 @@ const TeamMemberDetail = () => {
                   rel="noreferrer"
                   aria-label="Telegram"
                   title="Telegram"
-                  className="rounded-full bg-white/10 p-3"
+                  className="rounded-full bg-ink/10 p-3"
                 >
                   <TelegramLogo weight="bold" className="h-5 w-5" />
                 </a>

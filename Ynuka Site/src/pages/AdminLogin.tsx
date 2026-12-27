@@ -39,7 +39,7 @@ const AdminLogin = () => {
       >
         <div className="text-center mb-8">
           <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-            <Lock className="h-8 w-8 text-primary" />
+            <Lock className="h-8 w-8 text-gold" />
           </div>
           <h1 className="font-display text-2xl font-bold">{t("admin.loginTitle")}</h1>
           <p className="text-muted-foreground text-sm mt-2">{t("admin.loginSubtitle")}</p>

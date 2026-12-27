@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
 import NotificationBell from "@/components/NotificationBell";
 import logo from "@/assets/logo.png";
 import { strapiFetch } from "@/lib/strapi";
@@ -22,7 +23,6 @@ interface NavGroup {
 
 type NavEntry = NavGroup | { key: string; path: string };
 
-const GOLD = "#ffb800";
 const EMAIL = "contact@ynukalabs.com";
 const DROPDOWN_VIEWPORT_PAD = 16;
 
@@ -32,7 +32,7 @@ const MenuExpandHint = ({ open }: { open?: boolean }) => (
     weight="bold"
     className={cn(
       "ml-0.5 h-3.5 w-3.5 shrink-0 transition-transform duration-200",
-      open ? "rotate-180 text-[#ffb800]" : "text-current opacity-55"
+      open ? "rotate-180 text-gold" : "text-current opacity-55"
     )}
     aria-hidden
   />
@@ -103,7 +103,7 @@ const NavDropdownPanel = ({
               className={cn(
                 "mx-1.5 flex items-center justify-between gap-3 border-l-[3px] px-3 py-2.5 font-nav text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors",
                 active
-                  ? "border-[#ffb800] bg-night-raised text-white"
+                  ? "border-[#ffb800] bg-night-raised text-ink"
                   : "border-transparent text-[#0f2847]/80 hover:border-[#ffb800]/50 hover:bg-night-card/[0.04] hover:text-[#0f2847] dark:text-slate-200 dark:hover:bg-white/[0.06] dark:hover:text-white"
               )}
             >
@@ -425,7 +425,7 @@ const Navbar = () => {
   /* Liens menu : Plus Jakarta Sans, poids lisible, chevron pour les groupes */
   const linkBase =
     "px-3.5 py-2 font-nav text-[0.9375rem] font-semibold tracking-[-0.015em] transition-all whitespace-nowrap lg:px-4 lg:py-2.5 lg:text-[1rem]";
-  const linkActive = "text-[#ffb800] relative after:absolute after:bottom-1 after:left-4 after:right-4 after:h-0.5 after:rounded-full after:bg-[#ffb800]";
+  const linkActive = "text-gold relative after:absolute after:bottom-1 after:left-4 after:right-4 after:h-0.5 after:rounded-full after:bg-[#ffb800]";
   const linkIdle =
     "text-[#1a2332] hover:text-[#0f2847] dark:text-neutral-100 dark:hover:text-[#ffb800] relative after:absolute after:bottom-1 after:left-4 after:right-4 after:h-0.5 after:rounded-full after:bg-transparent hover:after:bg-[#ffb800]/50 after:transition-colors";
 
@@ -434,9 +434,9 @@ const Navbar = () => {
       <Link
         to="/goma-drep"
         className={cn(
-          "group relative inline-flex items-center gap-2 border border-white/20 bg-white/10 px-2.5 py-1 text-white shadow-none transition-colors sm:px-3 sm:py-1.5 backdrop-blur-sm rounded-md",
-          "hover:bg-white/20",
-          isActive("/goma-drep") && "bg-white/20 ring-1 ring-white/30"
+          "group relative inline-flex items-center gap-2 border border-ink/20 bg-ink/10 px-2.5 py-1 text-ink shadow-none transition-colors sm:px-3 sm:py-1.5 backdrop-blur-sm rounded-md",
+          "hover:bg-ink/20",
+          isActive("/goma-drep") && "bg-ink/20 ring-1 ring-white/30"
         )}
       >
         <span className="hidden h-1.5 w-1.5 rounded-full shrink-0 bg-[#ffb800] sm:block" aria-hidden />
@@ -464,11 +464,11 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 z-50 w-full shrink-0 isolate">
       {/* Bandeau transparent */}
-      <div className="w-full border-b border-white/10 bg-night">
-        <div className="mx-auto flex min-h-[44px] w-full min-w-0 max-w-[1200px] flex-row items-center justify-between gap-3 px-4 py-1.5 text-white sm:px-6 md:px-8 lg:px-10">
+      <div className="w-full border-b border-ink/10 bg-night">
+        <div className="mx-auto flex min-h-[44px] w-full min-w-0 max-w-[1200px] flex-row items-center justify-between gap-3 px-4 py-1.5 text-ink sm:px-6 md:px-8 lg:px-10">
           <a
             href={`mailto:${EMAIL}`}
-            className="inline-flex min-w-0 max-w-full items-center gap-2 text-xs font-medium text-white/80 underline-offset-2 hover:text-white hover:underline sm:text-sm"
+            className="inline-flex min-w-0 max-w-full items-center gap-2 text-xs font-medium text-ink/80 underline-offset-2 hover:text-ink hover:underline sm:text-sm"
           >
             <EnvelopeSimple className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" weight="duotone" />
             <span className="truncate sm:whitespace-normal sm:break-all">{EMAIL}</span>
@@ -479,7 +479,7 @@ const Navbar = () => {
 
       <div
         className={cn(
-          "relative z-20 flex w-full justify-center border-b border-white/10 backdrop-blur-xl transition-colors duration-500",
+          "relative z-20 flex w-full justify-center border-b border-ink/10 backdrop-blur-xl transition-colors duration-500",
           isScrolled ? "bg-night/85" : "bg-night/60"
         )}
       >
@@ -491,7 +491,7 @@ const Navbar = () => {
           <Link to="/" className="flex shrink-0 items-center gap-3 md:gap-3.5">
             <img src={logo} alt="Ynuka Labs" className="h-10 w-10 md:h-11 md:w-11" />
             <span className="font-nav text-xl font-bold tracking-[-0.03em] text-slate-800 dark:text-white md:text-2xl">
-              Ynuka <span style={{ color: GOLD }}>Labs</span>
+              Ynuka <span className="text-gold">Labs</span>
             </span>
           </Link>
 
@@ -538,6 +538,7 @@ const Navbar = () => {
             <div className="flex items-center gap-1 md:gap-2">
               <NotificationBell />
               <LanguageSwitcher />
+              <ThemeToggle />
               <Link
                 to="/contact"
                 className="hidden rounded-full bg-[#ffb800] px-3.5 py-2 text-xs font-bold text-[#0f2847] transition-colors hover:bg-[#ffd04a] sm:inline-flex sm:items-center"
@@ -570,7 +571,7 @@ const Navbar = () => {
                     onClick={() => setMobileExpanded(mobileExpanded === item.label ? null : item.label)}
                     className={cn(
                       "flex w-full items-center justify-between rounded-xl px-4 py-4 font-nav text-base font-semibold tracking-[-0.015em]",
-                      isGroupActive(item) ? "bg-[#ffb800]/12 text-[#ffb800]" : "text-[#1a2332] dark:text-neutral-100"
+                      isGroupActive(item) ? "bg-[#ffb800]/12 text-gold" : "text-[#1a2332] dark:text-neutral-100"
                     )}
                     aria-expanded={mobileExpanded === item.label}
                   >
@@ -588,7 +589,7 @@ const Navbar = () => {
                             className={cn(
                               "mx-1 flex items-center justify-between gap-2 px-3 py-2.5 font-nav text-[0.9375rem] font-semibold tracking-[-0.01em]",
                               isActive(sub.path)
-                                ? "bg-night-raised text-white"
+                                ? "bg-night-raised text-ink"
                                 : "text-[#0f2847]/80 dark:text-slate-200"
                             )}
                           >
@@ -606,7 +607,7 @@ const Navbar = () => {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "rounded-xl px-4 py-4 font-nav text-base font-semibold tracking-[-0.015em]",
-                    isActive(item.path) ? "bg-[#ffb800]/12 text-[#ffb800]" : "text-[#1a2332] dark:text-neutral-100"
+                    isActive(item.path) ? "bg-[#ffb800]/12 text-gold" : "text-[#1a2332] dark:text-neutral-100"
                   )}
                 >
                   {t(`nav.${item.key}`)}

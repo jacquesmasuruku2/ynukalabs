@@ -257,7 +257,7 @@ const BlogPost = () => {
             <Link to="/resources#blog" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-6">
               <ArrowLeft className="h-4 w-4" /> {t("blog.backToBlog")}
             </Link>
-            <span className="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">{post.category}</span>
+            <span className="text-xs font-medium text-gold bg-primary/10 px-3 py-1 rounded-full">{post.category}</span>
             <h1 className="font-display text-3xl md:text-4xl font-bold mt-4 mb-4">{title}</h1>
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1"><Calendar className="h-4 w-4" /> {new Date(post.created_at).toLocaleDateString()}</span>
@@ -283,7 +283,7 @@ const BlogPost = () => {
               onClick={shareNative}
               aria-label={t("blog.share")}
               title={t("blog.share")}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-gold transition-colors hover:bg-primary/20"
             >
               <Share2 className="h-4 w-4" />
               {t("blog.share")}
@@ -329,7 +329,7 @@ const BlogPost = () => {
           {/* Commentaires */}
           <div>
             <h2 className="font-display text-2xl font-bold mb-6 flex items-center gap-2">
-              <MessageCircle className="h-5 w-5 text-primary" />
+              <MessageCircle className="h-5 w-5 text-gold" />
               {t("blog.comments")} ({comments.length})
             </h2>
 

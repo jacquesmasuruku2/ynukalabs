@@ -104,7 +104,7 @@ export function EventSlideCard({
 
   const pastBtnClass =
     pastCta?.tone === "past"
-      ? "w-full rounded-xl !px-3 !py-2 text-xs font-bold !bg-night-raised !text-white hover:!bg-night-raised !border !border-white/10 shadow-sm transition-colors"
+      ? "w-full rounded-xl !px-3 !py-2 text-xs font-bold !bg-night-raised !text-ink hover:!bg-night-raised !border !border-ink/10 shadow-sm transition-colors"
       : "w-full rounded-full !bg-[#ffb800] !px-3 !py-2 text-xs font-bold !text-[#0f2847] hover:!bg-[#e6a600] shadow-sm transition-colors";
 
   const handleCardClick = () => {
@@ -192,7 +192,7 @@ export function EventSlideCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full w-full flex-col justify-between rounded-2xl border border-white/10 bg-night-card/90 p-3.5 shadow-md backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:shadow-xl hover:-translate-y-1 cursor-pointer",
+        "group relative flex h-full w-full flex-col justify-between rounded-2xl border border-ink/10 bg-night-card/90 p-3.5 shadow-md backdrop-blur-md transition-all duration-300 hover:border-ink/25 hover:shadow-xl hover:-translate-y-1 cursor-pointer",
         className
       )}
       onClick={handleCardClick}
@@ -237,13 +237,13 @@ export function EventSlideCard({
         </div>
 
         {/* Title */}
-        <h3 className="mt-3 font-display text-sm sm:text-base font-bold leading-snug text-white line-clamp-2 group-hover:text-[#ffb800] transition-colors">
+        <h3 className="mt-3 font-display text-sm sm:text-base font-bold leading-snug text-ink line-clamp-2 group-hover:text-gold transition-colors">
           {event.title}
         </h3>
 
         {/* Location & Details Info */}
-        <div className="mt-2 flex items-center gap-1.5 text-xs text-slate-400">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#ffb800]" />
+        <div className="mt-2 flex items-center gap-1.5 text-xs text-ink/60">
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-gold" />
           <span className="line-clamp-1 truncate">{event.location}</span>
         </div>
       </div>
@@ -251,9 +251,9 @@ export function EventSlideCard({
       {/* Bottom Section: Footer Metadata + Optional CTA Button */}
       <div className="mt-3.5 flex flex-col">
         {/* Border-t footer with Date on Left & Status Badge on Right */}
-        <div className="flex items-center justify-between border-t border-white/10 pt-2.5 text-xs font-medium text-slate-400">
+        <div className="flex items-center justify-between border-t border-ink/10 pt-2.5 text-xs font-medium text-ink/60">
           <span className="truncate max-w-[140px] flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 text-[#ffb800] shrink-0" />
+            <Calendar className="h-3.5 w-3.5 text-gold shrink-0" />
             <span className="truncate">{event.date}</span>
           </span>
 
@@ -263,11 +263,11 @@ export function EventSlideCard({
               Live
             </span>
           ) : event.isPast ? (
-            <span className="text-slate-400 font-semibold shrink-0">
+            <span className="text-ink/60 font-semibold shrink-0">
               Terminé
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 font-semibold text-rose-400 shrink-0">
+            <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400 shrink-0">
               <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
               Trending
             </span>
@@ -282,7 +282,7 @@ export function EventSlideCard({
 }
 
 const navBtnClass =
-  "z-20 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-night-card text-white transition hover:border-[#ffb800] hover:bg-[#ffb800] hover:text-[#0f2847] md:h-10 md:w-10 shadow-sm";
+  "z-20 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-night-card text-ink transition hover:border-[#ffb800] hover:bg-[#ffb800] hover:text-[#0f2847] md:h-10 md:w-10 shadow-sm";
 
 type UpcomingEventsCarouselProps = {
   events: CarouselEvent[];
@@ -385,7 +385,7 @@ const UpcomingEventsCarousel = ({ events, onRegister }: UpcomingEventsCarouselPr
                 className={cn(
                   "cursor-pointer transition-all duration-300 select-none leading-none",
                   i === activeIndex
-                    ? "text-[2.25rem] font-extrabold text-[#ffb800] dark:text-[#ffb800]"
+                    ? "text-[2.25rem] font-extrabold text-gold dark:text-[#ffb800]"
                     : "text-base font-medium text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                 )}
               >

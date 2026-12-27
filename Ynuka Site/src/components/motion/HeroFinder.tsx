@@ -65,21 +65,21 @@ export function HeroFinder() {
       <form
         onSubmit={submit}
         role="search"
-        className="flex items-center gap-3 rounded-2xl border border-white/15 bg-black/50 p-2.5 pl-5 backdrop-blur-md transition-colors focus-within:border-[#ffb800]/70"
+        className="flex items-center gap-3 rounded-2xl border border-ink/20 bg-night/50 p-2.5 pl-5 backdrop-blur-md transition-colors focus-within:border-[#ffb800]/70"
       >
-        <Search className="h-5 w-5 shrink-0 text-zinc-500" aria-hidden="true" />
+        <Search className="h-5 w-5 shrink-0 text-ink/50" aria-hidden="true" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label={t("home.finderLabel")}
           placeholder={examples.length ? examples[example % examples.length] : t("home.finderLabel")}
-          className="h-11 min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-zinc-500 focus:outline-none md:text-lg"
+          className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink/50 focus:outline-none md:text-lg"
         />
         <button
           type="submit"
           aria-label={t("home.finderSubmit")}
           disabled={!typed || !matches.length}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ffb800] text-black transition-colors disabled:bg-white/15 disabled:text-white/50"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ffb800] text-black transition-colors disabled:bg-ink/15 disabled:text-ink/50"
         >
           <ArrowRight className="h-5 w-5" />
         </button>
@@ -93,8 +93,8 @@ export function HeroFinder() {
                 <Link
                   to={to}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-full border bg-black/40 px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/40 hover:text-white",
-                    typed && i === 0 ? "border-[#ffb800] text-white" : "border-white/10",
+                    "inline-flex items-center gap-2 rounded-full border bg-night/40 px-4 py-2 text-sm text-ink/80 transition-colors hover:border-ink/40 hover:text-ink",
+                    typed && i === 0 ? "border-[#ffb800] text-ink" : "border-ink/10",
                   )}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -104,9 +104,9 @@ export function HeroFinder() {
             ))}
           </ul>
         ) : (
-          <p className="mt-5 text-sm text-zinc-400">
+          <p className="mt-5 text-sm text-ink/60">
             {t("home.finderNone")}{" "}
-            <Link to="/contact" className="text-white underline underline-offset-4 hover:text-[#ffb800]">
+            <Link to="/contact" className="text-ink underline underline-offset-4 hover:text-gold">
               {t("home.finderContact")}
             </Link>
           </p>

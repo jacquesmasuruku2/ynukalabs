@@ -112,7 +112,7 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-night to-night">
-                        <span className="font-display text-2xl font-bold text-white/25">Ynuka</span>
+                        <span className="font-display text-2xl font-bold text-ink/25">Ynuka</span>
                       </div>
                     )}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/55 via-transparent to-transparent opacity-80" />
@@ -125,7 +125,7 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
 
                   <div className="flex flex-1 flex-col px-3.5 py-3.5">
                     <h3 className="font-display text-[0.98rem] font-bold leading-snug tracking-tight text-[#0f2847] dark:text-white md:text-base">
-                      <Link to={`/blog/${post.id}`} className="transition-colors hover:text-[#ffb800]">
+                      <Link to={`/blog/${post.id}`} className="transition-colors hover:text-gold">
                         {title}
                       </Link>
                     </h3>
@@ -145,7 +145,7 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
                       </span>
                       <Link
                         to={`/blog/${post.id}`}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#0f2847] transition-colors hover:text-[#ffb800] dark:text-[#ffb800]"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#0f2847] transition-colors hover:text-gold dark:text-[#ffb800]"
                       >
                         {t("blog.readMore")}
                         <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden />

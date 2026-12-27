@@ -6,7 +6,6 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Blocks, Calendar, Check, Code2, Da
 import ModernButton from "@/components/ui/ModernButton";
 import ModernSectionWrapper from "@/components/ui/ModernSectionWrapper";
 import Container from "@/components/ui/Container";
-import { useHeroAnimations } from "@/hooks/useHeroAnimations";
 import { useCountUp } from "@/hooks/useCountUp";
 import { fetchBlogPosts, fetchProjects, fetchHomeProjects, fetchPartners } from "@/lib/api";
 import { DEMO_PROJECTS, USE_DEMO_PROJECTS } from "@/data/demoProjects";
@@ -122,25 +121,25 @@ const ImpactStatCard = ({
       <div
         style={{ animationDelay: `${0.4 + delay}s` }}
         className={cn(
-          "impact-card h-full rounded-card border border-white/20 bg-white/[0.04] px-6 py-6 md:px-7 md:py-7",
+          "impact-card h-full rounded-card border border-ink/20 bg-ink/[0.04] px-6 py-6 md:px-7 md:py-7",
           isWide
             ? "flex flex-col justify-center gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
             : "flex flex-col justify-center"
         )}
       >
         <div ref={elementRef} className="min-w-0">
-          <p className="font-display text-[2rem] font-bold leading-none tracking-tight text-white tabular-nums md:text-[2.35rem]">
+          <p className="font-display text-[2rem] font-bold leading-none tracking-tight text-ink tabular-nums md:text-[2.35rem]">
             {formatted}
             <span>{suffix}</span>
           </p>
-          <p className="typo-support mt-2.5 max-w-[18ch] text-pretty leading-snug text-white/75">
+          <p className="typo-support mt-2.5 max-w-[18ch] text-pretty leading-snug text-ink/75">
             {label}
           </p>
         </div>
         {isWide ? (
-          <ul className="flex min-w-0 flex-col gap-1.5 border-white/15 sm:border-l sm:pl-6">
+          <ul className="flex min-w-0 flex-col gap-1.5 border-ink/15 sm:border-l sm:pl-6">
             {points!.map((point) => (
-              <li key={point} className="typo-support leading-snug text-white/90">
+              <li key={point} className="typo-support leading-snug text-ink/90">
                 {point}
               </li>
             ))}
@@ -209,11 +208,11 @@ function HomeProjectCard({ project, delay }: { project: HomeProject; delay: numb
             className="h-12 max-w-[160px] object-contain object-left transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <span className="font-display text-[1.8rem] font-bold leading-none tracking-tight text-[#0f2847] dark:text-white transition-colors group-hover:text-[#ffb800]">
+          <span className="font-display text-[1.8rem] font-bold leading-none tracking-tight text-[#0f2847] dark:text-white transition-colors group-hover:text-gold">
             {project.name}
           </span>
         )}
-        <span className="shrink-0 pt-1 text-sm font-bold uppercase tracking-wider text-[#ffb800]">
+        <span className="shrink-0 pt-1 text-sm font-bold uppercase tracking-wider text-gold">
           {project.category}
         </span>
       </div>
@@ -265,11 +264,9 @@ function HomeProjectCard({ project, delay }: { project: HomeProject; delay: numb
 }
 
 const Index = () => {
-  const [isLoading, setIsLoading] = useState(false);
   const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { heroRef, titleRef, buttonsRef } = useHeroAnimations(isLoading);
   const innovationPoints = useMemo(() => {
     const points = t("home.innovationPoints", { returnObjects: true });
     return Array.isArray(points) ? (points as string[]) : [];
@@ -674,79 +671,71 @@ const Index = () => {
       {/* Hero */}
       <section
         className="relative flex min-h-screen items-center overflow-hidden bg-night pb-14 pt-36 md:pt-40"
-        ref={heroRef}
       >
         <div className="absolute inset-0 overflow-hidden">
           <iframe
             src="https://www.youtube.com/embed/3Lp9Zj2tSRo?autoplay=1&mute=1&loop=1&controls=0&playlist=3Lp9Zj2tSRo&showinfo=0&modestbranding=1&iv_load_policy=3&disablekb=1&rel=0&fs=0"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] min-h-full w-[177.78%] min-w-full max-w-none -translate-x-1/2 -translate-y-1/2 md:h-[150%] md:w-[200%] opacity-35 mix-blend-luminosity"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] min-h-full w-[177.78%] min-w-full max-w-none -translate-x-1/2 -translate-y-1/2 md:h-[150%] md:w-[200%] opacity-20 mix-blend-luminosity dark:opacity-35"
             allow="autoplay; encrypted-media"
             title="Ynuka Labs"
             tabIndex={-1}
           />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgb(0_0_0/0.35),#000_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgb(var(--night)/0.35),rgb(var(--night))_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-night" />
         </div>
 
         <Container className="relative z-10 w-full">
           <div className="flex flex-col items-center justify-center text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-8 inline-flex items-center rounded-full border border-white/15 whitespace-nowrap bg-black/40 px-3.5 py-2 text-[0.68rem] font-medium text-white/80 backdrop-blur-md sm:px-4 sm:text-sm"
-            >
+            <BlurFade className="mb-8">
+              <div className="inline-flex items-center rounded-full border border-ink/15 whitespace-nowrap bg-night/40 px-3.5 py-2 text-[0.68rem] font-medium text-ink/80 backdrop-blur-md sm:px-4 sm:text-sm">
               <span className="yn-dot mr-3" aria-hidden="true" />
               {t("home.heroBadge")}
-            </motion.div>
+            </div>
+            </BlurFade>
 
-            <h1 ref={titleRef} className="yn-hero-title font-display mb-6 text-white">
+            <BlurFade delay={0.08}>
+            <h1 className="yn-hero-title font-display mb-6 text-ink">
               {t("home.heroTitle")}
               <br />
               <RotatingText words={heroWords} interval={3000} wordClassName="yn-gradient-text" />
             </h1>
+            </BlurFade>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-8 max-w-2xl text-balance font-sans text-base font-normal leading-relaxed text-zinc-400 md:text-xl"
-            >
+            <BlurFade delay={0.16}>
+            <p className="mb-8 max-w-2xl text-balance font-sans text-base font-normal leading-relaxed text-ink/60 md:text-xl">
               {t("home.heroSubtitle")}
-            </motion.p>
+            </p>
+            </BlurFade>
 
-            <div
-              ref={buttonsRef}
-              className="flex w-full flex-wrap justify-center gap-3"
-            >
-              <span className="yn-shine">
+            <BlurFade delay={0.24} className="flex w-full flex-wrap justify-center gap-3">
               <ModernButton
                 variant="primary"
                 size="lg"
                 href="/about"
-                className="w-full !bg-[#ffb800] !text-[#0a1128] font-bold px-6 py-2.5 text-sm md:text-base"
+                className="!bg-[#ffb800] !text-[#0a1128] font-bold px-6 py-2.5 text-sm md:text-base"
               >
                 {t("home.heroCta")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </ModernButton>
-              </span>
 
               <ModernButton
                 variant="outline"
                 size="lg"
                 href="/community"
-                className="border-white/20 bg-black/40 px-6 py-2.5 text-sm text-white hover:border-white/40 hover:bg-white/10 md:text-base"
+                className="border-ink/20 bg-night/40 px-6 py-2.5 text-sm text-ink hover:border-ink/40 hover:bg-ink/10 md:text-base"
               >
                 {t("nav.joinOurCommunity")}
               </ModernButton>
-            </div>
+            </BlurFade>
 
-            <HeroFinder />
+            <BlurFade delay={0.32} className="w-full">
+              <HeroFinder />
+            </BlurFade>
 
             <a
               href="#a-propos"
               aria-label={t("home.scrollHint")}
-              className="yn-nudge mt-10 flex h-10 w-10 items-center justify-center rounded-full text-white/60 transition-colors hover:border-[#ffb800] hover:text-[#ffb800]"
+              className="yn-nudge mt-10 flex h-10 w-10 items-center justify-center rounded-full text-ink/60 transition-colors hover:border-[#ffb800] hover:text-gold"
             >
               <ArrowDown className="h-5 w-5" />
             </a>
@@ -755,7 +744,7 @@ const Index = () => {
       </section>
 
       {/* Section About Ynuka (Transparente sans fond) */}
-      <section id="a-propos" className="relative z-10 py-16 text-white md:py-24">
+      <section id="a-propos" className="relative z-10 py-16 text-ink md:py-24">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Colonne gauche : Grille d'images */}
@@ -763,7 +752,7 @@ const Index = () => {
               <div className="grid grid-cols-2 gap-4 lg:gap-6">
                 {/* Image 1 (verticale) + Box */}
                 <div className="flex flex-col gap-4 lg:gap-6">
-                  <div className="yn-float w-full h-[300px] lg:h-[400px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(-3, 6)}>
+                  <div className="yn-float w-full h-[300px] lg:h-[400px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(-1.5, 7)}>
                     <img
                       src="/assets-about/about.jpg"
                       alt="About Ynuka Labs"
@@ -771,20 +760,20 @@ const Index = () => {
                     />
                   </div>
                   <div className="yn-card p-6 flex flex-col items-center justify-center text-center shadow-lg">
-                    <span className="text-4xl font-extrabold text-[#ffb800] mb-1">5+</span>
-                    <span className="text-sm font-medium text-white/80 uppercase tracking-widest">Années d'Expertise</span>
+                    <span className="text-4xl font-extrabold text-gold mb-1">5+</span>
+                    <span className="text-sm font-medium text-ink/80 uppercase tracking-widest">Années d'Expertise</span>
                   </div>
                 </div>
                 {/* Images 2 et 3 (empilées) */}
                 <div className="flex flex-col gap-4 lg:gap-6 pt-8 lg:pt-12">
-                  <div className="yn-float w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(2.5, 7)}>
+                  <div className="yn-float w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(1.5, 8)}>
                     <img
                       src="/assets-about/vision-computer.jpg"
                       alt="Vision"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="yn-float w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(-1.5, 6.5)}>
+                  <div className="yn-float w-full h-[200px] lg:h-[240px] rounded-2xl overflow-hidden relative shadow-lg" style={tilt(-1, 7.5)}>
                     <img
                       src="/hero-bg.jpg"
                       alt="Team"
@@ -797,14 +786,14 @@ const Index = () => {
 
             {/* Colonne droite : Texte */}
             <BlurFade className="flex flex-col">
-              <span className="text-[#ffb800] text-sm font-bold uppercase tracking-widest mb-4">
+              <span className="text-gold text-sm font-bold uppercase tracking-widest mb-4">
                 À propos de Ynuka Labs
               </span>
               <h2 className="font-display text-[clamp(1.8rem,4vw,2.5rem)] leading-tight font-extrabold mb-6">
                 Ynuka Labs imagine un avenir où la technologie devient un véritable{" "}
                 <span className="yn-gradient-text">moteur de transformation.</span>
               </h2>
-              <p className="text-white/80 text-lg leading-relaxed mb-8">
+              <p className="text-ink/80 text-lg leading-relaxed mb-8">
                 Nous réunissons innovation, Web3, données et créativité pour aider les organisations et les communautés à relever les défis de demain et à créer de nouvelles opportunités.
               </p>
 
@@ -845,14 +834,14 @@ const Index = () => {
           ].map((stat) => (
             <div key={stat.label} className="px-3 py-9 text-center md:py-12">
               <HomeStatCounter value={stat.value} suffix={stat.suffix} />
-              <div className="mt-3 text-sm text-zinc-400">{stat.label}</div>
+              <div className="mt-3 text-sm text-ink/60">{stat.label}</div>
             </div>
           ))}
         </motion.div>
       </div>
 
       {/* Partenaires */}
-      <section className="relative z-10 py-10 text-white md:py-14">
+      <section className="relative z-10 py-10 text-ink md:py-14">
         <Container>
           <BlurFade>
             <h2 className="mb-8 text-center font-display">{t("home.partnersTitle")}</h2>
@@ -862,13 +851,13 @@ const Index = () => {
       </section>
 
       {/* Section Solutions / Projets Phares */}
-      <section className="overflow-x-clip relative z-10 py-16 text-white md:py-24">
+      <section className="overflow-x-clip relative z-10 py-16 text-ink md:py-24">
         <Container>
           <BlurFade className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
             <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] leading-tight font-extrabold mb-4 sm:mb-6">
               Des solutions pour <span className="yn-gradient-text">la communauté</span>
             </h2>
-            <p className="text-white/80 text-base md:text-lg leading-relaxed">
+            <p className="text-ink/80 text-base md:text-lg leading-relaxed">
               Découvrez nos projets phares qui offrent des réponses concrètes aux besoins de la communauté.
             </p>
           </BlurFade>
@@ -879,7 +868,7 @@ const Index = () => {
               <BlurFade key={project.id || project.slug} delay={(i % 3) * 0.1} className="h-full">
               <div
                 onPointerMove={trackSpotlight}
-                className="yn-spot yn-card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-white/30"
+                className="yn-spot yn-card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-ink/30"
               >
                 <Link to={`/projects/${project.slug}`} className="block h-56 overflow-hidden relative bg-slate-900">
                   <img
@@ -891,21 +880,21 @@ const Index = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
                 </Link>
                 <div className="p-6 md:p-8 flex flex-col flex-1">
-                  <div className="bg-white/5 text-white/80 text-[0.65rem] font-bold uppercase tracking-widest py-1.5 px-3.5 rounded-full self-start mb-4 border border-white/10">
+                  <div className="bg-ink/5 text-ink/80 text-[0.65rem] font-bold uppercase tracking-widest py-1.5 px-3.5 rounded-full self-start mb-4 border border-ink/10">
                     {project.category}
                   </div>
-                  <h3 className="text-xl md:text-2xl font-extrabold text-white mb-3 leading-snug group-hover:text-[#ffb800] transition-colors">
+                  <h3 className="text-xl md:text-2xl font-extrabold text-ink mb-3 leading-snug group-hover:text-gold transition-colors">
                     <Link to={`/projects/${project.slug}`}>
                       {project.title}
                     </Link>
                   </h3>
-                  <p className="text-white/80 text-sm leading-relaxed flex-1 line-clamp-3">
+                  <p className="text-ink/80 text-sm leading-relaxed flex-1 line-clamp-3">
                     {project.shortPresentation}
                   </p>
                   <div className="mt-6 pt-2">
                     <Link
                       to={`/projects/${project.slug}`}
-                      className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-[0.8rem] font-bold transition-all flex items-center justify-center gap-2 group-hover:bg-[#ffb800] group-hover:text-[#0f2847] group-hover:border-[#ffb800]"
+                      className="w-full py-2.5 rounded-xl bg-ink/5 hover:bg-ink/10 border border-ink/10 text-ink text-[0.8rem] font-bold transition-all flex items-center justify-center gap-2 group-hover:bg-[#ffb800] group-hover:text-[#0f2847] group-hover:border-[#ffb800]"
                     >
                       Voir le projet <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -982,7 +971,7 @@ const Index = () => {
         >
           <div className="mb-10 border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <span className="text-[#ffb800] font-bold tracking-widest uppercase text-sm mb-4 block">Research & Insights</span>
+              <span className="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">Research & Insights</span>
               <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold uppercase tracking-tight text-[#0f2847] dark:text-white leading-[1.1]">
                 Ideas that <br /><span className="yn-gradient-text">Move Forward.</span>
               </h2>
@@ -1118,7 +1107,7 @@ const Index = () => {
                       <ModernButton
                         variant="primary"
                         href="/blog"
-                        className="!rounded-full bg-[#ffb800] px-7 py-3 font-bold text-white hover:bg-[#e6a600]"
+                        className="!rounded-full bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
                       >
                         {t("home.viewAllBlog")}
                         <ArrowUpRight className="ml-2 h-4 w-4" />
