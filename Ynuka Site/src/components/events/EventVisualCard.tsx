@@ -64,16 +64,16 @@ const EventVisualCard = ({
   const infoClass = compact ? "mt-2 space-y-1.5 text-xs" : "mt-4 space-y-2 text-sm";
   const iconClass = compact ? "h-3.5 w-3.5" : "h-4 w-4";
   const titleClass = compact
-    ? "mt-1 font-display text-base font-bold leading-[1.15] tracking-tight text-white md:text-[0.98rem]"
-    : "mt-2 font-display text-lg font-bold leading-[1.15] tracking-tight text-white md:text-[1.05rem]";
+    ? "mt-1 font-display text-base font-bold leading-[1.15] tracking-tight text-ink md:text-[0.98rem]"
+    : "mt-2 font-display text-lg font-bold leading-[1.15] tracking-tight text-ink md:text-[1.05rem]";
 
   const secondaryClass = compact
     ? secondaryTone === "red"
       ? "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-transparent border-[#ff4d4d]/45 text-[#ffd6d6] hover:bg-[#ff4d4d]/10 hover:text-[#ffecec]"
-      : "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-transparent border-[#12B1A6]/35 text-[#bfdbfe] hover:bg-white/10 hover:text-white"
+      : "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-transparent border-[#12B1A6]/35 text-[#bfdbfe] hover:bg-ink/10 hover:text-ink"
     : secondaryTone === "red"
       ? "!rounded-none !px-3 !py-1.5 mt-6 w-full bg-transparent border-[#ff4d4d]/40 text-[#ffd6d6] hover:bg-[#ff4d4d]/10 hover:text-[#ffecec]"
-      : "!rounded-none mt-6 w-full bg-transparent border-[#12B1A6]/35 text-[#bfdbfe] hover:bg-white/10 hover:text-white";
+      : "!rounded-none mt-6 w-full bg-transparent border-[#12B1A6]/35 text-[#bfdbfe] hover:bg-ink/10 hover:text-ink";
 
   const img = useMemo(() => {
     const u = event.imageUrl?.trim();
@@ -86,7 +86,7 @@ const EventVisualCard = ({
   return (
     <div
       className={cn(
-        "flex overflow-hidden rounded-card bg-night-card text-white ring-1 ring-[#ffb800]/35",
+        "flex overflow-hidden rounded-card bg-night-card text-ink ring-1 ring-[#ffb800]/35",
         compact ? "min-h-[220px] p-3.5 md:min-h-[260px] md:p-4" : "min-h-[320px] p-4 md:min-h-[360px] md:p-5",
         className
       )}
@@ -109,7 +109,7 @@ const EventVisualCard = ({
           <div className="flex items-center gap-2.5">
             <img src={logo} alt="" className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9" />
             <div className="min-w-0">
-              <p className="truncate text-xs font-bold uppercase tracking-wider text-white/70">
+              <p className="truncate text-xs font-bold uppercase tracking-wider text-ink/70">
                 Ynuka Labs
               </p>
               <span className="inline-block rounded-none px-2 py-0.5 text-[10px] font-bold bg-[#ffb800] text-[#0f2847]">
@@ -123,22 +123,22 @@ const EventVisualCard = ({
           </h3>
 
           {description ? (
-            <p className={cn("mt-0.5 leading-relaxed text-white/75 dark:text-white/75", descClamp, descTextClass)}>
+            <p className={cn("mt-0.5 leading-relaxed text-ink/75 dark:text-white/75", descClamp, descTextClass)}>
               {description}
             </p>
           ) : null}
 
           <div className={infoClass}>
-            <p className="flex items-center gap-2 text-[#ffb800]">
+            <p className="flex items-center gap-2 text-gold">
               <Calendar className={`${iconClass} shrink-0`} />
               {event.date}
             </p>
             <p className="flex items-center gap-2 text-[#bfdbfe]">
-              <MapPin className={`${iconClass} shrink-0 text-[#ffb800]`} />
+              <MapPin className={`${iconClass} shrink-0 text-gold`} />
               <span className="line-clamp-1">{event.location}</span>
             </p>
             {showZap ? (
-              <p className="flex items-center gap-2 text-[#ffb800]">
+              <p className="flex items-center gap-2 text-gold">
                 <Zap className={`${iconClass} shrink-0`} />
                 {event.time}
               </p>

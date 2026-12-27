@@ -294,7 +294,7 @@ const MotivationFormModal = ({
             {fileName ? (
               <div className="flex items-center justify-between px-4 py-3 bg-muted border border-border rounded-lg">
                 <span className="text-sm text-foreground flex items-center gap-2">
-                  <ExternalLink className="h-4 w-4 text-primary" />
+                  <ExternalLink className="h-4 w-4 text-gold" />
                   {fileName}
                 </span>
                 <button

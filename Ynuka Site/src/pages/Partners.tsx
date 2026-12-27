@@ -104,15 +104,15 @@ const Partners = () => {
 
   return (
     <div>
-      <section className="relative border-b border-white/10 bg-night/60 pt-28 md:pt-32 pb-10 md:pb-12">
+      <section className="relative border-b border-ink/10 bg-night/60 pt-28 md:pt-32 pb-10 md:pb-12">
         <div className="container mx-auto px-4 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-display text-3xl md:text-5xl font-bold mb-3 md:mb-4 text-white tracking-tight"
+            className="font-display text-3xl md:text-5xl font-bold mb-3 md:mb-4 text-ink tracking-tight"
           >
             <span className="block sm:inline">{t("partners.title")}</span>{" "}
-            <span className="block sm:inline font-extrabold text-white">{t("partners.titleHighlight")}</span>
+            <span className="block sm:inline font-extrabold text-ink">{t("partners.titleHighlight")}</span>
           </motion.h1>
 
           <div className="relative overflow-hidden py-6 md:py-8">
@@ -126,7 +126,7 @@ const Partners = () => {
                     className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/90"
                     aria-label={partner.name}
                   >
-                    <div className={`${/ekival/i.test(partner.name) ? "bg-night-raised border-white/15" : "bg-white border-black/10"} rounded-card border p-4 md:p-5 h-[100px] w-[200px] md:h-[108px] md:w-[220px] flex items-center justify-center`}>
+                    <div className={`${/ekival/i.test(partner.name) ? "bg-[#1b1926] border-white/15" : "bg-white border-black/10"} rounded-card border p-4 md:p-5 h-[100px] w-[200px] md:h-[108px] md:w-[220px] flex items-center justify-center`}>
                       <img
                         src={partner.logo}
                         alt=""
@@ -142,7 +142,7 @@ const Partners = () => {
 
           <a
             href="#become-partner"
-            className="mt-8 inline-flex flex-col items-center gap-1 text-white/75 hover:text-white transition-colors"
+            className="mt-8 inline-flex flex-col items-center gap-1 text-ink/75 hover:text-ink transition-colors"
             aria-label={t("partners.continueBelow")}
           >
             <ChevronDown className="h-7 w-7 animate-bounce" strokeWidth={2.5} />

@@ -196,15 +196,15 @@ const EventDetail = () => {
 
   return (
     <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
-      <header className="border-b border-[#0f2847]/15 bg-night-card text-white">
+      <header className="border-b border-[#0f2847]/15 bg-night-card text-ink">
         <div className="mx-auto max-w-3xl px-4 py-5 sm:px-6 md:py-6">
           <Link
             to="/events#agenda"
-            className="mb-4 inline-flex items-center gap-1 text-sm text-white/70 transition-colors hover:text-[#ffb800]"
+            className="mb-4 inline-flex items-center gap-1 text-sm text-ink/70 transition-colors hover:text-gold"
           >
             <ArrowLeft className="h-4 w-4" /> {t("events.backToEvents")}
           </Link>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#ffb800]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
             Ynuka Labs · {t("events.navAgenda")}
           </p>
           <div className="mt-3 mb-3 flex flex-wrap items-center gap-2">
@@ -214,12 +214,12 @@ const EventDetail = () => {
               </span>
             ) : null}
             {eventIsPast ? (
-              <span className="border border-white/30 px-2.5 py-1 text-xs font-medium text-white">
+              <span className="border border-ink/30 px-2.5 py-1 text-xs font-medium text-ink">
                 {t("events.pastLabel")}
               </span>
             ) : null}
             {formatLabel ? (
-              <span className="border border-white/20 px-2.5 py-1 text-xs font-medium text-white/85">
+              <span className="border border-ink/20 px-2.5 py-1 text-xs font-medium text-ink/85">
                 {formatLabel}
               </span>
             ) : null}
@@ -242,12 +242,12 @@ const EventDetail = () => {
 
           <div className="mb-8 grid gap-5 rounded-card border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-night-card sm:grid-cols-2">
             <div className="flex gap-3">
-              <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-[#ffb800]" aria-hidden />
+              <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden />
               <DetailRow label={t("events.dateLabel")} value={dateDisplay} />
             </div>
             {event.time || event.timezone ? (
               <div className="flex gap-3">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#ffb800]" aria-hidden />
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden />
                 <DetailRow
                   label={t("events.timeLabel")}
                   value={[event.time, event.timezone].filter(Boolean).join(" · ")}
@@ -256,7 +256,7 @@ const EventDetail = () => {
             ) : null}
             {event.location ? (
               <div className="flex gap-3 sm:col-span-2">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#ffb800]" aria-hidden />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden />
                 <DetailRow label={t("events.locationLabel")} value={event.location} />
               </div>
             ) : null}
@@ -328,7 +328,7 @@ const EventDetail = () => {
             upcomingRegister
           )}
 
-          <aside className="mt-10 overflow-hidden rounded-card border-2 border-[#ffb800] bg-night-card text-white">
+          <aside className="mt-10 overflow-hidden rounded-card border-2 border-[#ffb800] bg-night-card text-ink">
             <div className="flex flex-col items-center gap-3 px-5 py-5 text-center sm:flex-row sm:justify-between sm:text-left sm:px-6">
               <p className="text-sm font-extrabold sm:text-base">{t("events.supportThisEvent")}</p>
               <Link
@@ -368,7 +368,7 @@ const EventDetail = () => {
               {user.avatar ? (
                 <img src={user.avatar} alt="" className="h-10 w-10 rounded-full object-cover" />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-night-card text-sm font-bold text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-night-card text-sm font-bold text-ink">
                   {user.name.slice(0, 1).toUpperCase()}
                 </div>
               )}

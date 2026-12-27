@@ -178,7 +178,7 @@ export default function NotificationBell() {
               <button
                 type="button"
                 onClick={() => void markAll()}
-                className="text-xs font-medium text-[#315795] hover:text-[#ffb800] dark:text-slate-300"
+                className="text-xs font-medium text-[#315795] hover:text-gold dark:text-slate-300"
               >
                 Tout marquer lu
               </button>
@@ -200,7 +200,7 @@ export default function NotificationBell() {
                   >
                     <p className="text-sm font-medium text-[#0f2847] dark:text-white">{n.title}</p>
                     <p className="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{n.body}</p>
-                    <p className="mt-1 text-[10px] text-slate-400">
+                    <p className="mt-1 text-[10px] text-ink/60">
                       {new Date(n.createdAt).toLocaleString("fr-FR", {
                         day: "numeric",
                         month: "short",
@@ -217,7 +217,7 @@ export default function NotificationBell() {
             <Link
               to="/events"
               onClick={() => setOpen(false)}
-              className="text-xs font-medium text-[#315795] hover:text-[#ffb800] dark:text-slate-300"
+              className="text-xs font-medium text-[#315795] hover:text-gold dark:text-slate-300"
             >
               Voir les événements →
             </Link>

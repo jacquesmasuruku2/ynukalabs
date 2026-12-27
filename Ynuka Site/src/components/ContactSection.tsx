@@ -108,7 +108,7 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
   };
 
   const underlineField =
-    "w-full border-0 border-b border-slate-300 bg-transparent px-0 py-3 text-base text-[#0f2847] placeholder:text-slate-400 focus:border-[#ffb800] focus:outline-none focus:ring-0 dark:border-white/20 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#ffb800]";
+    "w-full border-0 border-b border-slate-300 bg-transparent px-0 py-3 text-base text-[#0f2847] placeholder:text-ink/60 focus:border-[#ffb800] focus:outline-none focus:ring-0 dark:border-white/20 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#ffb800]";
 
   return (
     <ModernSectionWrapper className="py-10 md:py-14">
@@ -120,11 +120,11 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
           viewport={{ once: true }}
           className="rounded-card border border-slate-200 bg-white p-5 shadow-none sm:p-7 md:p-8 dark:border-slate-700 dark:bg-night-card"
         >
-          <div className="mb-8 rounded-card bg-night-card px-5 py-6 text-white md:px-6 md:py-7 dark:bg-night-raised">
-            <h2 className="text-2xl font-bold tracking-tight text-[#ffb800] md:text-3xl">
+          <div className="mb-8 rounded-card bg-night-card px-5 py-6 text-ink md:px-6 md:py-7 dark:bg-night-raised">
+            <h2 className="text-2xl font-bold tracking-tight text-gold md:text-3xl">
               {t("contact.bannerKicker")}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-white/85 md:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-ink/85 md:text-base">
               {t("contact.bannerDesc")}
             </p>
           </div>
@@ -228,12 +228,12 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
             <div className="flex h-full flex-col space-y-4">
               <div className="rounded-card border border-slate-200 bg-slate-50/80 p-5 dark:border-slate-700 dark:bg-slate-800/40">
                 <div className="mb-2 flex items-center gap-3">
-                  <Mail className="h-5 w-5 shrink-0 text-[#ffb800]" />
+                  <Mail className="h-5 w-5 shrink-0 text-gold" />
                   <h4 className="font-semibold text-[#0f2847] dark:text-white">{t("contact.emailLabel")}</h4>
                 </div>
                 <a
                   href="mailto:contact@ynukalabs.com"
-                  className="break-all text-sm text-[#315795] hover:text-[#ffb800] dark:text-slate-300 dark:hover:text-[#ffb800]"
+                  className="break-all text-sm text-[#315795] hover:text-gold dark:text-slate-300 dark:hover:text-[#ffb800]"
                 >
                   contact@ynukalabs.com
                 </a>
@@ -241,7 +241,7 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
 
               <div className="rounded-card border border-slate-200 bg-slate-50/80 p-5 dark:border-slate-700 dark:bg-slate-800/40">
                 <div className="mb-2 flex items-center gap-3">
-                  <MapPin className="h-5 w-5 shrink-0 text-[#ffb800]" />
+                  <MapPin className="h-5 w-5 shrink-0 text-gold" />
                   <h4 className="font-semibold text-[#0f2847] dark:text-white">{t("contact.locationLabel")}</h4>
                 </div>
                 <p className="whitespace-pre-line text-sm text-[#315795] dark:text-slate-300">{t("contact.location")}</p>

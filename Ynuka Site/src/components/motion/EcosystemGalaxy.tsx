@@ -40,10 +40,10 @@ function Ring({ planets, inset, turn, offset }: { planets: Planet[]; inset: stri
         return (
           <li key={key} className="yn-planet" style={{ left: `${50 + 50 * Math.cos(a)}%`, top: `${50 + 50 * Math.sin(a)}%` }}>
             <Link to={to} className="group flex w-20 flex-col items-center gap-1 md:w-24 md:gap-1.5 text-center outline-none">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-[#2a2440] text-white transition-colors group-hover:border-[#ffb800] group-hover:text-[#ffb800] group-focus-visible:border-[#ffb800] group-focus-visible:text-[#ffb800] md:h-14 md:w-14 md:rounded-2xl">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 bg-night-card shadow-sm dark:bg-[#2a2440] text-ink transition-colors group-hover:border-[#ffb800] group-hover:text-gold group-focus-visible:border-[#ffb800] group-focus-visible:text-gold md:h-14 md:w-14 md:rounded-2xl">
                 <Icon className="h-4 w-4 md:h-6 md:w-6" aria-hidden="true" />
               </span>
-              <span className="text-[0.62rem] font-semibold leading-tight text-white/85 md:text-sm">{t(`nav.${key}`)}</span>
+              <span className="text-[0.62rem] font-semibold leading-tight text-ink/85 md:text-sm">{t(`nav.${key}`)}</span>
             </Link>
           </li>
         );
@@ -56,12 +56,12 @@ function Ring({ planets, inset, turn, offset }: { planets: Planet[]; inset: stri
 export function EcosystemGalaxy() {
   const { t } = useTranslation();
   return (
-    <section className="relative z-10 overflow-hidden py-14 text-white md:py-20">
+    <section className="relative z-10 overflow-hidden py-14 text-ink md:py-20">
       <BlurFade className="mx-auto mb-6 max-w-3xl px-6 text-center">
         <h2 className="impact-title font-display">
           {t("home.galaxyTitle")} <span className="yn-gradient-text">{t("home.galaxyHighlight")}</span>
         </h2>
-        <p className="mt-4 text-base text-zinc-400 md:text-lg">{t("home.galaxySubtitle")}</p>
+        <p className="mt-4 text-base text-ink/60 md:text-lg">{t("home.galaxySubtitle")}</p>
       </BlurFade>
       <div className="px-6 md:px-10">
         <div className="yn-galaxy">

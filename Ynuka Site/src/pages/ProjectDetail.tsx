@@ -115,11 +115,11 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-night dark:via-background dark:to-night">
-      <header className="relative overflow-hidden bg-night-card text-white">
+      <header className="relative overflow-hidden bg-night-card text-ink">
         <div className={`${PAGE_SHELL} relative z-10 py-10 md:py-14`}>
           <Link
             to="/projects"
-            className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-white/75 transition hover:text-[#ffb800]"
+            className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-ink/75 transition hover:text-gold"
           >
             <ArrowLeft className="h-4 w-4" />
             {t("projects.backToList")}
@@ -185,7 +185,7 @@ const ProjectDetail = () => {
                   href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full inline-flex items-center gap-2 border border-[#0f2847]/20 bg-night-card px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:border-[#ffb800] dark:border-white/20"
+                  className="rounded-full inline-flex items-center gap-2 border border-[#0f2847]/20 bg-night-card px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-ink transition hover:border-[#ffb800] dark:border-white/20"
                 >
                   <GithubLogo weight="fill" className="h-4 w-4" aria-hidden />
                   {t("projects.viewGithub")}

@@ -111,20 +111,20 @@ export default function GoogleSignInDialog({
         initial={{ opacity: 0, y: 16, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.28 }}
-        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/20 bg-white shadow-2xl"
+        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-ink/20 bg-white shadow-2xl"
       >
-        <div className="relative bg-night-card px-6 pb-10 pt-6 text-white">
+        <div className="relative bg-night-card px-6 pb-10 pt-6 text-ink">
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 rounded-full p-1.5 text-white/70 transition hover:bg-white/10 hover:text-white"
+            className="absolute right-3 top-3 rounded-full p-1.5 text-ink/70 transition hover:bg-ink/10 hover:text-ink"
             aria-label="Fermer"
           >
             <X className="h-4 w-4" />
           </button>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#ffb800]">Ynuka Labs</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">Ynuka Labs</p>
           <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">{title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-white/80">{description}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink/80">{description}</p>
         </div>
 
         <div className="relative -mt-5 px-6 pb-6">

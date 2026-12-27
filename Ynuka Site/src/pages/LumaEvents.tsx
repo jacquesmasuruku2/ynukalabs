@@ -61,12 +61,12 @@ const LumaEvents = () => {
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-[#f4f6f9] dark:bg-night">
-      <header className="shrink-0 border-b border-[#0f2847]/12 bg-night-card text-white">
+      <header className="shrink-0 border-b border-[#0f2847]/12 bg-night-card text-ink">
         <div className="mx-auto flex max-w-[1100px] flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="min-w-0">
             <Link
               to="/events#agenda"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white/65 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink/65 transition-colors hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden />
               {t("events.backToEvents")}
@@ -74,7 +74,7 @@ const LumaEvents = () => {
             <h1 className="mt-1.5 text-xl font-extrabold tracking-tight sm:text-2xl">
               {t("events.lumaPageTitle")}
             </h1>
-            <p className="mt-1.5 max-w-xl text-sm font-medium leading-snug text-white/75">
+            <p className="mt-1.5 max-w-xl text-sm font-medium leading-snug text-ink/75">
               {t("events.lumaInvite")}
             </p>
           </div>

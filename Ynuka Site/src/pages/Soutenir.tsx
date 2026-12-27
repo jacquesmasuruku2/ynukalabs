@@ -171,21 +171,21 @@ const Soutenir = () => {
 
   return (
     <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
-      <header className="border-b border-[#0f2847]/15 bg-night-card text-white">
+      <header className="border-b border-[#0f2847]/15 bg-night-card text-ink">
         <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6 md:px-8">
           <Link
             to="/events#agenda"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-[#ffb800]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-gold"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
             {t("support.backEvents")}
           </Link>
         </div>
         <div className="mx-auto max-w-[36rem] px-4 pb-8 pt-5 text-center sm:px-6">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             {t("support.title")}
           </h1>
-          <p className="mx-auto mt-3 text-base font-medium leading-snug text-white sm:text-lg">
+          <p className="mx-auto mt-3 text-base font-medium leading-snug text-ink sm:text-lg">
             {t("support.intro")}
           </p>
         </div>
@@ -211,7 +211,7 @@ const Soutenir = () => {
                 )}
               >
                 <span>{t(`support.dest.${id}`)}</span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#ffb800]" aria-hidden />
+                <ArrowRight className="h-4 w-4 shrink-0 text-gold" aria-hidden />
               </button>
             ))}
           </div>
@@ -254,14 +254,14 @@ const Soutenir = () => {
                               className={cn(
                                 "group flex w-full gap-3 border p-3.5 text-left transition-colors",
                                 active
-                                  ? "border-[#ffb800] bg-night-card text-white"
+                                  ? "border-[#ffb800] bg-night-card text-ink"
                                   : "border-slate-200 bg-[#f7f8fa] hover:border-[#ffb800]/80 dark:border-slate-600 dark:bg-slate-900"
                               )}
                             >
                               <span
                                 className={cn(
                                   "flex h-10 w-10 shrink-0 items-center justify-center",
-                                  active ? "bg-[#ffb800] text-[#0f2847]" : "bg-night-card text-[#ffb800]"
+                                  active ? "bg-[#ffb800] text-[#0f2847]" : "bg-night-card text-gold"
                                 )}
                               >
                                 <Icon className="h-5 w-5" aria-hidden />
@@ -270,7 +270,7 @@ const Soutenir = () => {
                                 <span
                                   className={cn(
                                     "block text-sm font-extrabold",
-                                    active ? "text-white" : "text-[#0f2847] dark:text-white"
+                                    active ? "text-ink" : "text-[#0f2847] dark:text-white"
                                   )}
                                 >
                                   {t(`support.educationFocus.${focus}.title`)}
@@ -278,7 +278,7 @@ const Soutenir = () => {
                                 <span
                                   className={cn(
                                     "mt-1 block text-xs font-medium leading-relaxed",
-                                    active ? "text-white/85" : "text-[#0f2847]/80 dark:text-slate-300"
+                                    active ? "text-ink/85" : "text-[#0f2847]/80 dark:text-slate-300"
                                   )}
                                 >
                                   {t(`support.educationFocus.${focus}.desc`)}

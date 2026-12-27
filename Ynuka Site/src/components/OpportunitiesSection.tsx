@@ -79,7 +79,7 @@ function OpportunityCard({
       className={cn(
         "flex h-full min-h-[300px] w-full flex-col overflow-hidden rounded-card border transition-colors md:min-h-[320px]",
         featured
-          ? "border-[#ffb800]/45 bg-night-card text-white"
+          ? "border-[#ffb800]/45 bg-night-card text-ink"
           : "border-black/[0.08] bg-white text-[#0f2847] dark:border-[#3b82f6]/30 dark:bg-night-raised dark:text-zinc-400"
       )}
     >
@@ -94,7 +94,7 @@ function OpportunityCard({
             <span
               className={cn(
                 "typo-meta absolute left-0 top-0 px-2.5 py-1",
-                featured ? "bg-[#ffb800] text-[#0f2847]" : "bg-night-card text-white"
+                featured ? "bg-[#ffb800] text-[#0f2847]" : "bg-night-card text-ink"
               )}
             >
               {opportunity.category}
@@ -106,7 +106,7 @@ function OpportunityCard({
               isPast
                 ? featured
                   ? "bg-white text-[#0f2847]"
-                  : "bg-night-card text-white"
+                  : "bg-night-card text-ink"
                 : "bg-[#ffb800] text-[#0f2847]"
             )}
           >
@@ -118,7 +118,7 @@ function OpportunityCard({
           <h3
             className={cn(
               "line-clamp-2 min-h-[2.4rem] text-[0.95rem] font-bold leading-snug tracking-tight md:text-base",
-              featured ? "text-white" : "text-[#0f2847] dark:text-zinc-400"
+              featured ? "text-ink" : "text-[#0f2847] dark:text-zinc-400"
             )}
           >
             {title}
@@ -126,7 +126,7 @@ function OpportunityCard({
           <p
             className={cn(
               "mt-1.5 line-clamp-2 min-h-[2.5rem] text-[0.8rem] leading-relaxed",
-              featured ? "text-white/75" : "text-[#315795] dark:text-zinc-400"
+              featured ? "text-ink/75" : "text-[#315795] dark:text-zinc-400"
             )}
           >
             {excerpt || "\u00a0"}
@@ -135,14 +135,14 @@ function OpportunityCard({
           <div
             className={cn(
               "space-y-1 pt-3 text-[0.72rem]",
-              featured ? "text-white/85" : "text-[#315795] dark:text-zinc-400"
+              featured ? "text-ink/85" : "text-[#315795] dark:text-zinc-400"
             )}
           >
             <p className="flex items-center gap-1.5">
               <Calendar
                 className={cn(
                   "h-3.5 w-3.5 shrink-0",
-                  featured ? "text-[#ffb800]" : "text-[#0f2847] dark:text-[#ffb800]"
+                  featured ? "text-gold" : "text-[#0f2847] dark:text-[#ffb800]"
                 )}
               />
               <span className="line-clamp-1">{dateLabel}</span>

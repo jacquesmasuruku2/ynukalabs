@@ -14,7 +14,7 @@ export const socialLinks: SocialLinkItem[] = [
     href: "https://x.com/StakeGoma",
     ariaLabel: "X",
     Icon: IconX,
-    iconClassName: "bg-night text-white ring-1 ring-black/10",
+    iconClassName: "bg-night text-ink ring-1 ring-black/10",
   },
   {
     href: "https://t.me/CardanoGomaCommunity",

@@ -9,6 +9,16 @@
     <link rel="canonical" href="https://ynukalabs.com/" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="theme-color" content="#000000" />
+    <script>
+      // Applique le thème choisi avant le premier affichage (évite un flash).
+      try {
+        var light = localStorage.getItem("theme") === "light";
+        document.documentElement.classList.add(light ? "light" : "dark");
+        if (light) document.querySelector('meta[name="theme-color"]').content = "#ffffff";
+      } catch (e) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <meta property="og:title" content="YNUKA Labs | Web3, IA et innovation en RD Congo" />

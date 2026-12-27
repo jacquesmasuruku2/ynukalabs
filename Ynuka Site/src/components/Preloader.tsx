@@ -23,15 +23,16 @@ const Preloader = ({ onComplete }: { onComplete: () => void }) => {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    // Keep visible for ~1.3s so the glowing spinner animation completes its cycle smoothly
+    // Bref : juste le temps du premier rendu
     const timer = setTimeout(() => {
       setFading(true);
+      document.documentElement.dataset.ready = "true";
       const hideTimer = setTimeout(() => {
         setHidden(true);
         onComplete();
-      }, 500);
+      }, 350);
       return () => clearTimeout(hideTimer);
-    }, 1300);
+    }, 700);
 
     return () => clearTimeout(timer);
   }, [onComplete]);

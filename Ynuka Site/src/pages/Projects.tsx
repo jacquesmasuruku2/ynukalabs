@@ -96,15 +96,15 @@ function ProjectCard({
       </Link>
 
       <div className="flex flex-1 flex-col px-1 pb-2 pt-3">
-        <Link to={detailHref} className="font-display text-base font-bold leading-[1.05] tracking-tight text-[#e6e7ea] transition-colors hover:text-[#ffb800] md:text-lg">
+        <Link to={detailHref} className="font-display text-base font-bold leading-[1.05] tracking-tight text-ink transition-colors hover:text-gold md:text-lg">
           {project.title}
         </Link>
         {project.shortPresentation ? (
-          <Link to={detailHref} className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-400 hover:text-white">
+          <Link to={detailHref} className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-ink/60 hover:text-ink">
             {project.shortPresentation}
           </Link>
         ) : null}
-        <span className="mt-3 text-[10px] font-medium text-slate-400">{categoryLabel}</span>
+        <span className="mt-3 text-[10px] font-medium text-ink/60">{categoryLabel}</span>
       </div>
     </motion.article>
   );
@@ -306,10 +306,10 @@ const Projects = () => {
             transition={{ duration: 0.55 }}
             className="mx-auto max-w-3xl text-center"
           >
-            <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-[#ead836] sm:text-[2.65rem] md:text-6xl">
+            <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-gold sm:text-[2.65rem] md:text-6xl">
               {t("projects.title")}
             </h1>
-            <p className="typo-lead mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
+            <p className="typo-lead mx-auto mt-3 max-w-2xl text-sm text-ink/60 sm:text-base">
               {t("projects.subtitle")}
             </p>
           </motion.div>
@@ -349,10 +349,10 @@ const Projects = () => {
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.45, delay: 0.36 }}
-                className="absolute left-0 top-[3%] z-10 hidden w-[25%] rounded-xl bg-night p-4 text-white md:block"
+                className="absolute left-0 top-[3%] z-10 hidden w-[25%] rounded-xl bg-night p-4 text-ink md:block"
               >
                 <p className="font-display text-[clamp(1.5rem,4.3vw,5rem)] font-bold leading-none">Web3</p>
-                <p className="mt-[clamp(0.35rem,1vw,1.25rem)] text-[clamp(0.5rem,0.85vw,0.9rem)] font-medium leading-snug text-white/70">
+                <p className="mt-[clamp(0.35rem,1vw,1.25rem)] text-[clamp(0.5rem,0.85vw,0.9rem)] font-medium leading-snug text-ink/70">
                   {t("projects.heroWeb3")}
                 </p>
               </motion.div>
@@ -375,7 +375,7 @@ const Projects = () => {
                         "group inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-md cursor-pointer whitespace-nowrap",
                         active
                           ? "bg-[#ffb800] text-[#0f2847] shadow-[0_0_18px_rgba(255,184,0,0.5)] scale-105"
-                          : "border border-white/20 bg-night-card/85 text-white backdrop-blur-md hover:border-[#ffb800]/80 hover:bg-[#ffb800] hover:text-[#0f2847] hover:scale-105"
+                          : "border border-ink/20 bg-night-card/85 text-ink backdrop-blur-md hover:border-[#ffb800]/80 hover:bg-[#ffb800] hover:text-[#0f2847] hover:scale-105"
                       )}
                     >
                       <span
@@ -401,7 +401,7 @@ const Projects = () => {
         <div className={PAGE_SHELL}>
           <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_14rem]">
             <div>
-              <div className="mb-8 rounded-2xl border border-white/70 bg-white/45 p-4 text-left shadow-[0_12px_32px_rgba(6,26,75,0.07)] backdrop-blur-xl sm:p-5 dark:border-white/15 dark:bg-white/5">
+              <div className="mb-8 rounded-2xl border border-ink/15 bg-white/45 p-4 text-left shadow-[0_12px_32px_rgba(6,26,75,0.07)] backdrop-blur-xl sm:p-5 dark:border-white/15 dark:bg-white/5">
                 <div className="flex flex-col gap-3 border-b border-[#0f2847]/10 pb-4 sm:flex-row sm:items-center">
                   <div className="relative flex-1">
                     <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -411,26 +411,26 @@ const Projects = () => {
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={t("projects.searchPlaceholder")}
                       aria-label={t("projects.searchPlaceholder")}
-                      className="w-full rounded-xl border border-[#0f2847]/15 bg-white/30 py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#ffb800]/20 dark:border-white/15 dark:bg-white/5"
+                      className="w-full rounded-xl border border-[#0f2847]/15 bg-white py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#ffb800]/20 dark:border-white/15 dark:bg-white/5"
                     />
                   </div>
-                  <div className="inline-flex self-end rounded-xl border border-white/75 bg-white/25 p-1 text-xs font-semibold text-[#0f2847] shadow-sm sm:self-auto dark:border-white/15 dark:bg-white/5 dark:text-white">
-                    <span className="rounded-lg bg-white/10 px-3 py-1.5 text-[#ffb800]">▦ Grille</span>
-                    <span className="px-3 py-1.5 text-slate-400">☰ Liste</span>
+                  <div className="inline-flex self-end rounded-xl border border-ink/15 bg-ink/5 p-1 text-xs font-semibold text-[#0f2847] shadow-sm sm:self-auto dark:border-white/15 dark:bg-white/5 dark:text-white">
+                    <span className="rounded-lg bg-ink/10 px-3 py-1.5 text-gold">▦ Grille</span>
+                    <span className="px-3 py-1.5 text-ink/60">☰ Liste</span>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span className="mr-1 text-xs font-semibold text-slate-400">Filtres :</span>
-                  <button type="button" onClick={() => selectCategory(ALL_CATEGORY)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === ALL_CATEGORY ? "border-[#ffb800] text-[#ffb800]" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
+                  <span className="mr-1 text-xs font-semibold text-ink/60">Filtres :</span>
+                  <button type="button" onClick={() => selectCategory(ALL_CATEGORY)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === ALL_CATEGORY ? "border-[#ffb800] text-gold" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
                     {t("projects.all")}
                   </button>
                   {categories.map((category) => (
-                    <button key={category} type="button" onClick={() => selectCategory(category)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === category ? "border-[#ffb800] text-[#ffb800]" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
+                    <button key={category} type="button" onClick={() => selectCategory(category)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === category ? "border-[#ffb800] text-gold" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
                       {category}
                     </button>
                   ))}
-                  <button type="button" onClick={() => { setSearchQuery(""); selectCategory(ALL_CATEGORY); }} className="px-2 py-2 text-xs font-medium text-[#ffb800]">Réinitialiser</button>
-                  <span className="ml-auto py-2 text-xs text-slate-400">{filteredProjects.length} projet{filteredProjects.length > 1 ? "s" : ""} trouvé{filteredProjects.length > 1 ? "s" : ""}</span>
+                  <button type="button" onClick={() => { setSearchQuery(""); selectCategory(ALL_CATEGORY); }} className="px-2 py-2 text-xs font-medium text-gold">Réinitialiser</button>
+                  <span className="ml-auto py-2 text-xs text-ink/60">{filteredProjects.length} projet{filteredProjects.length > 1 ? "s" : ""} trouvé{filteredProjects.length > 1 ? "s" : ""}</span>
                 </div>
               </div>
 
@@ -463,7 +463,7 @@ const Projects = () => {
                   ))}
 
                   {filteredProjects.length === 0 && (
-                    <div className="rounded-2xl border border-white/10 p-5 text-center text-muted-foreground sm:col-span-2 lg:col-span-3">
+                    <div className="rounded-2xl border border-ink/10 p-5 text-center text-muted-foreground sm:col-span-2 lg:col-span-3">
                       {emptyMessage}
                     </div>
                   )}
@@ -472,17 +472,17 @@ const Projects = () => {
             </div>
 
             <aside className="space-y-4 xl:sticky xl:top-24">
-              <div className="rounded-2xl border border-[#ffb800]/45 p-5 text-white">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffb800] text-base">ϟ</span>
+              <div className="rounded-2xl border border-[#ffb800]/45 p-5 text-ink">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffb800] text-base text-[#0f2847]">ϟ</span>
                 <h2 className="mt-3 font-display !text-lg font-bold">Vous avez un projet ?</h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">Nous sommes là pour vous accompagner et créer des solutions utiles pour votre communauté.</p>
+                <p className="mt-2 text-xs leading-relaxed text-ink/60">Nous sommes là pour vous accompagner et créer des solutions utiles pour votre communauté.</p>
                 <Link to="/about#services" className="mt-5 block rounded-full bg-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">Découvrir nos services</Link>
               </div>
-              <div className="rounded-2xl border border-[#ffb800]/20 p-5 text-white">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#ffb800]/20 text-sm text-[#ffb800]">♧</span>
+              <div className="rounded-2xl border border-[#ffb800]/20 p-5 text-ink">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#ffb800]/20 text-sm text-gold">♧</span>
                 <h2 className="mt-3 font-display !text-lg font-bold">Parlez à nos experts</h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">Laissez-nous un message pour prendre rendez-vous avec nous.</p>
-                <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#ffb800]">Prendre rendez-vous</Link>
+                <p className="mt-2 text-xs leading-relaxed text-ink/60">Laissez-nous un message pour prendre rendez-vous avec nous.</p>
+                <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-gold">Prendre rendez-vous</Link>
               </div>
             </aside>
           </div>

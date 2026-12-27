@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
-/** Fait défiler des mots verticalement, avec un flou pendant le passage. */
-export function RotatingText({ words, interval = 2600, wordClassName = "" }: { words: string[]; interval?: number; wordClassName?: string }) {
+type RotatingTextProps = { words: string[]; interval?: number; wordClassName?: string };
+
+/** Fait défiler des mots verticalement. La largeur du plus long est réservée : rien ne bouge autour. */
+export function RotatingText({ words, interval = 2600, wordClassName = "" }: RotatingTextProps) {
   const [index, setIndex] = useState(0);
   const reduced = useReducedMotion();
 
@@ -12,23 +14,25 @@ export function RotatingText({ words, interval = 2600, wordClassName = "" }: { w
     return () => window.clearInterval(id);
   }, [reduced, words.length, interval]);
 
-  const word = words[index % words.length] ?? "";
-
   return (
-    <span className="inline-flex overflow-hidden align-bottom">
+    <span className="inline-grid overflow-hidden align-bottom">
       <span className="sr-only">{words.join(", ")}</span>
-      <AnimatePresence mode="popLayout" initial={false}>
+      {words.map((word) => (
+        <span key={word} aria-hidden="true" className={`invisible col-start-1 row-start-1 whitespace-nowrap ${wordClassName}`}>
+          {word}
+        </span>
+      ))}
+      <AnimatePresence initial={false}>
         <motion.span
           key={index}
           aria-hidden="true"
-          layout="position"
-          initial={{ y: "100%", opacity: 0, filter: "blur(6px)" }}
-          animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: "-100%", opacity: 0, filter: "blur(6px)" }}
-          transition={{ type: "spring", stiffness: 260, damping: 28 }}
-          className={`inline-block whitespace-nowrap ${wordClassName}`}
+          initial={{ y: "105%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-105%", opacity: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className={`col-start-1 row-start-1 justify-self-center whitespace-nowrap ${wordClassName}`}
         >
-          {word}
+          {words[index % words.length] ?? ""}
         </motion.span>
       </AnimatePresence>
     </span>

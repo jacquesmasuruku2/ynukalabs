@@ -220,7 +220,7 @@ const About = () => {
   return (
     <div className="min-h-screen" style={{ background: "var(--dark-bg)" }}>
       {/* Hero Section */}
-      <section id="presentation" className="relative scroll-mt-28 overflow-hidden py-6 sm:py-10 md:py-14">
+      <section id="presentation" className="dark relative scroll-mt-28 overflow-hidden bg-black py-6 sm:py-10 md:py-14">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-br from-blue-950/70 via-slate-950/60 to-transparent" />
           <div
@@ -247,11 +247,11 @@ const About = () => {
                   <span className="whitespace-nowrap">{t("about.heroBadge")}</span>
                 </div>
 
-                <h1 className="typo-page-title font-bold text-white">
-                  {t("about.title")} <span className="text-[#ffb800]">{t("about.titleHighlight")}</span>
+                <h1 className="typo-page-title font-bold text-ink">
+                  {t("about.title")} <span className="text-gold">{t("about.titleHighlight")}</span>
                 </h1>
 
-                <p className="typo-lead max-w-xl text-justify text-white/80">
+                <p className="typo-lead max-w-xl text-justify text-ink/80">
                   {t("about.heroDesc")}
                 </p>
 
@@ -285,7 +285,7 @@ const About = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7 }}
-                  className="hidden sm:block absolute left-0 top-0 w-32 sm:w-40 md:w-48 lg:w-[320px] h-40 sm:h-52 md:h-64 lg:h-[360px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-white/5"
+                  className="hidden sm:block absolute left-0 top-0 w-32 sm:w-40 md:w-48 lg:w-[320px] h-40 sm:h-52 md:h-64 lg:h-[360px] rounded-2xl sm:rounded-3xl overflow-hidden border border-ink/10 bg-ink/5"
                 >
                   <img
                     src={heroLeft?.image ?? FALLBACK_ABOUT_HERO_BG}
@@ -300,7 +300,7 @@ const About = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: 0.05 }}
-                  className="absolute left-1/2 transform -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:left-[45%] md:left-[50%] lg:left-[230px] top-1/2 sm:top-auto sm:top-[60%] md:top-[65%] lg:top-[300px] -translate-y-1/2 sm:translate-y-0 w-28 sm:w-36 md:w-44 lg:w-[300px] h-28 sm:h-36 md:h-44 lg:h-[200px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-white/5"
+                  className="absolute left-1/2 transform -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:left-[45%] md:left-[50%] lg:left-[230px] top-1/2 sm:top-auto sm:top-[60%] md:top-[65%] lg:top-[300px] -translate-y-1/2 sm:translate-y-0 w-28 sm:w-36 md:w-44 lg:w-[300px] h-28 sm:h-36 md:h-44 lg:h-[200px] rounded-2xl sm:rounded-3xl overflow-hidden border border-ink/10 bg-ink/5"
                 >
                   <img
                     src={heroRight?.image ?? FALLBACK_ABOUT_HERO_BG}
@@ -329,7 +329,7 @@ const About = () => {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
-                  Notre <span className="text-[#ffb800]">Mission</span>
+                  Notre <span className="text-gold">Mission</span>
                 </h2>
                 <p className="mv-copy mt-4">{t("about.missionDesc")}</p>
               </motion.div>
@@ -341,7 +341,7 @@ const About = () => {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
-                  Notre <span className="text-[#ffb800]">Vision</span>
+                  Notre <span className="text-gold">Vision</span>
                 </h2>
                 <p className="mv-copy mt-4">{t("about.visionDesc")}</p>
               </motion.div>
@@ -394,7 +394,7 @@ const About = () => {
           >
             <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
               {t("about.interventionTitle")}{" "}
-              <span className="text-[#ffb800]">{t("about.interventionTitleHighlight")}</span>
+              <span className="text-gold">{t("about.interventionTitleHighlight")}</span>
             </h2>
           </motion.div>
 
@@ -409,13 +409,13 @@ const About = () => {
                     onClick={() => setActiveInterv(i)}
                     className={`group relative w-full rounded-none border-l-[3px] px-4 py-3.5 text-left transition-all duration-300 md:px-5 md:py-4 ${
                       active
-                        ? "border-[#ffb800] bg-night-card text-white"
+                        ? "border-[#ffb800] bg-night-card text-ink"
                         : "border-transparent bg-transparent text-[#0f2847] hover:border-[#ffb800]/50 hover:bg-night-card/[0.04] dark:text-zinc-400"
                     }`}
                   >
                     <span
                       className={`mb-1 block text-[0.7rem] font-semibold uppercase tracking-[0.14em] ${
-                        active ? "text-[#ffb800]" : "text-[#0f2847]/45 dark:text-white/40"
+                        active ? "text-gold" : "text-[#0f2847]/45 dark:text-white/40"
                       }`}
                     >
                       {String(i + 1).padStart(2, "0")}
@@ -429,7 +429,7 @@ const About = () => {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative flex h-full min-h-[280px] flex-col justify-center overflow-hidden bg-night-card px-6 py-8 text-white md:min-h-[320px] md:px-8 md:py-10">
+              <div className="relative flex h-full min-h-[280px] flex-col justify-center overflow-hidden bg-night-card px-6 py-8 text-ink md:min-h-[320px] md:px-8 md:py-10">
                 <div
                   className="pointer-events-none absolute -right-16 top-0 h-40 w-40 rounded-full bg-[#ffb800]/15 blur-3xl"
                   aria-hidden
@@ -443,10 +443,10 @@ const About = () => {
                     transition={{ duration: 0.35 }}
                     className="relative z-10"
                   >
-                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#ffb800]">
+                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold">
                       {String(activeInterv + 1).padStart(2, "0")} — {interventionDomains[activeInterv]?.title}
                     </p>
-                    <p className="mt-4 text-justify text-base font-medium leading-relaxed text-white/85 md:text-[1.05rem] md:leading-[1.75]">
+                    <p className="mt-4 text-justify text-base font-medium leading-relaxed text-ink/85 md:text-[1.05rem] md:leading-[1.75]">
                       {interventionDomains[activeInterv]?.description}
                     </p>
                     <ul className="mt-6 space-y-3">
@@ -456,7 +456,7 @@ const About = () => {
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.4, delay: 0.12 + pi * 0.12 }}
-                          className="flex gap-3 text-[0.95rem] font-semibold leading-snug text-white md:text-base"
+                          className="flex gap-3 text-[0.95rem] font-semibold leading-snug text-ink md:text-base"
                         >
                           <span
                             className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffb800]"
@@ -486,7 +486,7 @@ const About = () => {
           >
             <h2 className="font-display text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl lg:text-[2.75rem]">
               {t("about.servicesTitle")}{" "}
-              <span className="text-[#ffb800]">{t("about.servicesHighlight")}</span>
+              <span className="text-gold">{t("about.servicesHighlight")}</span>
             </h2>
             <div className="mx-auto mt-4 h-[3px]  w-14 bg-[#ffb800]" aria-hidden />
             <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#0f2847]/70 dark:text-zinc-400 md:text-lg md:leading-[1.7]">
@@ -508,7 +508,7 @@ const About = () => {
                   transition={{ duration: 0.45, delay: i * 0.04 }}
                   viewport={{ once: true }}
                   className={`border-b border-[#0f2847]/10 last:border-b-0 dark:border-white/10 ${
-                    open ? "bg-night-card text-white" : "bg-transparent"
+                    open ? "bg-night-card text-ink" : "bg-transparent"
                   }`}
                 >
                   <button
@@ -519,7 +519,7 @@ const About = () => {
                   >
                     <span
                       className={`mt-0.5 font-display text-sm font-bold tabular-nums md:text-base ${
-                        open ? "text-[#ffb800]" : "text-[#ffb800]"
+                        open ? "text-gold" : "text-gold"
                       }`}
                     >
                       {String(i + 1).padStart(2, "0")}
@@ -527,7 +527,7 @@ const About = () => {
                     <div className="min-w-0 flex-1">
                       <h3
                         className={`text-lg font-bold tracking-tight md:text-xl ${
-                          open ? "text-white" : "text-[#0f2847] dark:text-white"
+                          open ? "text-ink" : "text-[#0f2847] dark:text-white"
                         }`}
                       >
                         {service.title}
@@ -541,7 +541,7 @@ const About = () => {
                     <ChevronDown
                       className={`mt-1 h-5 w-5 shrink-0 transition-transform duration-300 ${
                         open
-                          ? "rotate-180 text-[#ffb800]"
+                          ? "rotate-180 text-gold"
                           : "text-[#0f2847]/45 dark:text-white/45"
                       }`}
                       aria-hidden
@@ -560,7 +560,7 @@ const About = () => {
                       >
                         <div className="grid gap-6 px-4 pb-7 md:grid-cols-12 md:gap-8 md:px-6 md:pb-8 md:pl-16">
                           <div className="md:col-span-5">
-                            <p className="text-justify text-[0.95rem] font-medium italic leading-relaxed text-white/85 md:text-base md:leading-[1.7]">
+                            <p className="text-justify text-[0.95rem] font-medium italic leading-relaxed text-ink/85 md:text-base md:leading-[1.7]">
                               {service.intro}
                             </p>
                             <motion.a
@@ -581,9 +581,9 @@ const About = () => {
                                 initial={{ opacity: 0, x: 10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.35, delay: 0.08 + pi * 0.08 }}
-                                className="flex gap-3 border-l-2 border-[#ffb800] bg-white/[0.06] px-3 py-2.5 text-sm font-semibold leading-snug text-white md:text-[0.95rem]"
+                                className="flex gap-3 border-l-2 border-[#ffb800] bg-ink/[0.06] px-3 py-2.5 text-sm font-semibold leading-snug text-ink md:text-[0.95rem]"
                               >
-                                <span className="text-[#ffb800]" aria-hidden>
+                                <span className="text-gold" aria-hidden>
                                   →
                                 </span>
                                 <span>{point}</span>
@@ -613,7 +613,7 @@ const About = () => {
           >
             <h2 className="font-display text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl lg:text-[2.75rem]">
               {t("about.teamTitle")}{" "}
-              <span className="text-[#ffb800]">{t("about.teamTitleHighlight")}</span>
+              <span className="text-gold">{t("about.teamTitleHighlight")}</span>
             </h2>
             <div className="mx-auto mt-4 h-[3px] w-14 bg-[#ffb800]" aria-hidden />
             <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#0f2847]/70 dark:text-zinc-400 md:text-lg md:leading-[1.7]">
@@ -637,8 +637,8 @@ const About = () => {
                     viewport={{ once: true }}
                     className="flex min-h-[14rem] flex-col self-stretch md:min-h-0"
                   >
-                    <div className="flex h-full flex-col border border-white/10 bg-night-card px-4 py-5 text-left text-white sm:px-5 sm:py-6">
-                      <p className="border-b border-[#ffb800]/80 pb-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#ffb800]">
+                    <div className="flex h-full flex-col border border-ink/10 bg-night-card px-4 py-5 text-left text-ink sm:px-5 sm:py-6">
+                      <p className="border-b border-[#ffb800]/80 pb-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold">
                         {t("about.teamDepartments")}
                       </p>
                       <ul className="mt-4 flex flex-1 flex-col justify-center gap-3.5">
@@ -651,13 +651,13 @@ const About = () => {
                                 onClick={() => setActiveTeamDept(dept.id)}
                                 className={`group/dept inline-flex w-full items-center gap-2 text-left text-[0.82rem] font-semibold leading-snug transition sm:text-sm ${
                                   active
-                                    ? "text-[#ffb800]"
-                                    : "text-white/80 hover:text-white"
+                                    ? "text-gold"
+                                    : "text-ink/80 hover:text-ink"
                                 }`}
                               >
                                 <ArrowUpRight
                                   className={`h-3.5 w-3.5 shrink-0 transition ${
-                                    active ? "text-[#ffb800]" : "text-[#ffb800]/70 group-hover/dept:text-[#ffb800]"
+                                    active ? "text-gold" : "text-gold group-hover/dept:text-gold"
                                   }`}
                                   aria-hidden
                                 />
@@ -769,7 +769,7 @@ const About = () => {
           >
             <h2 className="font-display text-3xl font-bold tracking-tight text-[#1c4d89] dark:text-white md:text-4xl lg:text-[2.75rem]">
               <span>{t("partners.title")}</span>{" "}
-              <span className="text-[#ffb800]">{t("partners.titleHighlight")}</span>
+              <span className="text-gold">{t("partners.titleHighlight")}</span>
             </h2>
             <div className="mx-auto mt-4 h-[3px] w-14 bg-[#ffb800]" aria-hidden />
             <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#0f2847]/70 dark:text-zinc-400 md:text-lg md:leading-[1.7]">
@@ -790,12 +790,12 @@ const About = () => {
                     className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb800] focus-visible:ring-offset-2"
                     aria-label={`${t("partners.visit")} — ${partner.name}`}
                   >
-                    <div className="flex h-[80px] w-[220px] items-center gap-4 rounded-2xl border border-white/10 bg-night-card/60 backdrop-blur-md px-5 transition-all hover:bg-white/10 hover:scale-105 hover:border-white/20">
+                    <div className="flex h-[80px] w-[220px] items-center gap-4 rounded-2xl border border-ink/10 bg-night-card/60 backdrop-blur-md px-5 transition-all hover:bg-ink/10 hover:scale-105 hover:border-ink/20">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center">
                         <img
                           src={partner.logo}
                           alt={partner.name}
-                          className="max-h-full max-w-full object-contain"
+                          className={`max-h-full max-w-full object-contain ${/ekival/i.test(partner.name) ? "invert dark:invert-0" : ""}`}
                           loading="lazy"
                           decoding="async"
                           onError={(e) => {
@@ -812,7 +812,7 @@ const About = () => {
                           {partner.name?.charAt(0)}
                         </span>
                       </div>
-                      <span className="font-bold text-sm text-white/90 truncate flex-1">
+                      <span className="font-bold text-sm text-ink/90 truncate flex-1">
                         {partner.name}
                       </span>
                     </div>

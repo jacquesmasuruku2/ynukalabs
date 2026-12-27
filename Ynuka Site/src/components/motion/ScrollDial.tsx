@@ -49,7 +49,7 @@ export function ScrollDial({ labels, listRef }: { labels: string[]; listRef: Ref
       className="relative h-[300px] w-24 overflow-hidden [mask-image:linear-gradient(transparent,#000_25%,#000_75%,transparent)]"
     >
       <div
-        className="absolute top-1/2 -translate-y-1/2 rounded-full border border-white/20"
+        className="absolute top-1/2 -translate-y-1/2 rounded-full border border-ink/20"
         style={{ width: RADIUS * 2, height: RADIUS * 2, right: 60 }}
       />
       <span className="absolute right-[57px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#ffb800]" />
@@ -64,7 +64,7 @@ export function ScrollDial({ labels, listRef }: { labels: string[]; listRef: Ref
           <span
             key={label}
             className={`absolute left-0 top-0 font-mono text-xl font-semibold transition-colors duration-300 ${
-              i === active ? "text-white" : "text-slate-500"
+              i === active ? "text-ink" : "text-slate-500"
             }`}
             style={{ transform: `rotate(${i * STEP_DEG}deg) translateX(${RADIUS + 16}px) translateY(-50%)`, transformOrigin: "0 0" }}
           >

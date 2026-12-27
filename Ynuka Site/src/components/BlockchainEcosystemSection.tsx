@@ -37,7 +37,7 @@ const ChainLogo = ({
     return (
       <div
         className={cn(
-          "flex items-center justify-center bg-night-raised font-display text-lg font-bold text-[#ffb800]",
+          "flex items-center justify-center bg-night-raised font-display text-lg font-bold text-gold",
           className
         )}
         aria-hidden
@@ -99,10 +99,10 @@ const BlockchainEcosystemSection = ({
           transition={{ duration: 0.55 }}
           className="mx-auto mb-8 max-w-3xl text-center md:mb-10"
         >
-          <h2 className="text-balance font-display text-4xl font-extrabold tracking-tight text-[#ffb800] sm:text-5xl md:text-6xl">
+          <h2 className="text-balance font-display text-4xl font-extrabold tracking-tight text-gold sm:text-5xl md:text-6xl">
             {ui.sectionTitle}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-pretty text-sm font-medium leading-relaxed text-slate-300 sm:text-base md:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-pretty text-sm font-medium leading-relaxed text-ink/80 sm:text-base md:text-lg">
             {intro}
           </p>
           <p className="mx-auto mt-3 max-w-xl text-pretty text-sm font-medium text-slate-500">
@@ -127,7 +127,7 @@ const BlockchainEcosystemSection = ({
                 whileTap={{ scale: 0.98 }}
                 onClick={() => openChain(id)}
                 className={cn(
-                  "group relative flex min-h-[6.5rem] items-stretch overflow-hidden rounded-xl border border-white/10 bg-night-card/45 text-left backdrop-blur-sm transition-[border-color,background-color] duration-300 hover:border-[#ffb800]/55 hover:bg-night-card/65 sm:min-h-[7.25rem]",
+                  "group relative flex min-h-[6.5rem] items-stretch overflow-hidden rounded-xl border border-ink/10 bg-night-card/45 text-left backdrop-blur-sm transition-[border-color,background-color] duration-300 hover:border-[#ffb800]/55 hover:bg-night-card/65 sm:min-h-[7.25rem]",
                   selected && "border-[#ffb800] shadow-[0_0_0_1px_rgba(255,184,0,0.35)]",
                   index === BLOCKCHAIN_ORDER.length - 1 && "md:col-span-2 md:max-w-[calc(50%-0.5rem)] md:justify-self-center"
                 )}
@@ -140,7 +140,7 @@ const BlockchainEcosystemSection = ({
                   aria-hidden
                 />
 
-                <div className="relative flex w-[4.75rem] shrink-0 items-center justify-center border-r border-white/10 sm:w-[5.5rem] md:w-[6.25rem]">
+                <div className="relative flex w-[4.75rem] shrink-0 items-center justify-center border-r border-ink/10 sm:w-[5.5rem] md:w-[6.25rem]">
                   <ChainLogo
                     url={chain.logoUrl}
                     name={chain.name}
@@ -150,18 +150,18 @@ const BlockchainEcosystemSection = ({
 
                 <div className="relative flex min-w-0 flex-1 flex-col justify-center gap-1 px-3 py-3 sm:px-4 sm:py-3.5">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-[#ffb800]">
+                    <p className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-gold">
                       Network {String(index + 1).padStart(2, "0")}
                     </p>
                     <span className="hidden h-1.5 w-1.5 rounded-full bg-[#ffb800] opacity-0 transition-opacity group-hover:opacity-100 sm:block" aria-hidden />
                   </div>
-                  <h3 className="font-display text-lg font-extrabold leading-tight text-white sm:text-xl">
+                  <h3 className="font-display text-lg font-extrabold leading-tight text-ink sm:text-xl">
                     {chain.name}
                   </h3>
-                  <p className="line-clamp-2 text-pretty text-[0.8rem] font-medium leading-snug text-slate-400 sm:text-sm">
+                  <p className="line-clamp-2 text-pretty text-[0.8rem] font-medium leading-snug text-ink/60 sm:text-sm">
                     {chain.tagline}
                   </p>
-                  <span className="mt-1.5 inline-flex items-center gap-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-slate-500 transition-colors group-hover:text-[#ffb800]">
+                  <span className="mt-1.5 inline-flex items-center gap-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-slate-500 transition-colors group-hover:text-gold">
                     {ui.openDetail}
                     <ArrowRight className="h-3 w-3" aria-hidden />
                   </span>
@@ -227,7 +227,7 @@ const BlockchainEcosystemSection = ({
                         transition={{ delay: 0.04 * i }}
                         className="grid grid-cols-[2rem_1fr] gap-3 py-4"
                       >
-                        <span className="font-display text-lg font-extrabold text-[#ffb800]">
+                        <span className="font-display text-lg font-extrabold text-gold">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <div>
@@ -245,7 +245,7 @@ const BlockchainEcosystemSection = ({
                       href={active.websiteUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-night-raised px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 dark:bg-[#ffb800] dark:text-[#122033]"
+                      className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-night-raised px-4 py-3 text-sm font-bold text-ink transition-opacity hover:opacity-90 dark:bg-[#ffb800] dark:text-[#122033]"
                     >
                       {ui.visitSite}
                       <ExternalLink className="h-4 w-4" aria-hidden />

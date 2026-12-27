@@ -27,8 +27,8 @@ export function MessageReadReceipt({ readAt, onDark = false, className }: Messag
               ? "text-sky-300"
               : "text-sky-500"
             : onDark
-              ? "text-white/55"
-              : "text-slate-400"
+              ? "text-ink/55"
+              : "text-ink/60"
         )}
         strokeWidth={2.5}
       />

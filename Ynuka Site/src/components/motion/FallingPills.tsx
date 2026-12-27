@@ -102,7 +102,7 @@ export function FallingPills({ pills, className = "" }: { pills: Pill[]; classNa
         const r = pit.getBoundingClientRect();
         return {
           x: Math.min(Math.max(e.clientX - r.left, 0), width),
-          y: Math.min(e.clientY - r.top, height),
+          y: Math.min(Math.max(e.clientY - r.top, 24), height),
         };
       };
       const down = (e: PointerEvent) => {

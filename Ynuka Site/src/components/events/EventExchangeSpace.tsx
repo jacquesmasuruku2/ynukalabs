@@ -135,18 +135,18 @@ export default function EventExchangeSpace({
         description="Connectez-vous avec Google pour échanger avec l'équipe Ynuka Labs au sujet de cet événement."
       />
 
-      <header className="border-b border-[#0f2847]/15 bg-night-card text-white">
+      <header className="border-b border-[#0f2847]/15 bg-night-card text-ink">
         <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6">
           <Link
             to={`/events/${eventId}`}
-            className="mb-3 inline-flex items-center gap-1 text-sm text-white/70 hover:text-[#ffb800]"
+            className="mb-3 inline-flex items-center gap-1 text-sm text-ink/70 hover:text-gold"
           >
             <ArrowLeft className="h-4 w-4" /> Retour à l'événement
           </Link>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#ffb800]">Espace d'échange</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">Espace d'échange</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight md:text-3xl">{eventTitle}</h1>
-          <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-white/10 px-3 py-1.5 text-sm">
-            <CheckCircle2 className="h-4 w-4 text-[#ffb800]" />
+          <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-ink/10 px-3 py-1.5 text-sm">
+            <CheckCircle2 className="h-4 w-4 text-gold" />
             {statusLabel}
           </div>
         </div>
@@ -179,7 +179,7 @@ export default function EventExchangeSpace({
                     <div
                       className={`max-w-[85%] rounded-md px-3.5 py-2.5 text-sm leading-relaxed ${
                         mine
-                          ? "bg-night-card text-white"
+                          ? "bg-night-card text-ink"
                           : m.senderType === "system"
                             ? "border border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
                             : "bg-[#ffb800]/15 text-[#0f2847] dark:text-white"
@@ -193,7 +193,7 @@ export default function EventExchangeSpace({
                       <p className="whitespace-pre-wrap">{m.body}</p>
                       <p
                         className={`mt-1 flex items-center justify-end gap-1.5 text-[10px] ${
-                          mine ? "text-white/60" : "text-slate-400"
+                          mine ? "text-ink/60" : "text-ink/60"
                         }`}
                       >
                         <span>
@@ -240,7 +240,7 @@ export default function EventExchangeSpace({
 
         <aside className="h-fit rounded-md border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-night-card">
           <div className="mb-3 flex items-center gap-2">
-            <Bell className="h-4 w-4 text-[#ffb800]" />
+            <Bell className="h-4 w-4 text-gold" />
             <h3 className="font-semibold text-[#0f2847] dark:text-white">Notifications</h3>
           </div>
           {notifications.length === 0 ? (

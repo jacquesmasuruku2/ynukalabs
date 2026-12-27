@@ -104,7 +104,7 @@ const Resources = () => {
       <section className="py-10 md:py-14">
         <div className={`${PAGE_SHELL} text-center`}>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-[#ffb800]">Ynuka Learning</p>
+            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold">Ynuka Learning</p>
             <h1 className="mb-3 mt-3 font-display text-6xl font-bold md:text-5xl">
               {t("resources.title")}
             </h1>
@@ -160,10 +160,10 @@ const Resources = () => {
                     {(img.title || img.description) && (
                       <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 px-3 py-3 text-left opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                         {img.title ? (
-                          <p className="font-display text-sm font-bold leading-snug text-white">{img.title}</p>
+                          <p className="font-display text-sm font-bold leading-snug text-ink">{img.title}</p>
                         ) : null}
                         {img.description ? (
-                          <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-white/85">
+                          <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-ink/85">
                             {img.description}
                           </p>
                         ) : null}

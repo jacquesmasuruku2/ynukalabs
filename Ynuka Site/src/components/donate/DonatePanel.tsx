@@ -403,7 +403,7 @@ const DonatePanel = ({
     <div className={cn(className)}>
       {showTitle ? (
         <div className="flex items-center justify-center gap-3 mb-6 text-center">
-          <HandCoins className="h-6 w-6 text-primary" />
+          <HandCoins className="h-6 w-6 text-gold" />
           <h2 className="font-display text-2xl font-bold">{t("onboarding.donateTitle")}</h2>
         </div>
       ) : null}
@@ -531,7 +531,7 @@ const DonatePanel = ({
           className="glass rounded-card p-6 md:p-7 border border-border/70"
         >
           <div className="flex items-center gap-2 mb-2">
-            <Smartphone className="h-5 w-5 text-primary shrink-0" />
+            <Smartphone className="h-5 w-5 text-gold shrink-0" />
             <h3 className="font-display text-lg font-semibold text-foreground">{t("onboarding.mobileNetworksTitle")}</h3>
           </div>
           <p className="text-sm text-amber-800 dark:text-amber-200/90 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 mb-5">
@@ -547,7 +547,7 @@ const DonatePanel = ({
                   onClick={() => setMobileSubview("rdc-logos")}
                   className="flex flex-col items-start gap-3 rounded-card border border-border bg-background/70 p-5 text-left transition hover:border-primary/50 hover:bg-secondary/40"
                 >
-                  <Smartphone className="h-8 w-8 text-primary" aria-hidden />
+                  <Smartphone className="h-8 w-8 text-gold" aria-hidden />
                   <span className="font-display text-base font-semibold text-foreground">{t("onboarding.mobilePathRdcTitle")}</span>
                   <span className="text-sm text-muted-foreground leading-relaxed">{t("onboarding.mobilePathRdcDesc")}</span>
                 </button>
@@ -556,7 +556,7 @@ const DonatePanel = ({
                   onClick={() => setMobileSubview("flutterwave")}
                   className="flex flex-col items-start gap-3 rounded-card border border-border bg-background/70 p-5 text-left transition hover:border-primary/50 hover:bg-secondary/40"
                 >
-                  <CreditCard className="h-8 w-8 text-primary" aria-hidden />
+                  <CreditCard className="h-8 w-8 text-gold" aria-hidden />
                   <span className="font-display text-base font-semibold text-foreground">{t("onboarding.mobilePathFlutterwaveTitle")}</span>
                   <span className="text-sm text-muted-foreground leading-relaxed">{t("onboarding.mobilePathFlutterwaveDesc")}</span>
                 </button>
@@ -574,7 +574,7 @@ const DonatePanel = ({
                     setMobileSubview("menu");
                     setRdcOperator(null);
                   }}
-                  className="text-sm text-primary hover:underline"
+                  className="text-sm text-gold hover:underline"
                 >
                   {t("onboarding.mobileBack")}
                 </button>
@@ -599,7 +599,7 @@ const DonatePanel = ({
                           onError={() => setRdcLogoFailed((prev) => ({ ...prev, [op]: true }))}
                         />
                       ) : (
-                        <span className="text-lg font-bold tracking-tight text-primary">{RDC_LOGO_FALLBACK[op]}</span>
+                        <span className="text-lg font-bold tracking-tight text-gold">{RDC_LOGO_FALLBACK[op]}</span>
                       )}
                     </div>
                     <span className="text-center text-xs font-medium text-foreground leading-tight">{t(`onboarding.mobile.${op}`)}</span>
@@ -621,7 +621,7 @@ const DonatePanel = ({
                     setMobileSubview("rdc-logos");
                     setRdcOperator(null);
                   }}
-                  className="text-sm text-primary hover:underline"
+                  className="text-sm text-gold hover:underline"
                 >
                   {t("onboarding.mobileBack")}
                 </button>
@@ -661,10 +661,10 @@ const DonatePanel = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <CreditCard className="h-5 w-5 text-primary shrink-0" aria-hidden />
+                  <CreditCard className="h-5 w-5 text-gold shrink-0" aria-hidden />
                   <p className="text-sm font-semibold text-foreground">{t("onboarding.mobileFlutterwaveTitle")}</p>
                 </div>
-                <button type="button" onClick={() => setMobileSubview("menu")} className="text-sm text-primary hover:underline">
+                <button type="button" onClick={() => setMobileSubview("menu")} className="text-sm text-gold hover:underline">
                   {t("onboarding.mobileBack")}
                 </button>
               </div>
@@ -709,17 +709,17 @@ const DonatePanel = ({
           className="glass rounded-card p-6 md:p-7 border border-border/70"
         >
           <div className="flex items-center gap-2 mb-1">
-            <Wallet className="h-5 w-5 text-primary" />
+            <Wallet className="h-5 w-5 text-gold" />
             <h3 className="font-display text-lg font-semibold text-foreground">{t("onboarding.cryptoTitle")}</h3>
           </div>
           <p className="text-foreground/80 mb-5">{t("onboarding.cryptoHow")}</p>
 
           <div className="rounded-card border border-primary/20 bg-primary/5 p-4 md:p-5 mb-6">
-            <div className="mb-3 inline-flex items-center rounded-md border border-primary/30 bg-background/70 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
+            <div className="mb-3 inline-flex items-center rounded-md border border-primary/30 bg-background/70 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-gold">
               Preprod
             </div>
             <h4 className="font-display text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
-              <Wallet className="h-4 w-4 text-primary shrink-0" aria-hidden />
+              <Wallet className="h-4 w-4 text-gold shrink-0" aria-hidden />
               {t("onboarding.cryptoWalletFlowTitle")}
             </h4>
             <p className="text-xs text-foreground/75 mb-4 leading-relaxed">{t("onboarding.cryptoWalletFlowHint")}</p>
@@ -766,7 +766,7 @@ const DonatePanel = ({
                         {w.icon ? (
                           <img src={w.icon} alt="" className="h-8 w-8 shrink-0 rounded-md object-contain" />
                         ) : (
-                          <Wallet className="h-8 w-8 shrink-0 text-primary" aria-hidden />
+                          <Wallet className="h-8 w-8 shrink-0 text-gold" aria-hidden />
                         )}
                         <span className="min-w-0 flex-1 text-sm font-medium text-foreground truncate">{w.name}</span>
                         {cryptoPreprodBusy ? <Loader2 className="h-4 w-4 shrink-0 animate-spin text-muted-foreground" /> : null}
@@ -780,7 +780,7 @@ const DonatePanel = ({
                     setCryptoPayStep("idle");
                     setDonateError("");
                   }}
-                  className="text-sm text-primary hover:underline underline-offset-2"
+                  className="text-sm text-gold hover:underline underline-offset-2"
                 >
                   {t("onboarding.cryptoBackAmount")}
                 </button>
@@ -833,7 +833,7 @@ const DonatePanel = ({
                   href={preprodTxExplorerUrl(cryptoPreprodTxHash)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline break-all"
+                  className="text-gold hover:underline break-all"
                 >
                   {t("onboarding.preprodViewTx")}
                 </a>
@@ -846,7 +846,7 @@ const DonatePanel = ({
                     setCryptoSelectedWalletName("");
                     setDonateSuccess("");
                   }}
-                  className="mt-3 block text-sm text-primary hover:underline"
+                  className="mt-3 block text-sm text-gold hover:underline"
                 >
                   {t("onboarding.cryptoBackAmount")}
                 </button>
@@ -905,12 +905,12 @@ const DonatePanel = ({
             {isSubmittingDonation ? "Traitement..." : t("onboarding.cryptoManualDoneCta")}
           </button>
           {cryptoConfirmed && (
-            <p className="text-sm text-primary mt-3">{t("onboarding.cryptoManualThanks")}</p>
+            <p className="text-sm text-gold mt-3">{t("onboarding.cryptoManualThanks")}</p>
           )}
         </motion.div>
       )}
 
-      {donateSuccess && <p className="text-sm text-primary mt-3 text-center">{donateSuccess}</p>}
+      {donateSuccess && <p className="text-sm text-gold mt-3 text-center">{donateSuccess}</p>}
       {donateError && <p className="text-sm text-destructive mt-3 text-center">{donateError}</p>}
         </>
       )}

@@ -8,8 +8,8 @@ export function TiltOnScroll({ children, className = "" }: { children: ReactNode
   const reduced = useReducedMotion();
   const isMobile = useIsMobile(); // en une colonne, le bloc est trop haut pour la perspective
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.35"] });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [26, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.93, 1]);
+  const rotateX = useTransform(scrollYProgress, [0, 1], [14, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
 
   return (
     <div ref={ref} className={className} style={{ perspective: 1400 }}>

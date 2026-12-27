@@ -119,10 +119,10 @@ const Gallery = () => {
                     {(img.title || img.description) && (
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 px-3 py-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                         {img.title ? (
-                          <p className="font-display text-sm font-bold text-white">{img.title}</p>
+                          <p className="font-display text-sm font-bold text-ink">{img.title}</p>
                         ) : null}
                         {img.description ? (
-                          <p className="mt-1 line-clamp-2 text-[11px] text-white/85">{img.description}</p>
+                          <p className="mt-1 line-clamp-2 text-[11px] text-ink/85">{img.description}</p>
                         ) : null}
                       </div>
                     )}
@@ -140,12 +140,12 @@ const Gallery = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+            className="dark fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
             onClick={() => setSelectedImage(null)}
           >
             <button
               type="button"
-              className="absolute right-4 top-4 rounded-none bg-white/10 p-2 text-white hover:bg-white/20"
+              className="absolute right-4 top-4 rounded-none bg-ink/10 p-2 text-ink hover:bg-ink/20"
               onClick={() => setSelectedImage(null)}
               aria-label="Fermer"
             >
@@ -163,12 +163,12 @@ const Gallery = () => {
                 alt={selectedImage.alt}
                 className="max-h-[75vh] w-full object-contain"
               />
-              <div className="mt-3 text-center text-white">
+              <div className="mt-3 text-center text-ink">
                 {selectedImage.title ? (
                   <p className="font-display text-lg font-bold">{selectedImage.title}</p>
                 ) : null}
                 {selectedImage.description ? (
-                  <p className="mx-auto mt-1 max-w-2xl text-sm text-white/80">{selectedImage.description}</p>
+                  <p className="mx-auto mt-1 max-w-2xl text-sm text-ink/80">{selectedImage.description}</p>
                 ) : null}
               </div>
             </motion.div>

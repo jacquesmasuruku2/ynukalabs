@@ -224,17 +224,17 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
       id="events"
       className={cn(
         "relative scroll-mt-28 overflow-hidden py-12 md:py-18 bg-transparent text-foreground",
-        showDivider && "border-t border-white/10"
+        showDivider && "border-t border-ink/10"
       )}
     >
       <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Header Bar matching the reference: Title on Left, Category Pills on Right */}
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-white/10 pb-5">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-ink/10 pb-5">
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
               Événements & Ateliers
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-400 font-medium">
+            <p className="mt-1 text-xs sm:text-sm text-ink/60 font-medium">
               Nos prochains rendez-vous de la communauté • Mis à jour régulièrement
             </p>
           </div>
@@ -252,7 +252,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                     "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer",
                     active
                       ? "bg-white text-[#0f2847] shadow-md scale-105"
-                      : "border border-white/15 bg-white/5 text-slate-300 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                      : "border border-ink/15 bg-ink/5 text-ink/80 hover:border-ink/30 hover:bg-ink/10 hover:text-ink"
                   )}
                 >
                   {cat.label}
@@ -283,7 +283,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.3, delay: idx * 0.04 }}
                       onClick={() => handleCardClick(event)}
-                      className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-night-card/85 p-3.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+                      className="group flex flex-col justify-between rounded-2xl border border-ink/10 bg-night-card/85 p-3.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:border-ink/25 hover:shadow-xl hover:-translate-y-1 cursor-pointer"
                     >
                       {/* Media Header with Badges */}
                       <div>
@@ -321,13 +321,13 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                         </div>
 
                         {/* Title (2 lines clamp) */}
-                        <h3 className="mt-3 font-display text-sm font-bold leading-snug text-white line-clamp-2 group-hover:text-[#ffb800] transition-colors">
+                        <h3 className="mt-3 font-display text-sm font-bold leading-snug text-ink line-clamp-2 group-hover:text-gold transition-colors">
                           {event.title}
                         </h3>
                       </div>
 
                       {/* Footer Metadata */}
-                      <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 text-[11px] font-medium text-slate-400">
+                      <div className="mt-3 flex items-center justify-between border-t border-ink/5 pt-2.5 text-[11px] font-medium text-ink/60">
                         <span className="truncate max-w-[130px]">
                           {event.date}
                         </span>
@@ -342,7 +342,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                             Terminé
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 font-semibold text-rose-400 shrink-0">
+                          <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400 shrink-0">
                             <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
                             Trending
                           </span>
@@ -358,12 +358,12 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
           {/* Right Column: 3 Sidebar Modules */}
           <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-4">
             {/* Widget 1: Trending Now */}
-            <div className="rounded-2xl border border-white/10 bg-night-card/85 p-5 shadow-sm backdrop-blur-md">
-              <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 className="font-display text-sm font-bold text-white tracking-tight">
+            <div className="rounded-2xl border border-ink/10 bg-night-card/85 p-5 shadow-sm backdrop-blur-md">
+              <div className="mb-4 flex items-center justify-between border-b border-ink/10 pb-3">
+                <h3 className="font-display text-sm font-bold text-ink tracking-tight">
                   Trending Now
                 </h3>
-                <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-rose-400">
+                <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-rose-700 dark:text-rose-400">
                   <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
                   Live
                 </span>
@@ -376,14 +376,14 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                     onClick={() => handleCardClick(item)}
                     className="group flex items-start gap-3 cursor-pointer"
                   >
-                    <span className="font-display text-base font-extrabold text-slate-600 dark:text-slate-500 group-hover:text-[#ffb800] transition-colors w-4 shrink-0 pt-0.5">
+                    <span className="font-display text-base font-extrabold text-slate-600 dark:text-slate-500 group-hover:text-gold transition-colors w-4 shrink-0 pt-0.5">
                       {index + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-display text-xs sm:text-[0.825rem] font-bold text-white leading-snug line-clamp-1 group-hover:text-[#ffb800] transition-colors">
+                      <h4 className="font-display text-xs sm:text-[0.825rem] font-bold text-ink leading-snug line-clamp-1 group-hover:text-gold transition-colors">
                         {item.title}
                       </h4>
-                      <p className="mt-0.5 text-[11px] text-slate-400 font-medium">
+                      <p className="mt-0.5 text-[11px] text-ink/60 font-medium">
                         {item.location || "Goma"} • {item.date}
                       </p>
                     </div>
@@ -393,15 +393,15 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
             </div>
 
             {/* Widget 2: Get the Daily Briefing */}
-            <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-night to-night p-5 text-white shadow-md">
-              <div className="flex items-center gap-2 text-[#ffb800] mb-2">
+            <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-night to-night p-5 text-ink shadow-md">
+              <div className="flex items-center gap-2 text-gold mb-2">
                 <Sparkles className="h-4 w-4" />
                 <span className="text-[10px] font-bold uppercase tracking-widest">Newsletter Hub</span>
               </div>
-              <h3 className="font-display text-base font-bold tracking-tight text-white">
+              <h3 className="font-display text-base font-bold tracking-tight text-ink">
                 Get the daily briefing
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1 text-xs leading-relaxed text-ink/80">
                 Top rendez-vous, résumés d'ateliers et annonces exclusives. Sans spam.
               </p>
 
@@ -412,7 +412,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="votre@email.com"
-                  className="w-full rounded-full border border-white/15 bg-white/10 px-4 py-2.5 text-xs text-white placeholder:text-white/40 focus:border-[#ffb800] focus:outline-none focus:ring-1 focus:ring-[#ffb800] pr-10"
+                  className="w-full rounded-full border border-ink/15 bg-ink/10 px-4 py-2.5 text-xs text-ink placeholder:text-ink/40 focus:border-[#ffb800] focus:outline-none focus:ring-1 focus:ring-[#ffb800] pr-10"
                 />
                 <button
                   type="submit"
@@ -423,26 +423,26 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                 </button>
               </form>
               {newsletterDone && (
-                <p className="mt-2 text-[11px] font-semibold text-emerald-400">
+                <p className="mt-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                   Inscription confirmée avec succès !
                 </p>
               )}
             </div>
 
             {/* Widget 3: Propose an Event / Call for Speakers (ADVERTISEMENT spot in reference) */}
-            <div className="rounded-2xl border border-dashed border-white/20 bg-white/[0.03] p-5 text-center flex flex-col items-center justify-center min-h-[140px] hover:border-white/35 transition-colors">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1">
+            <div className="rounded-2xl border border-dashed border-ink/20 bg-ink/[0.03] p-5 text-center flex flex-col items-center justify-center min-h-[140px] hover:border-ink/35 transition-colors">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60 mb-1">
                 COMMUNAUTÉ & HUB
               </span>
-              <h4 className="font-display text-sm font-bold text-white mb-1">
+              <h4 className="font-display text-sm font-bold text-ink mb-1">
                 Un sujet ou atelier à partager ?
               </h4>
-              <p className="text-xs text-slate-400 mb-3 max-w-[240px]">
+              <p className="text-xs text-ink/60 mb-3 max-w-[240px]">
                 Devenez speaker ou co-organisez un meetup avec Ynuka Labs.
               </p>
               <Link
                 to="/events#proposer-evenement"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffb800] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-gold hover:text-ink transition-colors"
               >
                 <span>Proposer un événement</span>
                 <ArrowRight className="h-3.5 w-3.5" />
