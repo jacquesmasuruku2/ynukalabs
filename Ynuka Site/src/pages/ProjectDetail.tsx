@@ -1,3 +1,4 @@
+import { PageMeta } from "@/components/Seo";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -98,6 +99,7 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-night dark:via-background dark:to-night">
+      <PageMeta title={project.title} description={project.description} image={project.featured_image} />
       <header className="relative overflow-hidden bg-night-card text-ink">
         <div className={`${PAGE_SHELL} relative z-10 py-10 md:py-14`}>
           <Link

@@ -1,3 +1,4 @@
+import { PageMeta } from "@/components/Seo";
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -251,6 +252,7 @@ const BlogPost = () => {
 
   return (
     <div>
+      <PageMeta title={title} description={post.excerpt || post.content} image={post.cover_url} type="article" />
       <section className="py-20 hero-gradient">
         <div className="container mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto">

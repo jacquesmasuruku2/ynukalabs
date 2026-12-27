@@ -1,3 +1,4 @@
+import { PageMeta } from "@/components/Seo";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Users } from "lucide-react";
@@ -45,6 +46,7 @@ const TeamMemberDetail = () => {
 
   return (
     <div className="min-h-screen bg-[var(--dark-bg)] py-16 text-ink">
+      <PageMeta title={member.name} description={member.role} image={member.image?.startsWith("TO_ADD_") ? null : member.image} />
       <div className="container mx-auto max-w-4xl px-4">
         <Link to="/team" className="mb-8 inline-flex items-center gap-2 text-ink/70 hover:text-ink">
           <ArrowLeft className="h-4 w-4" /> Retour à l&apos;équipe
