@@ -105,7 +105,7 @@ export function EventSlideCard({
   const pastBtnClass =
     pastCta?.tone === "past"
       ? "w-full rounded-xl !px-3 !py-2 text-xs font-bold !bg-night-raised !text-ink hover:!bg-night-raised !border !border-ink/10 shadow-sm transition-colors"
-      : "w-full rounded-full !bg-[#ffb800] !px-3 !py-2 text-xs font-bold !text-[#0f2847] hover:!bg-[#e6a600] shadow-sm transition-colors";
+      : "w-full rounded-full !bg-[#f5e650] !px-3 !py-2 text-xs font-bold !text-[#0f2a5a] hover:!bg-[#e3d33a] shadow-sm transition-colors";
 
   const handleCardClick = () => {
     if (onSelect) {
@@ -168,7 +168,7 @@ export function EventSlideCard({
           variant="primary"
           size="sm"
           href={externalRegisterHref}
-          className="w-full rounded-full bg-[#ffb800] !px-3 !py-2 text-xs font-bold text-[#0f2847] hover:bg-[#e6a600] transition-colors shadow-sm"
+          className="w-full rounded-full bg-[#f5e650] !px-3 !py-2 text-xs font-bold text-[#0f2a5a] hover:bg-[#e3d33a] transition-colors shadow-sm"
         >
           {event.isLive ? t("events.joinLive") : t("home.registerNow")}
           <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
@@ -179,7 +179,7 @@ export function EventSlideCard({
         <ModernButton
           variant="primary"
           size="sm"
-          className="w-full rounded-full bg-[#ffb800] !px-3 !py-2 text-xs font-bold text-[#0f2847] hover:bg-[#e6a600] transition-colors shadow-sm"
+          className="w-full rounded-full bg-[#f5e650] !px-3 !py-2 text-xs font-bold text-[#0f2a5a] hover:bg-[#e3d33a] transition-colors shadow-sm"
           onClick={onRegister}
         >
           {event.isLive ? t("events.joinLive") : t("home.registerNow")}
@@ -225,8 +225,8 @@ export function EventSlideCard({
             className={cn(
               "absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full shadow-md backdrop-blur-sm transition-all duration-200 cursor-pointer",
               isBookmarked
-                ? "bg-[#ffb800] text-[#0f2847] scale-110"
-                : "bg-black/40 text-white/80 hover:bg-white hover:text-[#0f2847] border border-white/10"
+                ? "bg-[#f5e650] text-[#0f2a5a] scale-110"
+                : "bg-black/40 text-white/80 hover:bg-white hover:text-[#0f2a5a] border border-white/10"
             )}
           >
             <Bookmark
@@ -282,7 +282,7 @@ export function EventSlideCard({
 }
 
 const navBtnClass =
-  "z-20 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-night-card text-ink transition hover:border-[#ffb800] hover:bg-[#ffb800] hover:text-[#0f2847] md:h-10 md:w-10 shadow-sm";
+  "z-20 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-night-card text-ink transition hover:border-gold hover:bg-[#f5e650] hover:text-[#0f2a5a] md:h-10 md:w-10 shadow-sm";
 
 type UpcomingEventsCarouselProps = {
   events: CarouselEvent[];
@@ -371,7 +371,7 @@ const UpcomingEventsCarousel = ({ events, onRegister }: UpcomingEventsCarouselPr
         <div className="mt-8 flex items-center justify-end gap-6 pr-8">
           <div className="relative h-[2px] w-48 bg-gray-200 dark:bg-white/10 overflow-hidden rounded-full">
             <motion.div 
-              className="absolute left-0 top-0 bottom-0 bg-[#ffb800]"
+              className="absolute left-0 top-0 bottom-0 bg-[#f5e650]"
               initial={false}
               animate={{ width: `${((activeIndex + 1) / n) * 100}%` }}
               transition={{ duration: 0.3 }}
@@ -385,7 +385,7 @@ const UpcomingEventsCarousel = ({ events, onRegister }: UpcomingEventsCarouselPr
                 className={cn(
                   "cursor-pointer transition-all duration-300 select-none leading-none",
                   i === activeIndex
-                    ? "text-[2.25rem] font-extrabold text-gold dark:text-[#ffb800]"
+                    ? "text-[2.25rem] font-extrabold text-gold dark:text-gold"
                     : "text-base font-medium text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                 )}
               >
@@ -431,7 +431,7 @@ const UpcomingEventsCarousel = ({ events, onRegister }: UpcomingEventsCarouselPr
               aria-current={i === activeIndex}
               className={cn(
                 "h-1.5 rounded-full transition-all",
-                i === activeIndex ? "w-6 bg-[#ffb800]" : "w-1.5 bg-night-card/25 hover:bg-night-card/45 dark:bg-white/30"
+                i === activeIndex ? "w-6 bg-[#f5e650]" : "w-1.5 bg-night-card/25 hover:bg-night-card/45 dark:bg-white/30"
               )}
               onClick={() => setActiveIndex(i)}
             />

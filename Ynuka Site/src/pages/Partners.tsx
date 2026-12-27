@@ -129,7 +129,7 @@ const Partners = () => {
                     className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/90"
                     aria-label={partner.name}
                   >
-                    <div className={`${/ekival/i.test(partner.name) ? "bg-[#1b1926] border-white/15" : "bg-white border-black/10"} rounded-card border p-4 md:p-5 h-[100px] w-[200px] md:h-[108px] md:w-[220px] flex items-center justify-center`}>
+                    <div className={`${/ekival/i.test(partner.name) ? "bg-[#14264d] border-white/15" : "bg-white border-black/10"} rounded-card border p-4 md:p-5 h-[100px] w-[200px] md:h-[108px] md:w-[220px] flex items-center justify-center`}>
                       <img
                         src={partner.logo}
                         alt=""

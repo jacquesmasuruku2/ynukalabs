@@ -165,7 +165,7 @@ const Events = () => {
 
   return (
     <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
-      <header className="border-b border-[#0f2847]/15 bg-night-card text-ink">
+      <header className="border-b border-[#0f2a5a]/15 bg-night-card text-ink">
         <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6 md:px-8">
           <Link
             to="/blockchains#events"
@@ -191,7 +191,7 @@ const Events = () => {
                 className={cn(
                   "shrink-0 border-b-2 px-3 py-2.5 text-sm font-bold transition-colors sm:px-4",
                   activeAction === action.id
-                    ? "border-[#ffb800] text-gold"
+                    ? "border-gold text-gold"
                     : "border-transparent text-ink/70 hover:text-ink"
                 )}
               >
@@ -221,7 +221,7 @@ const Events = () => {
                 <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
                   <Link
                     to="/luma-events"
-                    className="rounded-full inline-flex w-full items-center justify-center gap-2 bg-[#ffb800] px-5 py-2.5 text-sm font-bold text-[#0f2847] transition-opacity hover:opacity-90 sm:w-auto"
+                    className="rounded-full inline-flex w-full items-center justify-center gap-2 bg-[#f5e650] px-5 py-2.5 text-sm font-bold text-[#0f2a5a] transition-opacity hover:opacity-90 sm:w-auto"
                   >
                     {t("events.lumaCta")}
                     <ArrowRight className="h-4 w-4" aria-hidden />
@@ -254,8 +254,8 @@ const Events = () => {
                   className={cn(
                     "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                     activeFilter === f.key
-                      ? "bg-[#ffb800] text-[#0f2847]"
-                      : "border border-slate-200 bg-white text-[#0f2847] hover:border-[#ffb800] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
+                      ? "bg-[#f5e650] text-[#0f2a5a]"
+                      : "border border-slate-200 bg-white text-[#0f2a5a] hover:border-gold dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
                   )}
                 >
                   {f.label}
@@ -269,8 +269,8 @@ const Events = () => {
               </div>
             ) : loadError ? (
               <div className="rounded-card border border-slate-200 bg-white px-6 py-12 text-center dark:border-slate-700 dark:bg-night-card">
-                <p className="font-medium text-[#0f2847] dark:text-white">{t("events.loadError")}</p>
-                <p className="mt-2 text-sm text-[#315795] dark:text-slate-400">
+                <p className="font-medium text-[#0f2a5a] dark:text-white">{t("events.loadError")}</p>
+                <p className="mt-2 text-sm text-[#1b4591] dark:text-slate-400">
                   {t("events.loadErrorHint")}
                 </p>
                 <Button

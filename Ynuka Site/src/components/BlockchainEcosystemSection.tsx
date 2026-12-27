@@ -127,8 +127,8 @@ const BlockchainEcosystemSection = ({
                 whileTap={{ scale: 0.98 }}
                 onClick={() => openChain(id)}
                 className={cn(
-                  "group relative flex min-h-[6.5rem] items-stretch overflow-hidden rounded-xl border border-ink/10 bg-night-card/45 text-left backdrop-blur-sm transition-[border-color,background-color] duration-300 hover:border-[#ffb800]/55 hover:bg-night-card/65 sm:min-h-[7.25rem]",
-                  selected && "border-[#ffb800] shadow-[0_0_0_1px_rgba(255,184,0,0.35)]",
+                  "group relative flex min-h-[6.5rem] items-stretch overflow-hidden rounded-xl border border-ink/10 bg-night-card/45 text-left backdrop-blur-sm transition-[border-color,background-color] duration-300 hover:border-gold/55 hover:bg-night-card/65 sm:min-h-[7.25rem]",
+                  selected && "border-gold shadow-[0_0_0_1px_rgba(245,230,80,0.35)]",
                   index === BLOCKCHAIN_ORDER.length - 1 && "md:col-span-2 md:max-w-[calc(50%-0.5rem)] md:justify-self-center"
                 )}
               >
@@ -153,7 +153,7 @@ const BlockchainEcosystemSection = ({
                     <p className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-gold">
                       Network {String(index + 1).padStart(2, "0")}
                     </p>
-                    <span className="hidden h-1.5 w-1.5 rounded-full bg-[#ffb800] opacity-0 transition-opacity group-hover:opacity-100 sm:block" aria-hidden />
+                    <span className="hidden h-1.5 w-1.5 rounded-full bg-[#f5e650] opacity-0 transition-opacity group-hover:opacity-100 sm:block" aria-hidden />
                   </div>
                   <h3 className="font-display text-lg font-extrabold leading-tight text-ink sm:text-xl">
                     {chain.name}
@@ -176,7 +176,7 @@ const BlockchainEcosystemSection = ({
         <SheetContent
           side={isDesktop ? "right" : "bottom"}
           className={cn(
-            "flex w-full flex-col border-black/10 bg-[#fbfaf7] p-0 text-[#122033] dark:border-white/10 dark:bg-night-card dark:text-slate-100",
+            "flex w-full flex-col border-black/10 bg-[#fbfaf7] p-0 text-[#0f2a5a] dark:border-white/10 dark:bg-night-card dark:text-slate-100",
             isDesktop ? "max-w-full sm:max-w-md lg:max-w-lg" : "max-h-[92vh] rounded-t-2xl"
           )}
         >
@@ -199,10 +199,10 @@ const BlockchainEcosystemSection = ({
                       <ChainLogo url={active.logoUrl} name={active.name} className="h-9 w-9" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <SheetTitle className="text-left font-display text-2xl font-extrabold text-[#122033] dark:text-white">
+                      <SheetTitle className="text-left font-display text-2xl font-extrabold text-[#0f2a5a] dark:text-white">
                         {active.name}
                       </SheetTitle>
-                      <p className="mt-1 text-sm font-medium text-[#5a6b82] dark:text-slate-400">
+                      <p className="mt-1 text-sm font-medium text-[#52658c] dark:text-slate-400">
                         {active.tagline}
                       </p>
                     </div>
@@ -231,8 +231,8 @@ const BlockchainEcosystemSection = ({
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <div>
-                          <p className="font-bold text-[#122033] dark:text-white">{item.title}</p>
-                          <p className="mt-1 text-sm font-medium leading-relaxed text-[#5a6b82] dark:text-slate-400">
+                          <p className="font-bold text-[#0f2a5a] dark:text-white">{item.title}</p>
+                          <p className="mt-1 text-sm font-medium leading-relaxed text-[#52658c] dark:text-slate-400">
                             {item.body}
                           </p>
                         </div>
@@ -245,7 +245,7 @@ const BlockchainEcosystemSection = ({
                       href={active.websiteUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-night-raised px-4 py-3 text-sm font-bold text-ink transition-opacity hover:opacity-90 dark:bg-[#ffb800] dark:text-[#122033]"
+                      className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-night-raised px-4 py-3 text-sm font-bold text-ink transition-opacity hover:opacity-90 dark:bg-[#f5e650] dark:text-[#0f2a5a]"
                     >
                       {ui.visitSite}
                       <ExternalLink className="h-4 w-4" aria-hidden />

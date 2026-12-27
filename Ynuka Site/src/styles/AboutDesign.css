@@ -14,8 +14,8 @@
   /* Horizonte Claro (secondaire) + Sol de Minas (or) */
   --accent-orange: rgb(var(--gold));
   --accent-red: #e74c3c;
-  --accent-yellow: #ffb800;
-  --accent-logo-yellow: #ffb800;
+  --accent-yellow: #f5e650;
+  --accent-logo-yellow: #f5e650;
   --accent-logo-blue: rgb(var(--gold));
   --accent-beige: #ffffff;
 
@@ -72,7 +72,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  background: hsl(230 42% 55% / 0.12);
+  background: hsl(219 42% 55% / 0.12);
   border: 1px solid var(--accent-orange);
   border-radius: var(--radius-full);
   color: var(--accent-orange);
@@ -168,7 +168,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent-yellow), hsl(230 42% 62%));
+  background: linear-gradient(90deg, var(--accent-yellow), hsl(219 42% 62%));
   transform: scaleX(0);
   transition: transform 0.35s ease;
 }
@@ -176,7 +176,7 @@
 .content-card:hover {
   transform: none;
   box-shadow: none;
-  border-color: hsl(230 42% 55% / 0.35);
+  border-color: hsl(219 42% 55% / 0.35);
 }
 
 .content-card:hover::before {
@@ -285,7 +285,7 @@
   left: 6px;
   top: 2px;
   border-radius: 42px 16px 16px 16px;
-  background: #1b1926;
+  background: #14264d;
 }
 
 .mission-visual-grid::after {
@@ -294,7 +294,7 @@
   right: 2px;
   bottom: 0;
   border-radius: 16px 16px 42px 16px;
-  background: #1b1926;
+  background: #14264d;
 }
 
 .mission-visual-blob--tr {
@@ -303,7 +303,7 @@
   right: 4px;
   top: 4px;
   border-radius: 16px 42px 16px 16px;
-  background: #ffb800;
+  background: #f5e650;
 }
 
 .mission-visual-blob--bl {
@@ -312,7 +312,7 @@
   left: 4px;
   bottom: 2px;
   border-radius: 16px 16px 16px 42px;
-  background: #ffb800;
+  background: #f5e650;
 }
 
 .mission-visual-card {
@@ -372,12 +372,12 @@
 /* Base marine + décalage jaune sur le même coin */
 .mv-corner::before {
   inset: 0;
-  background: #1b1926;
+  background: #14264d;
 }
 
 .mv-corner::after {
   inset: 10px -8px -8px 10px;
-  background: #ffb800;
+  background: #f5e650;
 }
 
 .mv-corner--tl {
@@ -418,7 +418,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 22px;
-  background: #1b1926;
+  background: #14264d;
   border: 1px solid rgba(20, 46, 88, 0.1);
 }
 
@@ -446,7 +446,7 @@
   line-height: 1.75;
   letter-spacing: 0.01em;
   text-align: left;
-  color: #0f2847;
+  color: #0f2a5a;
 }
 
 .dark .mv-copy {
@@ -535,7 +535,7 @@
 .intervention-card:hover .intervention-card-inner {
   transform: none;
   box-shadow: none;
-  border-color: hsl(230 42% 55% / 0.34);
+  border-color: hsl(219 42% 55% / 0.34);
 }
 
 .intervention-icon {
@@ -548,7 +548,7 @@
   height: 76px;
   border-radius: 999px;
   border: 5px solid #cfd6e6;
-  background: linear-gradient(160deg, hsl(230 38% 42%) 0%, hsl(218 52% 14%) 100%);
+  background: linear-gradient(160deg, hsl(219 38% 42%) 0%, hsl(218 52% 14%) 100%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -610,7 +610,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, hsl(230 42% 55% / 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, hsl(219 42% 55% / 0.08) 0%, transparent 70%);
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
@@ -619,7 +619,7 @@
 .value-card:hover {
   transform: none;
   box-shadow: none;
-  border-color: hsl(230 42% 55% / 0.4);
+  border-color: hsl(219 42% 55% / 0.4);
 }
 
 .value-card:hover::after {
@@ -676,8 +676,8 @@
   padding: 14px;
   min-height: 136px;
   border-radius: 16px;
-  background: linear-gradient(145deg, hsl(230 42% 52%) 0%, hsl(218 52% 12%) 100%);
-  border: 1px solid rgba(139, 186, 255, 0.45);
+  background: linear-gradient(145deg, hsl(219 42% 52%) 0%, hsl(218 52% 12%) 100%);
+  border: 1px solid rgba(126, 166, 240, 0.45);
   box-shadow: none;
 }
 
@@ -727,7 +727,7 @@
   border-radius: 999px;
   text-decoration: none;
   white-space: nowrap;
-  background: #ffb800;
+  background: #f5e650;
   color: #111111;
   border: 1px solid rgba(255, 206, 80, 0.8);
   font-weight: 600;
@@ -762,7 +762,7 @@
   overflow-y: auto;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(160deg, #1b1926 0%, #0a0910 100%);
+  background: linear-gradient(160deg, #14264d 0%, #091226 100%);
   box-shadow: none;
   padding: 26px 24px 20px;
   animation: servicePopupIn 0.28s ease-out;
@@ -859,7 +859,7 @@
 
 .service-popup-return {
   border: 1px solid rgba(255, 208, 90, 0.9);
-  background: #ffb800;
+  background: #f5e650;
   color: #111111;
   border-radius: 999px;
   padding: 10px 18px;
@@ -924,7 +924,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, hsl(230 42% 55% / 0.08) 0%, hsl(218 52% 20% / 0.05) 100%);
+  background: linear-gradient(135deg, hsl(219 42% 55% / 0.08) 0%, hsl(218 52% 20% / 0.05) 100%);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -972,14 +972,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, hsl(230 42% 55% / 0.12), hsl(230 38% 70% / 0.08));
-  border: 2px dashed hsl(230 42% 55% / 0.35);
+  background: linear-gradient(135deg, hsl(219 42% 55% / 0.12), hsl(219 38% 70% / 0.08));
+  border: 2px dashed hsl(219 42% 55% / 0.35);
   transition: all 0.3s ease;
 }
 
 .team-card:hover .team-avatar-placeholder {
-  border-color: hsl(230 42% 55% / 0.75);
-  background: linear-gradient(135deg, hsl(230 42% 55% / 0.18), hsl(230 38% 70% / 0.12));
+  border-color: hsl(219 42% 55% / 0.75);
+  background: linear-gradient(135deg, hsl(219 42% 55% / 0.18), hsl(219 38% 70% / 0.12));
 }
 
 .team-meta {
@@ -1047,8 +1047,8 @@
 
 .team-social-link:hover {
   color: #ffffff;
-  border-color: hsl(230 42% 55% / 0.7);
-  background: hsl(230 42% 52%);
+  border-color: hsl(219 42% 55% / 0.7);
+  background: hsl(219 42% 52%);
   transform: translateY(-2px) scale(1.04);
   box-shadow: none;
 }
@@ -1074,8 +1074,8 @@
 }
 
 .dark .team-social-link:hover {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #1b4591;
+  border-color: #1b4591;
   color: #ffffff;
 }
 
@@ -1229,8 +1229,8 @@
 }
 
 .objective-card--blue {
-  background: linear-gradient(145deg, hsl(230 42% 52%) 0%, hsl(218 52% 12%) 95%);
-  border: 1px solid rgba(139, 186, 255, 0.45);
+  background: linear-gradient(145deg, hsl(219 42% 52%) 0%, hsl(218 52% 12%) 95%);
+  border: 1px solid rgba(126, 166, 240, 0.45);
 }
 
 .objective-card--light {
@@ -1287,8 +1287,8 @@
 
 .objective-card--light .objective-icon {
   color: #0b5bd3;
-  background: rgba(16, 98, 230, 0.1);
-  border: 1px solid rgba(16, 98, 230, 0.22);
+  background: rgba(27, 69, 145, 0.1);
+  border: 1px solid rgba(27, 69, 145, 0.22);
 }
 
 .objective-card--blue .objective-description {

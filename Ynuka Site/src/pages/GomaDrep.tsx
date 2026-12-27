@@ -49,7 +49,7 @@ function ActionCard({ action, lang }: { action: GomaDrepAction; lang: string }) 
   return (
     <article className="border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900/60 md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <h3 className="text-lg font-bold tracking-tight text-[#0f2847] dark:text-white md:text-xl">
+        <h3 className="text-lg font-bold tracking-tight text-[#0f2a5a] dark:text-white md:text-xl">
           {title}
         </h3>
         <span
@@ -62,15 +62,15 @@ function ActionCard({ action, lang }: { action: GomaDrepAction; lang: string }) 
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
         <div>
           <dt className="font-medium text-slate-500 dark:text-slate-400">{t("gomaDrep.actionType")}</dt>
-          <dd className="mt-0.5 text-[#0f2847] dark:text-slate-100">{action.actionType}</dd>
+          <dd className="mt-0.5 text-[#0f2a5a] dark:text-slate-100">{action.actionType}</dd>
         </div>
         <div>
           <dt className="font-medium text-slate-500 dark:text-slate-400">{t("gomaDrep.actionStatus")}</dt>
-          <dd className="mt-0.5 text-[#0f2847] dark:text-slate-100">{action.status}</dd>
+          <dd className="mt-0.5 text-[#0f2a5a] dark:text-slate-100">{action.status}</dd>
         </div>
         <div>
           <dt className="font-medium text-slate-500 dark:text-slate-400">{t("gomaDrep.actionDate")}</dt>
-          <dd className="mt-0.5 text-[#0f2847] dark:text-slate-100">{action.dateOrEpoch}</dd>
+          <dd className="mt-0.5 text-[#0f2a5a] dark:text-slate-100">{action.dateOrEpoch}</dd>
         </div>
       </dl>
 
@@ -80,7 +80,7 @@ function ActionCard({ action, lang }: { action: GomaDrepAction; lang: string }) 
         href={action.sourceUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f2847] underline-offset-2 hover:underline dark:text-[#ffb800]"
+        className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f2a5a] underline-offset-2 hover:underline dark:text-gold"
       >
         {t("gomaDrep.viewSource")}
         <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -133,7 +133,7 @@ const GomaDrep = () => {
             animate={{ opacity: 1, y: 0 }}
             className="mx-auto max-w-3xl text-center"
           >
-            <h1 className="font-display text-4xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-5xl">
+            <h1 className="font-display text-4xl font-bold tracking-tight text-[#0f2a5a] dark:text-white md:text-5xl">
               {t("gomaDrep.title")}
             </h1>
             <p className="typo-lead mx-auto mt-5 max-w-2xl text-justify text-muted-foreground md:text-center">
@@ -147,7 +147,7 @@ const GomaDrep = () => {
       <section id="priorites" className="scroll-mt-28 border-t border-slate-200 py-16 dark:border-slate-800 md:py-20">
         <div className="container mx-auto px-4">
           <motion.div {...fadeUp} className="mx-auto mb-10 max-w-3xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f2a5a] dark:text-white md:text-4xl">
               {t("gomaDrep.prioritiesTitle")}
             </h2>
             <p className="mt-3 text-base text-slate-500 dark:text-slate-400 md:text-lg">
@@ -163,7 +163,7 @@ const GomaDrep = () => {
                 transition={{ ...fadeUp.transition, delay: index * 0.05 }}
                 className="border border-slate-200 bg-white px-5 py-4 dark:border-slate-700 dark:bg-slate-900/50"
               >
-                <p className="text-sm font-semibold leading-relaxed text-[#0f2847] dark:text-slate-100 md:text-base">
+                <p className="text-sm font-semibold leading-relaxed text-[#0f2a5a] dark:text-slate-100 md:text-base">
                   {t(`gomaDrep.priority${n}`)}
                 </p>
               </motion.li>
@@ -176,7 +176,7 @@ const GomaDrep = () => {
       <section id="actions" className="scroll-mt-28 bg-slate-50 py-16 dark:bg-slate-950/40 md:py-20">
         <div className="container mx-auto px-4">
           <motion.div {...fadeUp} className="mx-auto mb-10 max-w-3xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f2a5a] dark:text-white md:text-4xl">
               {t("gomaDrep.actionsTitle")}
             </h2>
             <p className="mt-3 text-base text-slate-500 dark:text-slate-400 md:text-lg">
@@ -205,7 +205,7 @@ const GomaDrep = () => {
             <div className="mt-8 text-center">
               <a
                 href="#transparence"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f2847] underline-offset-2 hover:underline dark:text-[#ffb800]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f2a5a] underline-offset-2 hover:underline dark:text-gold"
               >
                 {t("gomaDrep.viewFullHistory")}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -220,7 +220,7 @@ const GomaDrep = () => {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl">
             <motion.div {...fadeUp} className="text-center">
-              <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f2a5a] dark:text-white md:text-4xl">
                 {t("gomaDrep.delegateTitle")}
               </h2>
               <p className="mt-3 text-base text-slate-500 dark:text-slate-400 md:text-lg">
@@ -229,15 +229,15 @@ const GomaDrep = () => {
             </motion.div>
 
             <ul className="mt-8 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 md:text-base">
-              <li className="border-l-2 border-[#ffb800] pl-4">{t("gomaDrep.delegatePoint1")}</li>
-              <li className="border-l-2 border-[#ffb800] pl-4">{t("gomaDrep.delegatePoint2")}</li>
-              <li className="border-l-2 border-[#ffb800] pl-4">{t("gomaDrep.delegatePoint3")}</li>
-              <li className="border-l-2 border-[#ffb800] pl-4">{t("gomaDrep.delegatePoint4")}</li>
+              <li className="border-l-2 border-gold pl-4">{t("gomaDrep.delegatePoint1")}</li>
+              <li className="border-l-2 border-gold pl-4">{t("gomaDrep.delegatePoint2")}</li>
+              <li className="border-l-2 border-gold pl-4">{t("gomaDrep.delegatePoint3")}</li>
+              <li className="border-l-2 border-gold pl-4">{t("gomaDrep.delegatePoint4")}</li>
             </ul>
 
             {GOMA_DREP_CONFIG.drepId ? (
               <p className="mt-6 break-all text-center text-sm text-slate-500 dark:text-slate-400">
-                <span className="font-medium text-[#0f2847] dark:text-slate-200">
+                <span className="font-medium text-[#0f2a5a] dark:text-slate-200">
                   {t("gomaDrep.drepIdLabel")}
                 </span>{" "}
                 {GOMA_DREP_CONFIG.drepId}
@@ -269,7 +269,7 @@ const GomaDrep = () => {
                   href={delegateHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full inline-flex items-center justify-center gap-2 bg-[#ffb800] px-6 py-3 text-sm font-bold text-[#0f2847] transition-colors hover:bg-[#e6a600]"
+                  className="rounded-full inline-flex items-center justify-center gap-2 bg-[#f5e650] px-6 py-3 text-sm font-bold text-[#0f2a5a] transition-colors hover:bg-[#e3d33a]"
                 >
                   {t("gomaDrep.startDelegation")}
                   <ExternalLink className="h-4 w-4" aria-hidden />
@@ -302,7 +302,7 @@ const GomaDrep = () => {
                 href={communityHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full mt-8 inline-flex items-center justify-center gap-2 bg-[#ffb800] px-7 py-3 text-sm font-bold text-[#0f2847] transition-colors hover:bg-[#e6a600]"
+                className="rounded-full mt-8 inline-flex items-center justify-center gap-2 bg-[#f5e650] px-7 py-3 text-sm font-bold text-[#0f2a5a] transition-colors hover:bg-[#e3d33a]"
               >
                 {t("gomaDrep.joinButton")}
                 <ExternalLink className="h-4 w-4" aria-hidden />
@@ -323,7 +323,7 @@ const GomaDrep = () => {
       <section id="transparence" className="scroll-mt-28 py-16 md:py-20">
         <div className="container mx-auto px-4">
           <motion.div {...fadeUp} className="mx-auto mb-10 max-w-3xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f2a5a] dark:text-white md:text-4xl">
               {t("gomaDrep.transparencyTitle")}
             </h2>
             <p className="mt-3 text-base text-slate-500 dark:text-slate-400 md:text-lg">

@@ -100,7 +100,7 @@ const EventsHomeStyleGrid = ({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="rounded-full inline-flex items-center gap-2 border border-[#0f2847]/20 bg-white px-5 py-2.5 text-sm font-bold text-[#0f2847] transition-colors hover:border-[#ffb800] dark:border-slate-600 dark:bg-transparent dark:text-white"
+            className="rounded-full inline-flex items-center gap-2 border border-[#0f2a5a]/20 bg-white px-5 py-2.5 text-sm font-bold text-[#0f2a5a] transition-colors hover:border-gold dark:border-slate-600 dark:bg-transparent dark:text-white"
           >
             {expanded ? t("events.showLess") : t("events.showMore")}
             {expanded ? (

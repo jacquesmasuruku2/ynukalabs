@@ -35,16 +35,16 @@
 /* Center Logo Breathing Pulse */
 .preloader-logo-pulse {
   animation: preloader-logo-breath 2s ease-in-out infinite;
-  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.45));
+  filter: drop-shadow(0 0 14px rgba(126, 166, 240, 0.45));
 }
 
 @keyframes preloader-logo-breath {
   0%, 100% {
     transform: scale(0.96);
-    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
+    filter: drop-shadow(0 0 10px rgba(126, 166, 240, 0.35));
   }
   50% {
     transform: scale(1.04);
-    filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.65));
+    filter: drop-shadow(0 0 20px rgba(126, 166, 240, 0.65));
   }
 }

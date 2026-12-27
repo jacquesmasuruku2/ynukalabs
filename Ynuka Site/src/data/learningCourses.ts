@@ -37,7 +37,7 @@ export const LEARNING_COURSES: LearningCourse[] = [
     duration: "50 min",
     type: "Module",
     image: "/resources/gallery/cardano-africa-tech-summit/photo-2.jpg",
-    accent: "from-teal-500/80 to-[#0f2847]/95",
+    accent: "from-teal-500/80 to-[#0f2a5a]/95",
     supportUrl: "/resources/courses/registres-distribues-dlt.pdf",
     chapters: [
       { title: "Pourquoi partager un registre ?", description: "Les limites des bases centralisées et les besoins de confiance." },
@@ -54,7 +54,7 @@ export const LEARNING_COURSES: LearningCourse[] = [
     duration: "1 h 10 min",
     type: "Cours",
     image: "/resources/gallery/cardano-africa-tech-summit/photo-3.jpg",
-    accent: "from-[#ffb800]/85 to-[#0f2847]/95",
+    accent: "from-[#f5e650]/85 to-[#0f2a5a]/95",
     supportUrl: "/resources/courses/la-blockchain.pdf",
     chapters: [
       { title: "Une chaîne de blocs", description: "Structure d'un bloc, hachage et lien cryptographique." },
@@ -88,7 +88,7 @@ export const LEARNING_COURSES: LearningCourse[] = [
     duration: "35 min",
     type: "Module",
     image: "/resources/gallery/cardano-summit-2022/photo-3.jpg",
-    accent: "from-emerald-500/80 to-[#0f2847]/95",
+    accent: "from-emerald-500/80 to-[#0f2a5a]/95",
     supportUrl: "/resources/courses/opportunites-blockchain.pdf",
     chapters: [
       { title: "Des problèmes avant la technologie", description: "Partir d'un besoin concret plutôt que d'une solution à la mode." },

@@ -52,7 +52,7 @@ export function ScrollDial({ labels, listRef }: { labels: string[]; listRef: Ref
         className="absolute top-1/2 -translate-y-1/2 rounded-full border border-ink/20"
         style={{ width: RADIUS * 2, height: RADIUS * 2, right: 60 }}
       />
-      <span className="absolute right-[57px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#ffb800]" />
+      <span className="absolute right-[57px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#f5e650]" />
       <motion.div
         className="absolute top-1/2 h-0 w-0"
         style={{ right: 60 + RADIUS, transformOrigin: "0 0" }}

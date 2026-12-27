@@ -137,7 +137,7 @@ export default function EventExchangeSpace({
         description={t("exchange.accessText")}
       />
 
-      <header className="border-b border-[#0f2847]/15 bg-night-card text-ink">
+      <header className="border-b border-[#0f2a5a]/15 bg-night-card text-ink">
         <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6">
           <Link
             to={`/events/${eventId}`}
@@ -157,7 +157,7 @@ export default function EventExchangeSpace({
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_280px]">
         <section className="flex min-h-[28rem] flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-night-card">
           <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
-            <h2 className="font-semibold text-[#0f2847] dark:text-white">{t("exchange.chat")}</h2>
+            <h2 className="font-semibold text-[#0f2a5a] dark:text-white">{t("exchange.chat")}</h2>
             <p className="text-xs text-slate-500">{t("exchange.chatText")}</p>
           </div>
 
@@ -184,7 +184,7 @@ export default function EventExchangeSpace({
                           ? "bg-night-card text-ink"
                           : m.senderType === "system"
                             ? "border border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
-                            : "bg-[#ffb800]/15 text-[#0f2847] dark:text-white"
+                            : "bg-gold/15 text-[#0f2a5a] dark:text-white"
                       }`}
                     >
                       {!mine ? (
@@ -243,7 +243,7 @@ export default function EventExchangeSpace({
         <aside className="h-fit rounded-md border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-night-card">
           <div className="mb-3 flex items-center gap-2">
             <Bell className="h-4 w-4 text-gold" />
-            <h3 className="font-semibold text-[#0f2847] dark:text-white">{t("notifications.title")}</h3>
+            <h3 className="font-semibold text-[#0f2a5a] dark:text-white">{t("notifications.title")}</h3>
           </div>
           {notifications.length === 0 ? (
             <p className="text-sm text-slate-500">{t("notifications.empty")}</p>
@@ -257,7 +257,7 @@ export default function EventExchangeSpace({
                     className={`w-full rounded-md border px-3 py-2 text-left text-sm transition ${
                       n.read
                         ? "border-slate-100 bg-slate-50 text-slate-500 dark:border-slate-700 dark:bg-slate-800/50"
-                        : "border-[#ffb800]/40 bg-[#ffb800]/10 text-[#0f2847] dark:text-white"
+                        : "border-gold/40 bg-gold/10 text-[#0f2a5a] dark:text-white"
                     }`}
                   >
                     <p className="font-medium">{n.title}</p>

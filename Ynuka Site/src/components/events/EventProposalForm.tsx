@@ -19,7 +19,7 @@ import type {
 } from "@/services/events/submissionsTypes";
 
 const fieldClass =
-  "w-full rounded-none border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0f2847] outline-none ring-[#ffb800] focus:ring-2 dark:border-slate-600 dark:bg-slate-900 dark:text-white";
+  "w-full rounded-none border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0f2a5a] outline-none ring-gold focus:ring-2 dark:border-slate-600 dark:bg-slate-900 dark:text-white";
 
 const MAX_IMAGE_BYTES = 2.5 * 1024 * 1024;
 
@@ -247,10 +247,10 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
   if (done) {
     return (
       <div className="mx-auto max-w-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-700 dark:bg-night-card sm:p-8">
-        <h2 className="!text-xl font-bold text-[#0f2847] dark:text-white">
+        <h2 className="!text-xl font-bold text-[#0f2a5a] dark:text-white">
           {t("events.proposalSuccessTitle")}
         </h2>
-        <p className="mt-3 text-sm text-[#315795] dark:text-slate-400">
+        <p className="mt-3 text-sm text-[#1b4591] dark:text-slate-400">
           {t("events.proposalSuccessDesc")}
         </p>
         <Button type="button" variant="outline-glow" className="mt-6" onClick={onBackToAgenda}>
@@ -266,28 +266,28 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
   return (
     <div className="mx-auto max-w-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-night-card sm:p-8">
       <div className="mb-6 text-center">
-        <h2 className="!text-xl font-bold text-[#0f2847] dark:text-white">{t("events.navPropose")}</h2>
-        <p className="mx-auto mt-2 max-w-lg text-sm text-[#315795] dark:text-slate-400">
+        <h2 className="!text-xl font-bold text-[#0f2a5a] dark:text-white">{t("events.navPropose")}</h2>
+        <p className="mx-auto mt-2 max-w-lg text-sm text-[#1b4591] dark:text-slate-400">
           {t("events.proposalIntro")}
         </p>
         <a
           href={LUMA_PUBLIC_PAGE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full mt-4 inline-flex items-center justify-center gap-2 border border-[#0f2847]/20 bg-[#f7f8fa] px-4 py-2.5 text-sm font-bold text-[#0f2847] transition-colors hover:border-[#ffb800] hover:bg-white dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:border-[#ffb800]"
+          className="rounded-full mt-4 inline-flex items-center justify-center gap-2 border border-[#0f2a5a]/20 bg-[#f7f8fa] px-4 py-2.5 text-sm font-bold text-[#0f2a5a] transition-colors hover:border-gold hover:bg-white dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:border-gold"
         >
           {t("events.proposalLumaLink")}
           <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
-        <p className="mx-auto mt-2 max-w-md text-xs font-medium text-[#315795]/90 dark:text-slate-500">
+        <p className="mx-auto mt-2 max-w-md text-xs font-medium text-[#1b4591]/90 dark:text-slate-500">
           {t("events.proposalLumaHint")}
         </p>
       </div>
 
       {unavailable ? (
-        <div className="mb-5 border border-slate-200 bg-slate-50 px-4 py-3 text-center text-sm text-[#0f2847] dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+        <div className="mb-5 border border-slate-200 bg-slate-50 px-4 py-3 text-center text-sm text-[#0f2a5a] dark:border-slate-600 dark:bg-slate-900 dark:text-white">
           {t("events.loadError")}
-          <span className="mt-1 block text-[#315795] dark:text-slate-400">
+          <span className="mt-1 block text-[#1b4591] dark:text-slate-400">
             {t("events.formBackendPending")}
           </span>
         </div>
@@ -307,10 +307,10 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
 
         {/* Canal de publication */}
         <fieldset>
-          <legend className="mb-2 text-sm font-extrabold text-[#0f2847] dark:text-white">
+          <legend className="mb-2 text-sm font-extrabold text-[#0f2a5a] dark:text-white">
             {t("events.proposalChannelTitle")}
           </legend>
-          <p className="mb-3 text-xs font-medium text-[#315795] dark:text-slate-400">
+          <p className="mb-3 text-xs font-medium text-[#1b4591] dark:text-slate-400">
             {t("events.proposalChannelHint")}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -327,8 +327,8 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
                 className={cn(
                   "border px-3.5 py-3 text-left text-sm font-bold transition-colors",
                   publicationChannel === id
-                    ? "border-[#ffb800] bg-[#ffb800] text-[#0f2847]"
-                    : "border-slate-200 bg-[#f7f8fa] text-[#0f2847] hover:border-[#ffb800] dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                    ? "border-gold bg-[#f5e650] text-[#0f2a5a]"
+                    : "border-slate-200 bg-[#f7f8fa] text-[#0f2a5a] hover:border-gold dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                 )}
               >
                 {t(`events.${labelKey}`)}
@@ -340,13 +340,13 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
         {/* Contact */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-name">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-name">
               {t("events.proposalContactName")}
             </label>
             <Input id="ep-name" className={fieldClass} required value={form.contact_name} onChange={set("contact_name")} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-email">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-email">
               {t("events.proposalContactEmail")}
             </label>
             <Input id="ep-email" type="email" className={fieldClass} required value={form.contact_email} onChange={set("contact_email")} />
@@ -354,13 +354,13 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-phone">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-phone">
               {t("events.proposalContactPhone")}
             </label>
             <Input id="ep-phone" className={fieldClass} value={form.contact_phone} onChange={set("contact_phone")} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-org">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-org">
               {t("events.proposalOrg")}
             </label>
             <Input id="ep-org" className={fieldClass} required value={form.organization} onChange={set("organization")} />
@@ -369,13 +369,13 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
 
         {/* Contenu affiché sur les cartes */}
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-title">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-title">
             {t("events.proposalTitle")}
           </label>
           <Input id="ep-title" className={fieldClass} required value={form.title} onChange={set("title")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-desc">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-desc">
             {t("events.proposalDesc")}
           </label>
           <Textarea
@@ -391,11 +391,11 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
 
         {/* Affiche */}
         <div>
-          <p className="mb-1.5 text-sm font-semibold text-[#0f2847] dark:text-slate-200">
+          <p className="mb-1.5 text-sm font-semibold text-[#0f2a5a] dark:text-slate-200">
             {t("events.proposalPoster")}
             {publicationChannel === "ynuka_agenda" ? " *" : ""}
           </p>
-          <p className="mb-2 text-xs font-medium text-[#315795] dark:text-slate-400">
+          <p className="mb-2 text-xs font-medium text-[#1b4591] dark:text-slate-400">
             {t("events.proposalPosterHint")}
           </p>
           <input
@@ -408,17 +408,17 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex w-full items-center gap-3 border border-dashed border-[#ffb800]/70 bg-[#ffb800]/5 p-3 text-left transition-colors hover:bg-[#ffb800]/10"
+            className="flex w-full items-center gap-3 border border-dashed border-gold/70 bg-gold/5 p-3 text-left transition-colors hover:bg-gold/10"
           >
             <span className="flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden bg-night-card/10">
               {imagePreview ? (
                 <img src={imagePreview} alt="" className="h-full w-full object-cover" />
               ) : (
-                <ImagePlus className="h-7 w-7 text-[#0f2847]/70 dark:text-[#ffb800]" />
+                <ImagePlus className="h-7 w-7 text-[#0f2a5a]/70 dark:text-gold" />
               )}
             </span>
             <span className="min-w-0">
-              <span className="block text-sm font-semibold text-[#0f2847] dark:text-white">
+              <span className="block text-sm font-semibold text-[#0f2a5a] dark:text-white">
                 {imagePreview ? t("events.proposalPosterChange") : t("events.proposalPosterPick")}
               </span>
               <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">
@@ -430,7 +430,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-cat">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-cat">
               {t("events.proposalCategory")}
             </label>
             <select id="ep-cat" className={fieldClass} required value={form.category} onChange={set("category")}>
@@ -440,7 +440,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-format">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-format">
               {t("events.proposalFormat")}
             </label>
             <select id="ep-format" className={fieldClass} required value={form.format} onChange={set("format")}>
@@ -453,19 +453,19 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-date">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-date">
               {t("events.proposalDate")}
             </label>
             <Input id="ep-date" type="date" className={fieldClass} required value={form.event_date} onChange={set("event_date")} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-time">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-time">
               {t("events.proposalTime")}
             </label>
             <Input id="ep-time" type="time" className={fieldClass} value={form.event_time} onChange={set("event_time")} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-tz">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-tz">
               {t("events.proposalTimezone")}
             </label>
             <Input id="ep-tz" className={fieldClass} value={form.timezone} onChange={set("timezone")} />
@@ -474,7 +474,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
 
         {showVenue ? (
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-venue">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-venue">
               {t("events.proposalVenue")}
             </label>
             <Input id="ep-venue" className={fieldClass} required value={form.venue} onChange={set("venue")} />
@@ -482,7 +482,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
         ) : null}
         {showOnline ? (
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-online">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-online">
               {t("events.proposalOnlineLink")}
             </label>
             <Input
@@ -499,7 +499,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
 
         {publicationChannel === "external" ? (
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-ext">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-ext">
               {t("events.proposalExternalUrl")}
             </label>
             <Input
@@ -511,11 +511,11 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
               onChange={set("external_event_url")}
               placeholder="https://lu.ma/…"
             />
-            <p className="mt-1 text-xs text-[#315795] dark:text-slate-400">{t("events.proposalExternalHint")}</p>
+            <p className="mt-1 text-xs text-[#1b4591] dark:text-slate-400">{t("events.proposalExternalHint")}</p>
           </div>
         ) : (
           <fieldset>
-            <legend className="mb-2 text-sm font-extrabold text-[#0f2847] dark:text-white">
+            <legend className="mb-2 text-sm font-extrabold text-[#0f2a5a] dark:text-white">
               {t("events.proposalRegModeTitle")}
             </legend>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -532,8 +532,8 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
                   className={cn(
                     "border px-3 py-2.5 text-left text-sm font-bold transition-colors",
                     registrationMode === id
-                      ? "border-[#ffb800] bg-[#ffb800] text-[#0f2847]"
-                      : "border-slate-200 bg-[#f7f8fa] text-[#0f2847] dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                      ? "border-gold bg-[#f5e650] text-[#0f2a5a]"
+                      : "border-slate-200 bg-[#f7f8fa] text-[#0f2a5a] dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                   )}
                 >
                   {t(`events.${labelKey}`)}
@@ -542,7 +542,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
             </div>
             {registrationMode === "external_url" ? (
               <div className="mt-3">
-                <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-reg">
+                <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-reg">
                   {t("events.proposalRegUrl")}
                 </label>
                 <Input
@@ -555,7 +555,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
                 />
               </div>
             ) : (
-              <p className="mt-2 text-xs font-medium text-[#315795] dark:text-slate-400">
+              <p className="mt-2 text-xs font-medium text-[#1b4591] dark:text-slate-400">
                 {t("events.proposalRegModeSiteHint")}
               </p>
             )}
@@ -564,26 +564,26 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-aud">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-aud">
               {t("events.proposalAudience")}
             </label>
             <Input id="ep-aud" className={fieldClass} value={form.audience} onChange={set("audience")} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-cap">
+            <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-cap">
               {t("events.proposalCapacity")}
             </label>
             <Input id="ep-cap" type="number" min={1} className={fieldClass} value={form.capacity} onChange={set("capacity")} />
           </div>
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-partners">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-partners">
             {t("events.proposalPartners")}
           </label>
           <Input id="ep-partners" className={fieldClass} value={form.partners} onChange={set("partners")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="ep-speakers">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="ep-speakers">
             {t("events.proposalSpeakers")}
           </label>
           <Input id="ep-speakers" className={fieldClass} value={form.speakers} onChange={set("speakers")} />
@@ -592,7 +592,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
         {/* Aperçu type carte agenda */}
         {(form.title.trim() || imagePreview) && (
           <div className="rounded-card border border-slate-200 bg-[#f7f8fa] p-3 dark:border-slate-600 dark:bg-slate-900">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#0f2847]/60 dark:text-slate-400">
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#0f2a5a]/60 dark:text-slate-400">
               {t("events.proposalPreview")}
             </p>
             <div className="overflow-hidden rounded-card border border-slate-200 bg-white dark:border-slate-700 dark:bg-night-card">
@@ -606,15 +606,15 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
                 )}
               </div>
               <div className="space-y-1.5 p-3">
-                <p className="text-sm font-extrabold text-[#0f2847] dark:text-white">
+                <p className="text-sm font-extrabold text-[#0f2a5a] dark:text-white">
                   {form.title.trim() || t("events.proposalTitle")}
                 </p>
-                <p className="flex items-center gap-1.5 text-xs font-medium text-[#315795] dark:text-slate-400">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-[#1b4591] dark:text-slate-400">
                   <Calendar className="h-3.5 w-3.5" aria-hidden />
                   {form.event_date || t("events.proposalDate")}
                   {form.event_time ? ` · ${form.event_time}` : ""}
                 </p>
-                <p className="flex items-center gap-1.5 text-xs font-medium text-[#315795] dark:text-slate-400">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-[#1b4591] dark:text-slate-400">
                   <MapPin className="h-3.5 w-3.5" aria-hidden />
                   {locationPreview}
                 </p>
@@ -626,7 +626,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
           </div>
         )}
 
-        <label className="flex items-start gap-2 text-sm text-[#0f2847] dark:text-slate-200">
+        <label className="flex items-start gap-2 text-sm text-[#0f2a5a] dark:text-slate-200">
           <input type="checkbox" className="mt-1" checked={form.consent} onChange={set("consent")} required />
           <span>{t("events.proposalConsent")}</span>
         </label>

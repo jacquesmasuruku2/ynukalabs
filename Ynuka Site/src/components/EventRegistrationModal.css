@@ -90,7 +90,7 @@
 }
 
 .detail-icon {
-  color: #f97316; /* Orange pour correspondre au thème */
+  color: #1b4591; /* Orange pour correspondre au thème */
 }
 
 .registration-form {
@@ -136,7 +136,7 @@
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #f97316;
+  border-color: #1b4591;
   box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
 }
 
@@ -180,7 +180,7 @@
 
 .btn-submit {
   padding: 12px 24px;
-  background: linear-gradient(135deg, #f97316, #ea580c);
+  background: linear-gradient(135deg, #1b4591, #143570);
   color: white;
   border: none;
   border-radius: 8px;
@@ -193,7 +193,7 @@
 }
 
 .btn-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ea580c, #dc2626);
+  background: linear-gradient(135deg, #143570, #0f2a5a);
   transform: none;
   box-shadow: none;
 }

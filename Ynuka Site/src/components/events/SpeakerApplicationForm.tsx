@@ -11,7 +11,7 @@ import {
 import type { SpeakerPreferredFormat } from "@/services/events/submissionsTypes";
 
 const fieldClass =
-  "w-full rounded-none border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0f2847] outline-none ring-[#ffb800] focus:ring-2 dark:border-slate-600 dark:bg-slate-900 dark:text-white";
+  "w-full rounded-none border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0f2a5a] outline-none ring-gold focus:ring-2 dark:border-slate-600 dark:bg-slate-900 dark:text-white";
 
 type SpeakerApplicationFormProps = {
   onBackToAgenda: () => void;
@@ -95,10 +95,10 @@ export default function SpeakerApplicationForm({ onBackToAgenda }: SpeakerApplic
   if (done) {
     return (
       <div className="mx-auto max-w-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-700 dark:bg-night-card sm:p-8">
-        <h2 className="!text-xl font-bold text-[#0f2847] dark:text-white">
+        <h2 className="!text-xl font-bold text-[#0f2a5a] dark:text-white">
           {t("events.speakerSuccessTitle")}
         </h2>
-        <p className="mt-3 text-sm text-[#315795] dark:text-slate-400">
+        <p className="mt-3 text-sm text-[#1b4591] dark:text-slate-400">
           {t("events.speakerSuccessDesc")}
         </p>
         <Button type="button" variant="outline-glow" className="mt-6" onClick={onBackToAgenda}>
@@ -111,18 +111,18 @@ export default function SpeakerApplicationForm({ onBackToAgenda }: SpeakerApplic
   return (
     <div className="mx-auto max-w-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-night-card sm:p-8">
       <div className="mb-6 text-center">
-        <h2 className="!text-xl font-bold text-[#0f2847] dark:text-white">
+        <h2 className="!text-xl font-bold text-[#0f2a5a] dark:text-white">
           {t("events.navSpeaker")}
         </h2>
-        <p className="mx-auto mt-2 max-w-lg text-sm text-[#315795] dark:text-slate-400">
+        <p className="mx-auto mt-2 max-w-lg text-sm text-[#1b4591] dark:text-slate-400">
           {t("events.speakerIntro")}
         </p>
       </div>
 
       {unavailable ? (
-        <div className="mb-5 border border-slate-200 bg-slate-50 px-4 py-3 text-center text-sm text-[#0f2847] dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+        <div className="mb-5 border border-slate-200 bg-slate-50 px-4 py-3 text-center text-sm text-[#0f2a5a] dark:border-slate-600 dark:bg-slate-900 dark:text-white">
           {t("events.loadError")}
-          <span className="mt-1 block text-[#315795] dark:text-slate-400">
+          <span className="mt-1 block text-[#1b4591] dark:text-slate-400">
             {t("events.formBackendPending")}
           </span>
         </div>
@@ -142,37 +142,37 @@ export default function SpeakerApplicationForm({ onBackToAgenda }: SpeakerApplic
         />
 
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-name">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-name">
             {t("events.speakerFullName")}
           </label>
           <Input id="sp-name" className={fieldClass} required value={form.full_name} onChange={set("full_name")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-email">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-email">
             {t("events.speakerEmail")}
           </label>
           <Input id="sp-email" type="email" className={fieldClass} required value={form.email} onChange={set("email")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-phone">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-phone">
             {t("events.speakerPhone")}
           </label>
           <Input id="sp-phone" className={fieldClass} value={form.phone} onChange={set("phone")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-org">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-org">
             {t("events.speakerOrg")}
           </label>
           <Input id="sp-org" className={fieldClass} value={form.organization} onChange={set("organization")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-topic">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-topic">
             {t("events.speakerTopicTitle")}
           </label>
           <Input id="sp-topic" className={fieldClass} required value={form.topic_title} onChange={set("topic_title")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-desc">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-desc">
             {t("events.speakerTopicDesc")}
           </label>
           <Textarea
@@ -185,13 +185,13 @@ export default function SpeakerApplicationForm({ onBackToAgenda }: SpeakerApplic
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-exp">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-exp">
             {t("events.speakerExpertise")}
           </label>
           <Input id="sp-exp" className={fieldClass} required value={form.expertise} onChange={set("expertise")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-format">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-format">
             {t("events.speakerFormat")}
           </label>
           <select
@@ -207,25 +207,25 @@ export default function SpeakerApplicationForm({ onBackToAgenda }: SpeakerApplic
           </select>
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-lang">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-lang">
             {t("events.speakerLanguage")}
           </label>
           <Input id="sp-lang" className={fieldClass} required value={form.language} onChange={set("language")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-bio">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-bio">
             {t("events.speakerBio")}
           </label>
           <Textarea id="sp-bio" className={fieldClass} required rows={3} value={form.biography} onChange={set("biography")} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#0f2847] dark:text-slate-200" htmlFor="sp-links">
+          <label className="mb-1.5 block text-sm font-semibold text-[#0f2a5a] dark:text-slate-200" htmlFor="sp-links">
             {t("events.speakerLinks")}
           </label>
           <Input id="sp-links" className={fieldClass} value={form.professional_links} onChange={set("professional_links")} />
         </div>
 
-        <label className="flex items-start gap-2 text-sm text-[#0f2847] dark:text-slate-200">
+        <label className="flex items-start gap-2 text-sm text-[#0f2a5a] dark:text-slate-200">
           <input
             type="checkbox"
             className="mt-1"

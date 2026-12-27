@@ -80,7 +80,7 @@ export function BlockchainCommunityJourney() {
           >
             <div className="relative flex flex-col rounded-3xl border border-ink/10 bg-night-card/80 p-6 shadow-2xl backdrop-blur-xl sm:p-8 md:p-9">
               <div>
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-sky-600 dark:text-[#38bdf8]">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#1b4591] dark:text-[#7ea6f0]">
                   {t("blockchainJourney.eyebrow")}
                 </p>
                 <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink leading-[1.15] sm:text-3xl lg:text-[2.25rem]">
@@ -102,7 +102,7 @@ export function BlockchainCommunityJourney() {
                   href={telegram?.href || "https://t.me/CardanoGomaCommunity"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-5 py-3 text-xs sm:text-sm font-bold text-[#0f2847] shadow-lg transition-all hover:bg-white hover:scale-[1.02] active:scale-95"
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-5 py-3 text-xs sm:text-sm font-bold text-[#0f2a5a] shadow-lg transition-all hover:bg-white hover:scale-[1.02] active:scale-95"
                 >
                   <span>{t("blockchainJourney.ctaOpen")}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -144,7 +144,7 @@ export function BlockchainCommunityJourney() {
                       <div className="mt-2.5">
                         <Link
                           to={step.to}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-[#38bdf8] transition-colors hover:text-ink sm:text-sm"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1b4591] dark:text-[#7ea6f0] transition-colors hover:text-ink sm:text-sm"
                         >
                           <span>{step.action}</span>
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -158,9 +158,9 @@ export function BlockchainCommunityJourney() {
                           <a
                             {...external(telegram.href)}
                             aria-label="Telegram"
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-ink/5 px-3 py-1.5 text-xs font-semibold text-ink/90 transition-all hover:border-[#38bdf8]/50 hover:bg-ink/15 hover:text-ink"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-ink/5 px-3 py-1.5 text-xs font-semibold text-ink/90 transition-all hover:border-[#7ea6f0]/50 hover:bg-ink/15 hover:text-ink"
                           >
-                            <Send className="h-3.5 w-3.5 text-sky-600 dark:text-[#38bdf8]" />
+                            <Send className="h-3.5 w-3.5 text-[#1b4591] dark:text-[#7ea6f0]" />
                             <span>Telegram</span>
                           </a>
                         )}

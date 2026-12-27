@@ -65,7 +65,7 @@ export function HeroFinder() {
       <form
         onSubmit={submit}
         role="search"
-        className="flex items-center gap-3 rounded-2xl border border-ink/20 bg-night/50 p-2.5 pl-5 backdrop-blur-md transition-colors focus-within:border-[#ffb800]/70"
+        className="flex items-center gap-3 rounded-2xl border border-ink/20 bg-night/50 p-2.5 pl-5 backdrop-blur-md transition-colors focus-within:border-gold/70"
       >
         <Search className="h-5 w-5 shrink-0 text-ink/50" aria-hidden="true" />
         <input
@@ -79,7 +79,7 @@ export function HeroFinder() {
           type="submit"
           aria-label={t("home.finderSubmit")}
           disabled={!typed || !matches.length}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ffb800] text-black transition-colors disabled:bg-ink/15 disabled:text-ink/50"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f5e650] text-black transition-colors disabled:bg-ink/15 disabled:text-ink/50"
         >
           <ArrowRight className="h-5 w-5" />
         </button>
@@ -94,7 +94,7 @@ export function HeroFinder() {
                   to={to}
                   className={cn(
                     "inline-flex items-center gap-2 rounded-full border bg-night/40 px-4 py-2 text-sm text-ink/80 transition-colors hover:border-ink/40 hover:text-ink",
-                    typed && i === 0 ? "border-[#ffb800] text-ink" : "border-ink/10",
+                    typed && i === 0 ? "border-gold text-ink" : "border-ink/10",
                   )}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />

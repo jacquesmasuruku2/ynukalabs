@@ -26,7 +26,7 @@ const ThemeToggle = () => {
       root.classList.remove("light", "dark");
       root.classList.add(next);
       root.style.colorScheme = next;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#000000" : "#ffffff");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#040914" : "#ffffff");
     };
 
     const doc = document as ViewTransitionDocument;
@@ -61,7 +61,7 @@ const ThemeToggle = () => {
       onClick={toggle}
       aria-label={t(isDark ? "common.themeToLight" : "common.themeToDark")}
       title={t(isDark ? "common.themeToLight" : "common.themeToDark")}
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink/80 transition-colors hover:bg-ink/10 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffb800]"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink/80 transition-colors hover:bg-ink/10 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
     >
       <Icon key={isDark ? "moon" : "sun"} className="yn-theme-icon h-[1.05rem] w-[1.05rem]" strokeWidth={1.75} aria-hidden="true" />
     </button>

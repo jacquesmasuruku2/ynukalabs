@@ -114,7 +114,7 @@ const Footer = () => {
 
   return (
     <footer className="border-t border-ink/10 bg-night text-ink overflow-hidden relative">
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#ffb800]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="max-w-[1300px] mx-auto px-4 md:px-6 py-4 md:py-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-12 lg:gap-16">
           {/* Brand */}
@@ -136,7 +136,7 @@ const Footer = () => {
                     key={ariaLabel}
                     href={href}
                     {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-lg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb800] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f2847] ${iconClassName}`}
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-lg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f2a5a] ${iconClassName}`}
                     aria-label={ariaLabel}
                   >
                     <Icon className={ariaLabel === "X" ? "h-[18px] w-[18px]" : "h-[22px] w-[22px]"} />
@@ -158,7 +158,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-widest text-ink/40 mb-6">
+            <h4 className="font-display text-sm font-bold uppercase tracking-widest text-ink/60 mb-6">
               {(() => {
                 const gQuick = footerMenuGroups.find((g) => g.labelKey === "footer.quickLinks") ?? footerMenuGroups[0];
                 return resolveLabel(gQuick?.labelKey ?? "footer.quickLinks");
@@ -191,7 +191,7 @@ const Footer = () => {
 
           {/* Resources */}
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-widest text-ink/40 mb-6">
+            <h4 className="font-display text-sm font-bold uppercase tracking-widest text-ink/60 mb-6">
               {(() => {
                 const gRes =
                   footerMenuGroups.find((g) => g.labelKey === "footer.resources") ?? footerMenuGroups[1] ?? footerMenuGroups[0];
@@ -217,7 +217,7 @@ const Footer = () => {
 
           {/* Newsletter */}
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-widest text-ink/40 mb-6">
+            <h4 className="font-display text-sm font-bold uppercase tracking-widest text-ink/60 mb-6">
               {t("footer.newsletter")}
             </h4>
             <p className="text-sm text-ink/75 mb-3">
@@ -264,18 +264,18 @@ const Footer = () => {
                 value={newsletterName}
                 onChange={(e) => setNewsletterName(e.target.value)}
                 placeholder={t("footer.newsletterNamePlaceholder")}
-                className="w-full rounded-lg border border-ink/20 bg-ink/[0.06] px-3.5 py-2 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-[#ffb800]"
+                className="w-full rounded-lg border border-ink/20 bg-ink/[0.06] px-3.5 py-2 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-gold"
               />
               <input
                 type="email"
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder={t("footer.newsletterEmailPlaceholder")}
-                className="w-full rounded-lg border border-ink/20 bg-ink/[0.06] px-3.5 py-2 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-[#ffb800]"
+                className="w-full rounded-lg border border-ink/20 bg-ink/[0.06] px-3.5 py-2 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-gold"
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#ffb800] px-4 py-2 text-sm font-medium text-[#111111] hover:bg-[#e6a600] transition-colors"
+                className="rounded-full bg-[#f5e650] px-4 py-2 text-sm font-medium text-[#111111] hover:bg-[#e3d33a] transition-colors"
                 disabled={submitting}
               >
                 {submitting ? "..." : t("home.subscribe")}

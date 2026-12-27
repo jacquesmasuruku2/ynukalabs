@@ -13,7 +13,7 @@ const DOTS = Array.from({ length: NUM_DOTS }, (_, i) => {
   const y = Number((CENTER + RADIUS * Math.sin(angle)).toFixed(2));
   const r = Number((1.2 + Math.pow(t, 1.6) * 7.2).toFixed(2));
   const opacity = Number((0.12 + Math.pow(t, 1.3) * 0.88).toFixed(2));
-  const fill = t > 0.88 ? "#e0f7ff" : t > 0.5 ? "#38bdf8" : "#0284c7";
+  const fill = t > 0.88 ? "#f5e650" : t > 0.5 ? "#7ea6f0" : "#1b4591";
   const isGlow = t > 0.58;
   return { x, y, r, opacity, fill, isGlow };
 });

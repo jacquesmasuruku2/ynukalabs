@@ -61,7 +61,7 @@ const LumaEvents = () => {
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-[#f4f6f9] dark:bg-night">
-      <header className="shrink-0 border-b border-[#0f2847]/12 bg-night-card text-ink">
+      <header className="shrink-0 border-b border-[#0f2a5a]/12 bg-night-card text-ink">
         <div className="mx-auto flex max-w-[1100px] flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="min-w-0">
             <Link
@@ -82,7 +82,7 @@ const LumaEvents = () => {
             href={lumaPageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#ffb800] px-4 py-2.5 text-sm font-bold text-[#0f2847] transition-opacity hover:opacity-90 sm:w-auto"
+            className="rounded-full inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#f5e650] px-4 py-2.5 text-sm font-bold text-[#0f2a5a] transition-opacity hover:opacity-90 sm:w-auto"
           >
             {t("events.lumaOpenExternal")}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -91,22 +91,22 @@ const LumaEvents = () => {
       </header>
 
       <main className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col px-3 py-4 sm:px-5 sm:py-5">
-        <div className="mb-3 flex flex-col items-center justify-center gap-2 border border-[#0f2847]/15 bg-white px-4 py-3 text-center sm:flex-row sm:gap-3 dark:border-slate-700 dark:bg-night-card">
-          <p className="text-sm font-semibold text-[#0f2847] dark:text-white">
+        <div className="mb-3 flex flex-col items-center justify-center gap-2 border border-[#0f2a5a]/15 bg-white px-4 py-3 text-center sm:flex-row sm:gap-3 dark:border-slate-700 dark:bg-night-card">
+          <p className="text-sm font-semibold text-[#0f2a5a] dark:text-white">
             {t("events.lumaEmptyHint")}
           </p>
           <a
             href={lumaPageUrl || LUMA_PUBLIC_PAGE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0f2847] underline decoration-[#ffb800] decoration-2 underline-offset-4 transition-opacity hover:opacity-80 dark:text-[#ffb800]"
+            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0f2a5a] underline decoration-gold decoration-2 underline-offset-4 transition-opacity hover:opacity-80 dark:text-gold"
           >
             {t("events.lumaOpenExternal")}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />
           </a>
         </div>
 
-        <div className="relative min-h-0 flex-1 overflow-hidden bg-white shadow-[0_1px_0_rgba(15,40,71,0.06)]">
+        <div className="relative min-h-0 flex-1 overflow-hidden bg-white shadow-[0_1px_0_rgba(15,42,90,0.06)]">
           {!iframeReady ? (
             <div
               className="absolute inset-0 z-10 flex items-center justify-center bg-white"
@@ -114,8 +114,8 @@ const LumaEvents = () => {
               aria-live="polite"
             >
               <div className="flex flex-col items-center gap-3">
-                <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#0f2847]/15 border-t-[#ffb800]" />
-                <p className="text-sm font-medium text-[#315795] dark:text-zinc-400">{t("events.lumaLoading")}</p>
+                <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#0f2a5a]/15 border-t-[#f5e650]" />
+                <p className="text-sm font-medium text-[#1b4591] dark:text-zinc-400">{t("events.lumaLoading")}</p>
               </div>
             </div>
           ) : null}

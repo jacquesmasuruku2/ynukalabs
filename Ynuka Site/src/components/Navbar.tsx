@@ -88,7 +88,7 @@ const NavDropdownPanel = ({
     <div
       ref={panelRef}
       className={cn(
-        "absolute top-full z-50 mt-2.5 w-max min-w-[15rem] overflow-hidden rounded-2xl border border-[#0f2847]/12 bg-white shadow-[0_18px_40px_-18px_rgba(15,40,71,0.45)]",
+        "absolute top-full z-50 mt-2.5 w-max min-w-[15rem] overflow-hidden rounded-2xl border border-[#0f2a5a]/12 bg-white shadow-[0_18px_40px_-18px_rgba(15,42,90,0.45)]",
         "dark:border-white/10 dark:bg-slate-950 dark:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.65)]",
         preferAlignEnd ? "right-0 left-auto origin-top-right" : "left-0 origin-top-left"
       )}
@@ -103,8 +103,8 @@ const NavDropdownPanel = ({
               className={cn(
                 "mx-1.5 flex items-center justify-between gap-3 border-l-[3px] px-3 py-2.5 font-nav text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors",
                 active
-                  ? "border-[#ffb800] bg-night-raised text-ink"
-                  : "border-transparent text-[#0f2847]/80 hover:border-[#ffb800]/50 hover:bg-night-card/[0.04] hover:text-[#0f2847] dark:text-slate-200 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                  ? "border-gold bg-night-raised text-ink"
+                  : "border-transparent text-[#0f2a5a]/80 hover:border-gold/50 hover:bg-night-card/[0.04] hover:text-[#0f2a5a] dark:text-slate-200 dark:hover:bg-white/[0.06] dark:hover:text-white"
               )}
             >
               <span>{t(`nav.${sub.key}`)}</span>
@@ -425,9 +425,9 @@ const Navbar = () => {
   /* Liens menu : Plus Jakarta Sans, poids lisible, chevron pour les groupes */
   const linkBase =
     "px-3.5 py-2 font-nav text-[0.9375rem] font-semibold tracking-[-0.015em] transition-all whitespace-nowrap lg:px-4 lg:py-2.5 lg:text-[1rem]";
-  const linkActive = "text-gold relative after:absolute after:bottom-1 after:left-4 after:right-4 after:h-0.5 after:rounded-full after:bg-[#ffb800]";
+  const linkActive = "text-gold relative after:absolute after:bottom-1 after:left-4 after:right-4 after:h-0.5 after:rounded-full after:bg-[#f5e650]";
   const linkIdle =
-    "text-[#1a2332] hover:text-[#0f2847] dark:text-neutral-100 dark:hover:text-[#ffb800] relative after:absolute after:bottom-1 after:left-4 after:right-4 after:h-0.5 after:rounded-full after:bg-transparent hover:after:bg-[#ffb800]/50 after:transition-colors";
+    "text-[#0f2a5a] hover:text-[#0f2a5a] dark:text-neutral-100 dark:hover:text-gold relative after:absolute after:bottom-1 after:left-4 after:right-4 after:h-0.5 after:rounded-full after:bg-transparent hover:after:bg-gold/50 after:transition-colors";
 
   const TopBarSocialIcons = () => (
     <div className="flex shrink-0 flex-nowrap items-center justify-end gap-2 sm:gap-2.5 md:gap-3">
@@ -439,7 +439,7 @@ const Navbar = () => {
           isActive("/goma-drep") && "bg-ink/20 ring-1 ring-white/30"
         )}
       >
-        <span className="hidden h-1.5 w-1.5 rounded-full shrink-0 bg-[#ffb800] sm:block" aria-hidden />
+        <span className="hidden h-1.5 w-1.5 rounded-full shrink-0 bg-[#f5e650] sm:block" aria-hidden />
         <span className="whitespace-nowrap text-[11px] font-extrabold uppercase tracking-[0.06em] sm:text-xs md:text-[0.8125rem]">
           {t("nav.gomaDrep")}
         </span>
@@ -450,7 +450,7 @@ const Navbar = () => {
           href={href}
           {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className={cn(
-            "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full ring-1 ring-black/10 transition-transform hover:scale-105 hover:ring-black/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffb800] dark:ring-white/15 dark:hover:ring-white/30 sm:h-8 sm:w-8",
+            "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full ring-1 ring-black/10 transition-transform hover:scale-105 hover:ring-black/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold dark:ring-white/15 dark:hover:ring-white/30 sm:h-8 sm:w-8",
             iconClassName
           )}
           aria-label={ariaLabel}
@@ -541,7 +541,7 @@ const Navbar = () => {
               <ThemeToggle />
               <Link
                 to="/contact"
-                className="hidden rounded-full bg-[#ffb800] px-3.5 py-2 text-xs font-bold text-[#0f2847] transition-colors hover:bg-[#ffd04a] sm:inline-flex sm:items-center"
+                className="hidden rounded-full bg-[#f5e650] px-3.5 py-2 text-xs font-bold text-[#0f2a5a] transition-colors hover:bg-[#fbf08a] sm:inline-flex sm:items-center"
               >
                 {t("nav.contact")}
               </Link>
@@ -561,7 +561,7 @@ const Navbar = () => {
 
       {/* Menu mobile */}
       {mobileOpen && (
-        <div className="absolute left-0 right-0 top-full z-40 max-h-[min(85vh,calc(100dvh-5rem))] overflow-y-auto border-b border-slate-200/90 bg-white px-4 pb-8 pt-4 shadow-[0_18px_40px_-12px_rgba(15,40,71,0.28)] dark:border-slate-600 dark:bg-slate-900 dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)] lg:hidden">
+        <div className="absolute left-0 right-0 top-full z-40 max-h-[min(85vh,calc(100dvh-5rem))] overflow-y-auto border-b border-slate-200/90 bg-white px-4 pb-8 pt-4 shadow-[0_18px_40px_-12px_rgba(15,42,90,0.28)] dark:border-slate-600 dark:bg-slate-900 dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)] lg:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {navGroups.map((item) =>
               isGroup(item) ? (
@@ -571,7 +571,7 @@ const Navbar = () => {
                     onClick={() => setMobileExpanded(mobileExpanded === item.label ? null : item.label)}
                     className={cn(
                       "flex w-full items-center justify-between rounded-xl px-4 py-4 font-nav text-base font-semibold tracking-[-0.015em]",
-                      isGroupActive(item) ? "bg-[#ffb800]/12 text-gold" : "text-[#1a2332] dark:text-neutral-100"
+                      isGroupActive(item) ? "bg-gold/12 text-gold" : "text-[#0f2a5a] dark:text-neutral-100"
                     )}
                     aria-expanded={mobileExpanded === item.label}
                   >
@@ -579,7 +579,7 @@ const Navbar = () => {
                     <MenuExpandHint open={mobileExpanded === item.label} />
                   </button>
                   {mobileExpanded === item.label && (
-                    <div className="ml-2 mt-1 flex flex-col gap-0.5 border-l-[3px] border-[#ffb800] bg-night-card/[0.03] py-1 dark:bg-white/[0.03]">
+                    <div className="ml-2 mt-1 flex flex-col gap-0.5 border-l-[3px] border-gold bg-night-card/[0.03] py-1 dark:bg-white/[0.03]">
                       {item.items.map((sub) => {
                         return (
                           <Link
@@ -590,7 +590,7 @@ const Navbar = () => {
                               "mx-1 flex items-center justify-between gap-2 px-3 py-2.5 font-nav text-[0.9375rem] font-semibold tracking-[-0.01em]",
                               isActive(sub.path)
                                 ? "bg-night-raised text-ink"
-                                : "text-[#0f2847]/80 dark:text-slate-200"
+                                : "text-[#0f2a5a]/80 dark:text-slate-200"
                             )}
                           >
                             <span>{t(`nav.${sub.key}`)}</span>
@@ -607,7 +607,7 @@ const Navbar = () => {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "rounded-xl px-4 py-4 font-nav text-base font-semibold tracking-[-0.015em]",
-                    isActive(item.path) ? "bg-[#ffb800]/12 text-gold" : "text-[#1a2332] dark:text-neutral-100"
+                    isActive(item.path) ? "bg-gold/12 text-gold" : "text-[#0f2a5a] dark:text-neutral-100"
                   )}
                 >
                   {t(`nav.${item.key}`)}

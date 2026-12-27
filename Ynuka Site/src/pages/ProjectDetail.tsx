@@ -84,7 +84,7 @@ const ProjectDetail = () => {
         <p className="text-lg text-muted-foreground">{t("projects.notFound")}</p>
         <Link
           to="/projects"
-          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#0f2847] underline-offset-2 hover:underline dark:text-[#ffb800]"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#0f2a5a] underline-offset-2 hover:underline dark:text-gold"
         >
           <ArrowLeft className="h-4 w-4" />
           {t("projects.backToList")}
@@ -111,7 +111,7 @@ const ProjectDetail = () => {
           </Link>
 
           {project.category ? (
-            <span className="mb-4 inline-flex rounded-none bg-[#ffb800] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0f2847]">
+            <span className="mb-4 inline-flex rounded-none bg-[#f5e650] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0f2a5a]">
               {project.category}
             </span>
           ) : null}
@@ -124,7 +124,7 @@ const ProjectDetail = () => {
 
       <section className={`${PAGE_SHELL} py-10 md:py-14`}>
         <article className="mx-auto max-w-3xl">
-          <div className="mb-8 overflow-hidden rounded-card border border-[#0f2847]/12 bg-night-raised/40 dark:border-white/10">
+          <div className="mb-8 overflow-hidden rounded-card border border-[#0f2a5a]/12 bg-night-raised/40 dark:border-white/10">
             <div className="relative flex min-h-[12rem] items-center justify-center bg-night-raised/40 sm:min-h-[16rem]">
               <img
                 src={project.featured_image || FALLBACK_IMAGE}
@@ -159,7 +159,7 @@ const ProjectDetail = () => {
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full inline-flex items-center gap-2 bg-[#ffb800] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#0f2847] transition hover:bg-[#e6a600]"
+                  className="rounded-full inline-flex items-center gap-2 bg-[#f5e650] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#0f2a5a] transition hover:bg-[#e3d33a]"
                 >
                   {t("projects.openLive")}
                   <ExternalLink className="h-4 w-4" aria-hidden />
@@ -170,7 +170,7 @@ const ProjectDetail = () => {
                   href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full inline-flex items-center gap-2 border border-[#0f2847]/20 bg-night-card px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-ink transition hover:border-[#ffb800] dark:border-white/20"
+                  className="rounded-full inline-flex items-center gap-2 border border-[#0f2a5a]/20 bg-night-card px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-ink transition hover:border-gold dark:border-white/20"
                 >
                   <GithubLogo weight="fill" className="h-4 w-4" aria-hidden />
                   {t("projects.viewGithub")}

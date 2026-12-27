@@ -24,7 +24,7 @@ const fadeUp = {
 const CARD_ICONS = [Network, Copy, ShieldCheck] as const;
 
 const ICON_TONES = [
-  { wrap: "text-[#7dd3fc]", glow: "bg-[#38bdf8]/15" },
+  { wrap: "text-[#a9c4f7]", glow: "bg-[#7ea6f0]/15" },
   { wrap: "text-[#818cf8]", glow: "bg-[#6366f1]/15" },
   { wrap: "text-[#a78bfa]", glow: "bg-[#8b5cf6]/15" },
 ] as const;
@@ -140,7 +140,7 @@ function ValidatorCard({
             href={validator.explorerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-bold text-ink/85 underline decoration-white/25 decoration-2 underline-offset-4 transition-colors hover:text-ink hover:decoration-[#ffb800]"
+            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-bold text-ink/85 underline decoration-white/25 decoration-2 underline-offset-4 transition-colors hover:text-ink hover:decoration-gold"
           >
             {t("validators.viewOnExplorer")}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -246,7 +246,7 @@ export const EcosystemValidatorsSection = ({
         >
           <div className="max-w-xl">
             <p className="flex items-center gap-2 text-sm font-bold text-ink">
-              <MessageCircle className="h-4 w-4 text-[#12B1A6]" aria-hidden />
+              <MessageCircle className="h-4 w-4 text-[#1b4591]" aria-hidden />
               {t("validators.learnMoreTitle")}
             </p>
             <p className="mt-1.5 text-pretty text-sm font-medium leading-relaxed text-ink/60">
@@ -255,7 +255,7 @@ export const EcosystemValidatorsSection = ({
           </div>
           <Link
             to={contactHref}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/15 bg-ink/[0.04] px-4 py-2.5 text-sm font-bold text-ink transition-[border-color,background-color,transform] duration-200 hover:border-[#ffb800]/70 hover:bg-[#ffb800]/10 active:scale-[0.96]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/15 bg-ink/[0.04] px-4 py-2.5 text-sm font-bold text-ink transition-[border-color,background-color,transform] duration-200 hover:border-gold/70 hover:bg-gold/10 active:scale-[0.96]"
           >
             {t("validators.learnMoreCta")}
             <ArrowUpRight className="h-4 w-4" aria-hidden />

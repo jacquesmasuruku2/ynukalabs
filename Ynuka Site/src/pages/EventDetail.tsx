@@ -25,10 +25,10 @@ import { authService, type AuthUser } from "@/lib/auth";
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-[#315795] dark:text-slate-400">
+      <p className="text-xs font-medium uppercase tracking-wide text-[#1b4591] dark:text-slate-400">
         {label}
       </p>
-      <p className="mt-1 text-sm font-semibold text-[#0f2847] dark:text-white">{value}</p>
+      <p className="mt-1 text-sm font-semibold text-[#0f2a5a] dark:text-white">{value}</p>
     </div>
   );
 }
@@ -128,7 +128,7 @@ const EventDetail = () => {
   if (loadError) {
     return (
       <div className="mx-auto max-w-lg px-4 py-32 text-center">
-        <p className="font-medium text-[#0f2847] dark:text-white">{t("events.loadError")}</p>
+        <p className="font-medium text-[#0f2a5a] dark:text-white">{t("events.loadError")}</p>
         <Button variant="outline-glow" className="mt-6" asChild>
           <Link to="/events">{t("events.backToEvents")}</Link>
         </Button>
@@ -198,7 +198,7 @@ const EventDetail = () => {
   return (
     <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
       <PageMeta title={title} description={desc} image={event.imageUrl} />
-      <header className="border-b border-[#0f2847]/15 bg-night-card text-ink">
+      <header className="border-b border-[#0f2a5a]/15 bg-night-card text-ink">
         <div className="mx-auto max-w-3xl px-4 py-5 sm:px-6 md:py-6">
           <Link
             to="/events#agenda"
@@ -211,7 +211,7 @@ const EventDetail = () => {
           </p>
           <div className="mt-3 mb-3 flex flex-wrap items-center gap-2">
             {event.type ? (
-              <span className="bg-[#ffb800] px-2.5 py-1 text-xs font-semibold text-[#0f2847]">
+              <span className="bg-[#f5e650] px-2.5 py-1 text-xs font-semibold text-[#0f2a5a]">
                 {event.type}
               </span>
             ) : null}
@@ -293,17 +293,17 @@ const EventDetail = () => {
           {desc ? (
             <RichTextDisplay
               content={desc}
-              className="mb-10 text-base leading-relaxed text-[#1e3a5f] dark:text-slate-200"
+              className="mb-10 text-base leading-relaxed text-[#243f73] dark:text-slate-200"
             />
           ) : (
-            <div className="mb-10 text-base leading-relaxed text-[#1e3a5f] dark:text-slate-200">
+            <div className="mb-10 text-base leading-relaxed text-[#243f73] dark:text-slate-200">
               {t("events.noDescription")}
             </div>
           )}
 
           {eventIsPast ? (
             <div className="space-y-4 border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-night-card">
-              <p className="text-sm font-semibold text-[#0f2847] dark:text-white">
+              <p className="text-sm font-semibold text-[#0f2a5a] dark:text-white">
                 {t("events.registrationClosed")}
               </p>
               {event.recapUrl ? (
@@ -330,12 +330,12 @@ const EventDetail = () => {
             upcomingRegister
           )}
 
-          <aside className="mt-10 overflow-hidden rounded-card border-2 border-[#ffb800] bg-night-card text-ink">
+          <aside className="mt-10 overflow-hidden rounded-card border-2 border-gold bg-night-card text-ink">
             <div className="flex flex-col items-center gap-3 px-5 py-5 text-center sm:flex-row sm:justify-between sm:text-left sm:px-6">
               <p className="text-sm font-extrabold sm:text-base">{t("events.supportThisEvent")}</p>
               <Link
                 to={`/soutenir?destination=specific_event&eventId=${encodeURIComponent(event.id)}`}
-                className="inline-flex shrink-0 items-center justify-center bg-[#ffb800] px-5 py-2.5 text-sm font-extrabold text-[#0f2847] transition-colors hover:bg-[#e6a600]"
+                className="inline-flex shrink-0 items-center justify-center bg-[#f5e650] px-5 py-2.5 text-sm font-extrabold text-[#0f2a5a] transition-colors hover:bg-[#e3d33a]"
               >
                 {t("events.supportBannerCta")}
               </Link>
@@ -375,7 +375,7 @@ const EventDetail = () => {
                 </div>
               )}
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[#0f2847]">{user.name}</p>
+                <p className="truncate text-sm font-semibold text-[#0f2a5a]">{user.name}</p>
                 <p className="truncate text-xs text-slate-500">{user.email}</p>
               </div>
             </div>

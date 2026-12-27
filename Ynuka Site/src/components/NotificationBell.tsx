@@ -160,13 +160,13 @@ export default function NotificationBell() {
       <button
         type="button"
         onClick={() => void onToggle()}
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#0f2847] transition hover:bg-black/[0.05] dark:text-white dark:hover:bg-white/10"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#0f2a5a] transition hover:bg-black/[0.05] dark:text-white dark:hover:bg-white/10"
         aria-label={t("notifications.title")}
         title={t("notifications.title")}
       >
         <Bell className="h-5 w-5" />
         {unread > 0 ? (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ffb800] px-1 text-[10px] font-bold text-[#0f2847]">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#f5e650] px-1 text-[10px] font-bold text-[#0f2a5a]">
             {unread > 9 ? "9+" : unread}
           </span>
         ) : null}
@@ -175,12 +175,12 @@ export default function NotificationBell() {
       {open ? (
         <div className="absolute right-0 z-[60] mt-2 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-md border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-night-card">
           <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2.5 dark:border-slate-700">
-            <p className="text-sm font-semibold text-[#0f2847] dark:text-white">{t("notifications.title")}</p>
+            <p className="text-sm font-semibold text-[#0f2a5a] dark:text-white">{t("notifications.title")}</p>
             {unread > 0 ? (
               <button
                 type="button"
                 onClick={() => void markAll()}
-                className="text-xs font-medium text-[#315795] hover:text-gold dark:text-slate-300"
+                className="text-xs font-medium text-[#1b4591] hover:text-gold dark:text-slate-300"
               >
                 {t("notifications.markAll")}
               </button>
@@ -197,10 +197,10 @@ export default function NotificationBell() {
                     onClick={() => void openItem(n)}
                     className={cn(
                       "w-full px-3 py-2.5 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60",
-                      !n.read && "bg-[#ffb800]/10"
+                      !n.read && "bg-gold/10"
                     )}
                   >
-                    <p className="text-sm font-medium text-[#0f2847] dark:text-white">{n.title}</p>
+                    <p className="text-sm font-medium text-[#0f2a5a] dark:text-white">{n.title}</p>
                     <p className="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{n.body}</p>
                     <p className="mt-1 text-[10px] text-ink/60">
                       {new Date(n.createdAt).toLocaleString(i18n.language.startsWith("fr") ? "fr-FR" : "en-US", {
@@ -219,7 +219,7 @@ export default function NotificationBell() {
             <Link
               to="/events"
               onClick={() => setOpen(false)}
-              className="text-xs font-medium text-[#315795] hover:text-gold dark:text-slate-300"
+              className="text-xs font-medium text-[#1b4591] hover:text-gold dark:text-slate-300"
             >
               {t("notifications.events")}
             </Link>

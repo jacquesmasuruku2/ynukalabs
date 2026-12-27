@@ -409,10 +409,10 @@ const DonatePanel = ({
       ) : null}
 
       <div className="mb-5">
-        <p className="mb-2 text-center text-sm font-bold text-[#0f2847] dark:text-white">
+        <p className="mb-2 text-center text-sm font-bold text-[#0f2a5a] dark:text-white">
           {t("support.visibilityTitle")}
         </p>
-        <p className="mb-3 text-center text-xs font-medium text-[#0f2847]/70 dark:text-slate-300">
+        <p className="mb-3 text-center text-xs font-medium text-[#0f2a5a]/70 dark:text-slate-300">
           {t("support.visibilityHint")}
         </p>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -425,8 +425,8 @@ const DonatePanel = ({
             className={cn(
               "border px-3 py-3 text-sm font-bold transition-colors",
               donorVisibility === "anonymous"
-                ? "border-[#ffb800] bg-[#ffb800] text-[#0f2847]"
-                : "border-slate-200 bg-[#f7f8fa] text-[#0f2847] hover:border-[#ffb800] dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                ? "border-gold bg-[#f5e650] text-[#0f2a5a]"
+                : "border-slate-200 bg-[#f7f8fa] text-[#0f2a5a] hover:border-gold dark:border-slate-600 dark:bg-slate-900 dark:text-white"
             )}
           >
             {t("support.visibilityAnonymous")}
@@ -440,8 +440,8 @@ const DonatePanel = ({
             className={cn(
               "border px-3 py-3 text-sm font-bold transition-colors",
               donorVisibility === "public"
-                ? "border-[#ffb800] bg-[#ffb800] text-[#0f2847]"
-                : "border-slate-200 bg-[#f7f8fa] text-[#0f2847] hover:border-[#ffb800] dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                ? "border-gold bg-[#f5e650] text-[#0f2a5a]"
+                : "border-slate-200 bg-[#f7f8fa] text-[#0f2a5a] hover:border-gold dark:border-slate-600 dark:bg-slate-900 dark:text-white"
             )}
           >
             {t("support.visibilityPublic")}
@@ -483,14 +483,14 @@ const DonatePanel = ({
               required
             />
           </div>
-          <p className="sm:col-span-2 text-xs font-medium text-[#0f2847]/75 dark:text-slate-300">
+          <p className="sm:col-span-2 text-xs font-medium text-[#0f2a5a]/75 dark:text-slate-300">
             {t("support.visibilityPublicHint")}
           </p>
         </div>
       ) : null}
 
       {!donorVisibility ? (
-        <p className="text-center text-sm font-semibold text-[#0f2847] dark:text-slate-200">
+        <p className="text-center text-sm font-semibold text-[#0f2a5a] dark:text-slate-200">
           {t("support.visibilityRequired")}
         </p>
       ) : (
@@ -502,8 +502,8 @@ const DonatePanel = ({
           className={cn(
             "flex items-center gap-3 border px-4 py-4 text-left transition-colors",
             donateMethod === "mobile"
-              ? "border-[#ffb800] bg-[#ffb800] text-[#0f2847]"
-              : "border-slate-200 bg-[#f7f8fa] text-[#0f2847] hover:border-[#ffb800]/70 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+              ? "border-gold bg-[#f5e650] text-[#0f2a5a]"
+              : "border-slate-200 bg-[#f7f8fa] text-[#0f2a5a] hover:border-gold/70 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
           )}
         >
           <Smartphone className="h-5 w-5 shrink-0" aria-hidden />
@@ -515,8 +515,8 @@ const DonatePanel = ({
           className={cn(
             "flex items-center gap-3 border px-4 py-4 text-left transition-colors",
             donateMethod === "crypto"
-              ? "border-[#ffb800] bg-[#ffb800] text-[#0f2847]"
-              : "border-slate-200 bg-[#f7f8fa] text-[#0f2847] hover:border-[#ffb800]/70 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+              ? "border-gold bg-[#f5e650] text-[#0f2a5a]"
+              : "border-slate-200 bg-[#f7f8fa] text-[#0f2a5a] hover:border-gold/70 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
           )}
         >
           <Wallet className="h-5 w-5 shrink-0" aria-hidden />

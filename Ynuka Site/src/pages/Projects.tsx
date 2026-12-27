@@ -88,7 +88,7 @@ function ProjectCard({
             img.className = "absolute inset-0 m-auto h-10 w-10 object-contain opacity-50";
           }}
         />
-        <span className="absolute bottom-3 left-3 inline-flex rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#0f2847] shadow-sm">
+        <span className="absolute bottom-3 left-3 inline-flex rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#0f2a5a] shadow-sm">
           {categoryLabel}
         </span>
       </Link>
@@ -341,8 +341,8 @@ const Projects = () => {
                       className={cn(
                         "group inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-md cursor-pointer whitespace-nowrap",
                         active
-                          ? "bg-[#ffb800] text-[#0f2847] shadow-[0_0_18px_rgba(255,184,0,0.5)] scale-105"
-                          : "border border-ink/20 bg-night-card/85 text-ink backdrop-blur-md hover:border-[#ffb800]/80 hover:bg-[#ffb800] hover:text-[#0f2847] hover:scale-105"
+                          ? "bg-[#f5e650] text-[#0f2a5a] shadow-[0_0_18px_rgba(245,230,80,0.5)] scale-105"
+                          : "border border-ink/20 bg-night-card/85 text-ink backdrop-blur-md hover:border-gold/80 hover:bg-[#f5e650] hover:text-[#0f2a5a] hover:scale-105"
                       )}
                     >
                       <span
@@ -350,7 +350,7 @@ const Projects = () => {
                           "h-2 w-2 rounded-full transition-colors shrink-0",
                           active
                             ? "bg-night-card"
-                            : "bg-[#ffb800] group-hover:bg-night-card"
+                            : "bg-[#f5e650] group-hover:bg-night-card"
                         )}
                         aria-hidden="true"
                       />
@@ -369,7 +369,7 @@ const Projects = () => {
           <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_14rem]">
             <div>
               <div className="mb-8 rounded-2xl border border-ink/15 bg-white/45 p-4 text-left shadow-[0_12px_32px_rgba(6,26,75,0.07)] backdrop-blur-xl sm:p-5 dark:border-white/15 dark:bg-white/5">
-                <div className="flex flex-col gap-3 border-b border-[#0f2847]/10 pb-4 sm:flex-row sm:items-center">
+                <div className="flex flex-col gap-3 border-b border-[#0f2a5a]/10 pb-4 sm:flex-row sm:items-center">
                   <div className="relative flex-1">
                     <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <input
@@ -378,21 +378,21 @@ const Projects = () => {
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={t("projects.searchPlaceholder")}
                       aria-label={t("projects.searchPlaceholder")}
-                      className="w-full rounded-xl border border-[#0f2847]/15 bg-white py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#ffb800]/20 dark:border-white/15 dark:bg-white/5"
+                      className="w-full rounded-xl border border-[#0f2a5a]/15 bg-white py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/20 dark:border-white/15 dark:bg-white/5"
                     />
                   </div>
-                  <div className="inline-flex self-end rounded-xl border border-ink/15 bg-ink/5 p-1 text-xs font-semibold text-[#0f2847] shadow-sm sm:self-auto dark:border-white/15 dark:bg-white/5 dark:text-white">
+                  <div className="inline-flex self-end rounded-xl border border-ink/15 bg-ink/5 p-1 text-xs font-semibold text-[#0f2a5a] shadow-sm sm:self-auto dark:border-white/15 dark:bg-white/5 dark:text-white">
                     <span className="rounded-lg bg-ink/10 px-3 py-1.5 text-gold">▦ {t("projects.grid")}</span>
                     <span className="px-3 py-1.5 text-ink/60">☰ {t("projects.list")}</span>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <span className="mr-1 text-xs font-semibold text-ink/60">{t("projects.filters")}</span>
-                  <button type="button" onClick={() => selectCategory(ALL_CATEGORY)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === ALL_CATEGORY ? "border-[#ffb800] text-gold" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
+                  <button type="button" onClick={() => selectCategory(ALL_CATEGORY)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === ALL_CATEGORY ? "border-gold text-gold" : "border-[#0f2a5a]/15 text-[#0f2a5a] hover:border-gold/50 dark:border-white/15 dark:text-white"}`}>
                     {t("projects.all")}
                   </button>
                   {categories.map((category) => (
-                    <button key={category} type="button" onClick={() => selectCategory(category)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === category ? "border-[#ffb800] text-gold" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
+                    <button key={category} type="button" onClick={() => selectCategory(category)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === category ? "border-gold text-gold" : "border-[#0f2a5a]/15 text-[#0f2a5a] hover:border-gold/50 dark:border-white/15 dark:text-white"}`}>
                       {category}
                     </button>
                   ))}
@@ -439,17 +439,17 @@ const Projects = () => {
             </div>
 
             <aside className="space-y-4 xl:sticky xl:top-24">
-              <div className="rounded-2xl border border-[#ffb800]/45 p-5 text-ink">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffb800] text-base text-[#0f2847]">ϟ</span>
+              <div className="rounded-2xl border border-gold/45 p-5 text-ink">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5e650] text-base text-[#0f2a5a]">ϟ</span>
                 <h2 className="mt-3 font-display !text-lg font-bold">{t("projects.ctaTitle")}</h2>
                 <p className="mt-2 text-xs leading-relaxed text-ink/60">{t("projects.ctaText")}</p>
-                <Link to="/about#services" className="mt-5 block rounded-full bg-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">{t("projects.ctaServices")}</Link>
+                <Link to="/about#services" className="mt-5 block rounded-full bg-[#f5e650] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">{t("projects.ctaServices")}</Link>
               </div>
-              <div className="rounded-2xl border border-[#ffb800]/20 p-5 text-ink">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#ffb800]/20 text-sm text-gold">♧</span>
+              <div className="rounded-2xl border border-gold/20 p-5 text-ink">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gold/20 text-sm text-gold">♧</span>
                 <h2 className="mt-3 font-display !text-lg font-bold">{t("projects.ctaExperts")}</h2>
                 <p className="mt-2 text-xs leading-relaxed text-ink/60">{t("projects.ctaExpertsText")}</p>
-                <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-gold">{t("projects.ctaBook")}</Link>
+                <Link to="/contact" className="mt-5 block rounded-xl border border-gold px-3 py-3 text-center text-xs font-bold text-gold">{t("projects.ctaBook")}</Link>
               </div>
             </aside>
           </div>

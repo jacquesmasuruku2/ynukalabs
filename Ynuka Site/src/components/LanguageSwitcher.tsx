@@ -26,7 +26,7 @@ const LanguageSwitcher = () => {
   return (
     <button
       onClick={toggle}
-      className="typo-label inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-white px-3 py-1.5 text-foreground transition-colors hover:border-[#ffb800]/50 hover:text-primary dark:border-white/20 dark:bg-transparent"
+      className="typo-label inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-white px-3 py-1.5 text-foreground transition-colors hover:border-gold/50 hover:text-primary dark:border-white/20 dark:bg-transparent"
     >
       <GlobeSimple className="h-3.5 w-3.5" weight="bold" aria-hidden="true" />
       {currentLang.startsWith("en") ? "FR" : "EN"}

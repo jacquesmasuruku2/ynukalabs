@@ -83,14 +83,14 @@ export default {
         },
         /** Texte, bordures et voiles : blanc en sombre, presque noir en clair. */
         ink: "rgb(var(--ink) / <alpha-value>)",
-        /** Or lisible en texte dans les deux thèmes. */
+        /** Accent du logo : jaune en sombre, bleu en clair (lisible dans les deux thèmes). */
         gold: "rgb(var(--gold) / <alpha-value>)",
-        /** Gris sombres neutres (remplacent les bleutés de Tailwind). */
+        /** Gris sombres teintés du bleu du logo. */
         slate: {
-          600: "rgb(63 61 74 / <alpha-value>)",
-          700: "rgb(42 40 51 / <alpha-value>)",
-          800: "rgb(27 25 38 / <alpha-value>)",
-          900: "rgb(10 9 16 / <alpha-value>)",
+          600: "rgb(62 74 100 / <alpha-value>)",
+          700: "rgb(35 50 84 / <alpha-value>)",
+          800: "rgb(20 38 77 / <alpha-value>)",
+          900: "rgb(9 18 38 / <alpha-value>)",
           950: "rgb(0 0 0 / <alpha-value>)",
         },
         sidebar: {

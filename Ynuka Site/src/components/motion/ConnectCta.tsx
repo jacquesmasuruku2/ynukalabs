@@ -32,7 +32,7 @@ export function ConnectCta({ caption, label, to }: { caption: string; label: str
         <Link to={to} className="yn-connect">
           <span className="yn-connect-face font-display">{label}</span>
         </Link>
-        <svg {...doodle} viewBox="0 0 200 90" className="absolute -bottom-20 -right-2 h-16 w-36 text-[#00e7df] md:-right-24 md:h-20 md:w-44">
+        <svg {...doodle} viewBox="0 0 200 90" className="absolute -bottom-20 -right-2 h-16 w-36 text-[#7ea6f0] md:-right-24 md:h-20 md:w-44">
           <motion.path d="M6 30 C34 74 58 74 70 38 C80 6 108 12 100 44 C92 74 66 60 92 40 C122 16 158 30 190 72" {...draw(0.8)} />
         </svg>
       </div>

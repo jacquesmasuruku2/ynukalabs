@@ -72,7 +72,7 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
             {[0, 1, 2].map((i) => (
               <div
                 key={i}
-                className="animate-pulse overflow-hidden rounded-card border border-[#0f2847]/10 dark:border-white/10"
+                className="animate-pulse overflow-hidden rounded-card border border-[#0f2a5a]/10 dark:border-white/10"
               >
                 <div className="aspect-[16/9] bg-muted" />
                 <div className="h-32 bg-muted/40" />
@@ -100,7 +100,7 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.3) }}
-                  className="group flex h-full flex-col overflow-hidden rounded-card border border-[#0f2847]/12 bg-white transition-colors duration-300 hover:border-[#ffb800]/70 dark:border-white/10 dark:bg-night-raised"
+                  className="group flex h-full flex-col overflow-hidden rounded-card border border-[#0f2a5a]/12 bg-white transition-colors duration-300 hover:border-gold/70 dark:border-white/10 dark:bg-night-raised"
                 >
                   <Link to={`/blog/${post.id}`} className="relative block aspect-[16/9] overflow-hidden bg-night-raised">
                     {post.cover_url ? (
@@ -117,14 +117,14 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
                     )}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/55 via-transparent to-transparent opacity-80" />
                     {post.category ? (
-                      <span className="absolute left-0 top-3 bg-[#ffb800] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#0f2847]">
+                      <span className="absolute left-0 top-3 bg-[#f5e650] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#0f2a5a]">
                         {post.category}
                       </span>
                     ) : null}
                   </Link>
 
                   <div className="flex flex-1 flex-col px-3.5 py-3.5">
-                    <h3 className="font-display text-[0.98rem] font-bold leading-snug tracking-tight text-[#0f2847] dark:text-white md:text-base">
+                    <h3 className="font-display text-[0.98rem] font-bold leading-snug tracking-tight text-[#0f2a5a] dark:text-white md:text-base">
                       <Link to={`/blog/${post.id}`} className="transition-colors hover:text-gold">
                         {title}
                       </Link>
@@ -138,14 +138,14 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
                       <div className="flex-1" />
                     )}
 
-                    <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#0f2847]/08 pt-3 dark:border-white/10">
+                    <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#0f2a5a]/08 pt-3 dark:border-white/10">
                       <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-white/45">
                         <Calendar className="h-3 w-3" aria-hidden />
                         {new Date(post.created_at).toLocaleDateString(i18n.language)}
                       </span>
                       <Link
                         to={`/blog/${post.id}`}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#0f2847] transition-colors hover:text-gold dark:text-[#ffb800]"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#0f2a5a] transition-colors hover:text-gold dark:text-gold"
                       >
                         {t("blog.readMore")}
                         <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden />

@@ -36,6 +36,6 @@ export const socialLinks: SocialLinkItem[] = [
     href: "https://luma.com/goma",
     ariaLabel: "Luma",
     Icon: CalendarDays,
-    iconClassName: "bg-[#ffb800] text-[#0f2847]",
+    iconClassName: "bg-[#f5e650] text-[#0f2a5a]",
   },
 ];

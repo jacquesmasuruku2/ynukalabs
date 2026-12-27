@@ -151,7 +151,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                   className={cn(
                     "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer",
                     active
-                      ? "bg-white text-[#0f2847] shadow-md scale-105"
+                      ? "bg-white text-[#0f2a5a] shadow-md scale-105"
                       : "border border-ink/15 bg-ink/5 text-ink/80 hover:border-ink/30 hover:bg-ink/10 hover:text-ink"
                   )}
                 >
@@ -214,8 +214,8 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                             className={cn(
                               "absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full shadow-md backdrop-blur-sm transition-all duration-200",
                               isBookmarked
-                                ? "bg-[#ffb800] text-[#0f2847] scale-110"
-                                : "bg-black/40 text-white/80 hover:bg-white hover:text-[#0f2847] border border-white/10"
+                                ? "bg-[#f5e650] text-[#0f2a5a] scale-110"
+                                : "bg-black/40 text-white/80 hover:bg-white hover:text-[#0f2a5a] border border-white/10"
                             )}
                           >
                             <Bookmark
@@ -316,13 +316,13 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder={t("footer.newsletterEmailPlaceholder")}
-                  className="w-full rounded-full border border-ink/15 bg-ink/10 px-4 py-2.5 text-xs text-ink placeholder:text-ink/40 focus:border-[#ffb800] focus:outline-none focus:ring-1 focus:ring-[#ffb800] pr-10"
+                  className="w-full rounded-full border border-ink/15 bg-ink/10 px-4 py-2.5 text-xs text-ink placeholder:text-ink/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold pr-10"
                 />
                 <button
                   type="submit"
                   disabled={newsletterStatus === "sending"}
                   aria-label={t("events.newsletterSubmit")}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#091b36] hover:bg-[#ffb800] transition-all hover:scale-105"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#091b36] hover:bg-[#f5e650] transition-all hover:scale-105"
                 >
                   {newsletterStatus === "done" ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Send className="h-3 w-3" />}
                 </button>

@@ -36,7 +36,7 @@ const FALLBACK_PARTNERS: MarqueeLogo[] = [
 ];
 
 const PILL_STYLES: Omit<Pill, "label">[] = [
-  { icon: Blocks, bg: "#ffb800", fg: "#0f2847" },
+  { icon: Blocks, bg: "#f5e650", fg: "#0f2a5a" },
   { icon: Globe2, bg: "#c9d6ff", fg: "#23307a" },
   { icon: GraduationCap, bg: "#a7f3e4", fg: "#0b5a50" },
   { icon: Rocket, bg: "#ffd3c2", fg: "#8a2f10" },
@@ -44,7 +44,7 @@ const PILL_STYLES: Omit<Pill, "label">[] = [
   { icon: Database, bg: "#bfe6ff", fg: "#0b4a75" },
   { icon: Palette, bg: "#ffd0e0", fg: "#8c1c48" },
   { icon: Code2, bg: "#d8f5a2", fg: "#3d5a06" },
-  { icon: Lightbulb, bg: "#ffe9a8", fg: "#6b4a00" },
+  { icon: Lightbulb, bg: "#f8ee9a", fg: "#6b4a00" },
 ];
 
 
@@ -322,7 +322,7 @@ const Index = () => {
                 variant="primary"
                 size="lg"
                 href="/about"
-                className="!bg-[#ffb800] !text-[#0a1128] font-bold px-6 py-2.5 text-sm md:text-base"
+                className="!bg-[#f5e650] !text-[#0f2a5a] font-bold px-6 py-2.5 text-sm md:text-base"
               >
                 {t("home.heroCta")}
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -345,7 +345,7 @@ const Index = () => {
             <a
               href="#a-propos"
               aria-label={t("home.scrollHint")}
-              className="yn-nudge mt-10 flex h-10 w-10 items-center justify-center rounded-full text-ink/60 transition-colors hover:border-[#ffb800] hover:text-gold"
+              className="yn-nudge mt-10 flex h-10 w-10 items-center justify-center rounded-full text-ink/60 transition-colors hover:border-gold hover:text-gold"
             >
               <ArrowDown className="h-5 w-5" />
             </a>
@@ -412,7 +412,7 @@ const Index = () => {
                   variant="primary"
                   size="lg"
                   href="/about"
-                  className="!bg-[#ffb800] !text-[#0a1128] font-bold shadow-[0_0_20px_-5px_rgba(255,184,0,0.4)] hover:!bg-[#ffb800]/90 transition-all rounded-full px-8 py-3 h-auto"
+                  className="!bg-[#f5e650] !text-[#0f2a5a] font-bold shadow-[0_0_20px_-5px_rgba(245,230,80,0.4)] hover:!bg-[#f5e650]/90 transition-all rounded-full px-8 py-3 h-auto"
                 >
                   {t("home.learnMore")}
                 </ModernButton>
@@ -512,7 +512,7 @@ const Index = () => {
                   <div className="mt-6 pt-2">
                     <Link
                       to={`/projects/${project.slug}`}
-                      className="w-full py-2.5 rounded-xl bg-ink/5 hover:bg-ink/10 border border-ink/10 text-ink text-[0.8rem] font-bold transition-all flex items-center justify-center gap-2 group-hover:bg-[#ffb800] group-hover:text-[#0f2847] group-hover:border-[#ffb800]"
+                      className="w-full py-2.5 rounded-xl bg-ink/5 hover:bg-ink/10 border border-ink/10 text-ink text-[0.8rem] font-bold transition-all flex items-center justify-center gap-2 group-hover:bg-[#f5e650] group-hover:text-[#0f2a5a] group-hover:border-gold"
                     >
                       {t("home.showcaseOpen")} <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -528,7 +528,7 @@ const Index = () => {
             <ModernButton
               variant="primary"
               href="/projects"
-              className="rounded-full bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
+              className="rounded-full bg-[#f5e650] px-7 py-3 font-bold text-[#0f2a5a] hover:bg-[#e3d33a]"
             >
               {t("home.showcaseAll")}
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -551,10 +551,10 @@ const Index = () => {
             viewport={{ once: true }}
           >
             <div className="mb-8 text-left md:mb-10">
-              <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl lg:text-[2.75rem]">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f2a5a] dark:text-white md:text-4xl lg:text-[2.75rem]">
                 {t("home.upcomingTitle")}
               </h2>
-              <p className="mt-3 max-w-3xl text-justify text-base font-semibold leading-relaxed text-[#1e3a5f] dark:text-zinc-400 md:text-lg">
+              <p className="mt-3 max-w-3xl text-justify text-base font-semibold leading-relaxed text-[#243f73] dark:text-zinc-400 md:text-lg">
                 {t("home.upcomingSubtitle")}
               </p>
             </div>
@@ -565,7 +565,7 @@ const Index = () => {
               <ModernButton
                 variant="primary"
                 href="/blockchains#events"
-                className="rounded-full bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
+                className="rounded-full bg-[#f5e650] px-7 py-3 font-bold text-[#0f2a5a] hover:bg-[#e3d33a]"
               >
                 {t("home.viewAllEvents")}
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -590,11 +590,11 @@ const Index = () => {
           <div className="mb-10 border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
               <span className="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">{t("home.blogEyebrow")}</span>
-              <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold uppercase tracking-tight text-[#0f2847] dark:text-white leading-[1.1]">
+              <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold uppercase tracking-tight text-[#0f2a5a] dark:text-white leading-[1.1]">
                 {t("home.blogTitle")} <br /><span className="yn-gradient-text">{t("home.blogTitleHighlight")}</span>
               </h2>
             </div>
-            <ModernButton href="/blog" variant="outline" className="hidden md:flex rounded-full px-6 py-2 border-slate-300 dark:border-white/20 text-[#0f2847] dark:text-white font-semibold">
+            <ModernButton href="/blog" variant="outline" className="hidden md:flex rounded-full px-6 py-2 border-slate-300 dark:border-white/20 text-[#0f2a5a] dark:text-white font-semibold">
               {t("home.blogAll")} <ArrowUpRight className="ml-2 h-4 w-4" />
             </ModernButton>
           </div>
@@ -654,20 +654,20 @@ const Index = () => {
                           className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                         />
                         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-                          <span className="rounded-full bg-[#ffb800] px-3 py-1 text-[0.7rem] font-bold text-[#0f2847]">
+                          <span className="rounded-full bg-[#f5e650] px-3 py-1 text-[0.7rem] font-bold text-[#0f2a5a]">
                             {t("home.blogFeatured")}
                           </span>
                           {getTags(featuredBlogPost).map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-full bg-white/90 px-3 py-1 text-[0.7rem] font-semibold text-[#0f2847] backdrop-blur-sm"
+                              className="rounded-full bg-white/90 px-3 py-1 text-[0.7rem] font-semibold text-[#0f2a5a] backdrop-blur-sm"
                             >
                               {tag}
                             </span>
                           ))}
                         </div>
                       </div>
-                      <h3 className="mt-5 text-2xl font-bold leading-snug tracking-tight text-[#0f2847] transition-colors group-hover:text-[#0a3f95] dark:text-white md:text-[1.7rem]">
+                      <h3 className="mt-5 text-2xl font-bold leading-snug tracking-tight text-[#0f2a5a] transition-colors group-hover:text-[#1b4591] dark:text-white md:text-[1.7rem]">
                         {getTitle(featuredBlogPost)}
                       </h3>
                       <p className="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-slate-500 dark:text-zinc-400">
@@ -677,7 +677,7 @@ const Index = () => {
                         <span className="text-sm text-slate-400 dark:text-zinc-400">
                           {t("home.blogPublishedOn")} {getDate(featuredBlogPost, true)}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f2847] dark:text-[#ffb800]">
+                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f2a5a] dark:text-gold">
                           {t("home.blogReadArticle")}
                           <ArrowUpRight className="h-4 w-4" />
                         </span>
@@ -696,7 +696,7 @@ const Index = () => {
                       >
                         <Link
                           to={`/blog/${post.id}`}
-                          className="group flex gap-3.5 rounded-card border border-slate-100 bg-slate-50/80 p-3 transition-colors hover:border-[#ffb800]/40 hover:bg-white dark:border-[#3b82f6]/20 dark:bg-night-raised/70 dark:hover:bg-night-raised"
+                          className="group flex gap-3.5 rounded-card border border-slate-100 bg-slate-50/80 p-3 transition-colors hover:border-gold/40 hover:bg-white dark:border-[#1b4591]/20 dark:bg-night-raised/70 dark:hover:bg-night-raised"
                         >
                           <div className="h-[92px] w-[108px] shrink-0 overflow-hidden rounded-card sm:h-[100px] sm:w-[118px]">
                             <img
@@ -706,13 +706,13 @@ const Index = () => {
                             />
                           </div>
                           <div className="flex min-w-0 flex-1 flex-col">
-                            <h3 className="line-clamp-2 text-[0.95rem] font-bold leading-snug text-[#0f2847] transition-colors group-hover:text-[#0a3f95] dark:text-white">
+                            <h3 className="line-clamp-2 text-[0.95rem] font-bold leading-snug text-[#0f2a5a] transition-colors group-hover:text-[#1b4591] dark:text-white">
                               {getTitle(post)}
                             </h3>
                             <p className="mt-1.5 text-xs text-slate-400 dark:text-zinc-400">
                               {getDate(post)}
                             </p>
-                            <span className="mt-auto inline-flex items-center gap-1 self-end pt-2 text-xs font-semibold text-[#0f2847] dark:text-[#ffb800]">
+                            <span className="mt-auto inline-flex items-center gap-1 self-end pt-2 text-xs font-semibold text-[#0f2a5a] dark:text-gold">
                               {t("home.blogReadArticle")}
                               <ArrowUpRight className="h-3.5 w-3.5" />
                             </span>
@@ -725,7 +725,7 @@ const Index = () => {
                       <ModernButton
                         variant="primary"
                         href="/blog"
-                        className="!rounded-full bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
+                        className="!rounded-full bg-[#f5e650] px-7 py-3 font-bold text-[#0f2a5a] hover:bg-[#e3d33a]"
                       >
                         {t("home.viewAllBlog")}
                         <ArrowUpRight className="ml-2 h-4 w-4" />

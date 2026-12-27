@@ -40,7 +40,7 @@ function Ring({ planets, inset, turn, offset }: { planets: Planet[]; inset: stri
         return (
           <li key={key} className="yn-planet" style={{ left: `${50 + 50 * Math.cos(a)}%`, top: `${50 + 50 * Math.sin(a)}%` }}>
             <Link to={to} className="group flex w-20 flex-col items-center gap-1 md:w-24 md:gap-1.5 text-center outline-none">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 bg-night-card shadow-sm dark:bg-[#2a2440] text-ink transition-colors group-hover:border-[#ffb800] group-hover:text-gold group-focus-visible:border-[#ffb800] group-focus-visible:text-gold md:h-14 md:w-14 md:rounded-2xl">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 bg-night-card shadow-sm dark:bg-[#14264d] text-ink transition-colors group-hover:border-gold group-hover:text-gold group-focus-visible:border-gold group-focus-visible:text-gold md:h-14 md:w-14 md:rounded-2xl">
                 <Icon className="h-4 w-4 md:h-6 md:w-6" aria-hidden="true" />
               </span>
               <span className="text-[0.62rem] font-semibold leading-tight text-ink/85 md:text-sm">{t(`nav.${key}`)}</span>

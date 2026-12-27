@@ -70,10 +70,10 @@ const EventVisualCard = ({
   const secondaryClass = compact
     ? secondaryTone === "red"
       ? "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-transparent border-[#ff4d4d]/45 text-[#ffd6d6] hover:bg-[#ff4d4d]/10 hover:text-[#ffecec]"
-      : "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-transparent border-[#12B1A6]/35 text-[#bfdbfe] hover:bg-ink/10 hover:text-ink"
+      : "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-transparent border-[#1b4591]/35 text-[#bfdbfe] hover:bg-ink/10 hover:text-ink"
     : secondaryTone === "red"
       ? "!rounded-none !px-3 !py-1.5 mt-6 w-full bg-transparent border-[#ff4d4d]/40 text-[#ffd6d6] hover:bg-[#ff4d4d]/10 hover:text-[#ffecec]"
-      : "!rounded-none mt-6 w-full bg-transparent border-[#12B1A6]/35 text-[#bfdbfe] hover:bg-ink/10 hover:text-ink";
+      : "!rounded-none mt-6 w-full bg-transparent border-[#1b4591]/35 text-[#bfdbfe] hover:bg-ink/10 hover:text-ink";
 
   const img = useMemo(() => {
     const u = event.imageUrl?.trim();
@@ -86,7 +86,7 @@ const EventVisualCard = ({
   return (
     <div
       className={cn(
-        "flex overflow-hidden rounded-card bg-night-card text-ink ring-1 ring-[#ffb800]/35",
+        "flex overflow-hidden rounded-card bg-night-card text-ink ring-1 ring-gold/35",
         compact ? "min-h-[220px] p-3.5 md:min-h-[260px] md:p-4" : "min-h-[320px] p-4 md:min-h-[360px] md:p-5",
         className
       )}
@@ -94,7 +94,7 @@ const EventVisualCard = ({
       <div className="flex h-full w-full flex-col p-0">
         <div
           className={cn(
-            "relative w-full overflow-hidden rounded-card bg-[#0a3d44] ring-1 ring-[#ffb800]/20",
+            "relative w-full overflow-hidden rounded-card bg-[#0a3d44] ring-1 ring-gold/20",
             compact ? "aspect-[16/10] md:aspect-[16/9]" : "aspect-[16/10] md:aspect-[16/9]"
           )}
         >
@@ -112,7 +112,7 @@ const EventVisualCard = ({
               <p className="truncate text-xs font-bold uppercase tracking-wider text-ink/70">
                 Ynuka Labs
               </p>
-              <span className="inline-block rounded-none px-2 py-0.5 text-[10px] font-bold bg-[#ffb800] text-[#0f2847]">
+              <span className="inline-block rounded-none px-2 py-0.5 text-[10px] font-bold bg-[#f5e650] text-[#0f2a5a]">
                 {event.type}
               </span>
             </div>
@@ -154,8 +154,8 @@ const EventVisualCard = ({
               href={primaryHref}
               className={cn(
                 compact
-                  ? "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-[#ffb800] font-bold text-[#0f2847] hover:bg-[#e6a600]"
-                  : "!rounded-none mt-6 w-full bg-[#ffb800] font-bold text-[#0f2847] hover:bg-[#e6a600]"
+                  ? "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-[#f5e650] font-bold text-[#0f2a5a] hover:bg-[#e3d33a]"
+                  : "!rounded-none mt-6 w-full bg-[#f5e650] font-bold text-[#0f2a5a] hover:bg-[#e3d33a]"
               )}
             >
               {primaryLabel ?? t("home.registerNow")}
@@ -167,8 +167,8 @@ const EventVisualCard = ({
               onClick={onPrimaryClick}
               className={cn(
                 compact
-                  ? "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-[#ffb800] font-bold text-[#0f2847] hover:bg-[#e6a600]"
-                  : "!rounded-none mt-6 w-full bg-[#ffb800] font-bold text-[#0f2847] hover:bg-[#e6a600]"
+                  ? "!rounded-none !px-3 !py-1.5 mt-3 w-full bg-[#f5e650] font-bold text-[#0f2a5a] hover:bg-[#e3d33a]"
+                  : "!rounded-none mt-6 w-full bg-[#f5e650] font-bold text-[#0f2a5a] hover:bg-[#e3d33a]"
               )}
             >
               {primaryLabel ?? t("home.registerNow")}

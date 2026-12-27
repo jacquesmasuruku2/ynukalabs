@@ -72,8 +72,8 @@ html:not([data-ready]) .yn-reveal { animation-play-state: paused; }
   rotate: -3deg;
   border-radius: 999px;
   padding: 6px 6px 18px;
-  background: linear-gradient(#ffdf85, #d99a00);
-  box-shadow: 0 0 28px 2px rgb(255 184 0 / 0.45), 0 0 90px 20px rgb(255 184 0 / 0.22);
+  background: linear-gradient(#fbf28f, #d6c62b);
+  box-shadow: 0 0 28px 2px rgb(245 230 80 / 0.45), 0 0 90px 20px rgb(245 230 80 / 0.22);
   transition: box-shadow 0.4s ease, rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .yn-connect-face {
@@ -84,11 +84,11 @@ html:not([data-ready]) .yn-reveal { animation-play-state: paused; }
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: #ffe6a3;
-  background: linear-gradient(#2a2638, #0a0910);
+  color: #f8ee9a;
+  background: linear-gradient(#1d3566, #091226);
   transition: translate 0.16s ease-out;
 }
-.yn-connect:hover { rotate: 0deg; box-shadow: 0 0 40px 6px rgb(255 184 0 / 0.6), 0 0 120px 34px rgb(255 184 0 / 0.32); }
+.yn-connect:hover { rotate: 0deg; box-shadow: 0 0 40px 6px rgb(245 230 80 / 0.6), 0 0 120px 34px rgb(245 230 80 / 0.32); }
 .yn-connect:hover .yn-connect-face { translate: 0 4px; }
 .yn-connect:active .yn-connect-face { translate: 0 12px; }
 .yn-connect:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
@@ -105,23 +105,23 @@ html:not([data-ready]) .yn-reveal { animation-play-state: paused; }
 /* Mots mis en avant : dégradé fixe, teintes plus soutenues sur fond clair */
 .yn-gradient-text {
   color: transparent;
-  background: linear-gradient(90deg, #b45309, #db2777 55%, #7c3aed);
+  background: linear-gradient(90deg, #0f2a5a, #1b4591 45%, #3f74d6);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.dark .yn-gradient-text { background-image: linear-gradient(90deg, #ffb800, #ff7a59 45%, #b57bff); }
+.dark .yn-gradient-text { background-image: linear-gradient(90deg, #f5e650 35%, #a9c4f7); }
 
 /* Point lumineux avec onde */
 @keyframes yn-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
-.yn-dot { position: relative; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #ffb800; }
+.yn-dot { position: relative; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #f5e650; }
 .yn-dot::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #ffb800;
+  background: #f5e650;
   animation: yn-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
@@ -136,7 +136,7 @@ html:not([data-ready]) .yn-reveal { animation-play-state: paused; }
   padding: 1.5px;
   border-radius: inherit;
   pointer-events: none;
-  background: conic-gradient(from var(--yn-angle), transparent 70%, #a855f7 84%, #ffb800 94%, #fff 98%, transparent);
+  background: conic-gradient(from var(--yn-angle), transparent 70%, #3f74d6 84%, #f5e650 94%, #fff 98%, transparent);
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: yn-beam 7s linear infinite;
@@ -152,7 +152,7 @@ html:not([data-ready]) .yn-reveal { animation-play-state: paused; }
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s ease;
-  background: radial-gradient(340px circle at var(--yn-x, 50%) var(--yn-y, 50%), rgb(168 85 247 / 0.2), rgb(255 184 0 / 0.07) 45%, transparent 70%);
+  background: radial-gradient(340px circle at var(--yn-x, 50%) var(--yn-y, 50%), rgb(63 116 214 / 0.24), rgb(245 230 80 / 0.07) 45%, transparent 70%);
 }
 .yn-spot:hover::after { opacity: 1; }
 
@@ -166,9 +166,9 @@ html:not([data-ready]) .yn-reveal { animation-play-state: paused; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 50%, rgb(124 92 255 / 0.42), transparent 42%),
-    radial-gradient(circle at 36% 42%, rgb(168 85 247 / 0.28), transparent 46%),
-    radial-gradient(circle at 66% 66%, rgb(255 184 0 / 0.14), transparent 40%);
+    radial-gradient(circle at 50% 50%, rgb(27 69 145 / 0.75), transparent 42%),
+    radial-gradient(circle at 36% 42%, rgb(63 116 214 / 0.3), transparent 46%),
+    radial-gradient(circle at 66% 66%, rgb(245 230 80 / 0.14), transparent 40%);
 }
 .yn-star { position: absolute; border-radius: 50%; background: rgb(var(--ink)); opacity: 0.1; animation: yn-twinkle 4s ease-in-out infinite; }
 .yn-ring {

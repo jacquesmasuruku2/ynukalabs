@@ -80,7 +80,7 @@ const EventEspace = () => {
     return (
       <div className="mx-auto max-w-lg px-4 py-24 text-center">
         <MessageCircle className="mx-auto mb-4 h-10 w-10 text-gold" />
-        <p className="mb-4 text-[#0f2847] dark:text-white">
+        <p className="mb-4 text-[#0f2a5a] dark:text-white">
           {isFr
             ? "Connectez-vous pour accéder à votre espace d'échange."
             : "Sign in to access your exchange space."}
