@@ -199,6 +199,6 @@ Then open a pull request. Keep commits small, one per change, with a message in 
 
 ![Bar chart of commits per contributor](docs/contributors.svg)
 
-This chart only counts commits. Coordination, training, content and design work do not appear in it. To update it, run `node docs/contributors.mjs`.
+This chart only counts commits. Coordination, training, content and design work do not appear in it. GitHub redraws it after every push to `main`.
 
 Contact: [contact@ynukalabs.com](mailto:contact@ynukalabs.com)

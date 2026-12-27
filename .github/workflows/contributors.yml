@@ -1,0 +1,37 @@
+name: Contributors chart
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contributors-chart
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node docs/contributors.mjs
+      # Pushes made with the default token do not start workflows, so this cannot loop.
+      - name: Commit the chart if it changed
+        run: |
+          if git diff --quiet -- docs/contributors.svg; then
+            echo "The chart is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: update the contributors chart" -- docs/contributors.svg
+          git pull --rebase origin main
+          git push origin HEAD:main
