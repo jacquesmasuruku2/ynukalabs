@@ -8,6 +8,9 @@
   # 1) Laisser intact le backend PHP sous /php/ (api.php, config.php, etc.)
   RewriteRule ^php(/|$) - [L,NC]
 
+  # 1 bis) Agenda Luma : relayé par PHP (sur Vercel, c'est vercel.json qui s'en charge)
+  RewriteRule ^luma-api/calendar/get-items$ luma-proxy.php [L]
+
   # 2) Fichiers qui existent réellement (assets/, images, favicon…) : servis tels quels.
   #    Volontairement PAS de test « -d » : public/ contient des dossiers projects/, team/,
   #    about/… qui portent le nom d'une page. Avec « -d », ces pages répondaient 403.
