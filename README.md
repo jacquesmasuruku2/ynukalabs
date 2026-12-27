@@ -197,4 +197,8 @@ Then open a pull request. Keep commits small, one per change, with a message in 
 - **Development:** Jacques Masuruku, with Olivier Mwatsimulamo
 - **Coordination:** Martin Musagara and Boaz Bandu Balume
 
+![Bar chart of commits per contributor](docs/contributors.svg)
+
+This chart only counts commits. Coordination, training, content and design work do not appear in it. To update it, run `node docs/contributors.mjs`.
+
 Contact: [contact@ynukalabs.com](mailto:contact@ynukalabs.com)

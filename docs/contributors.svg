@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" role="img" aria-label="Commits per contributor: Jacques Masuruku 142, Gentil-cizungu 42, Olivier Mwatsimulamo 5, Marcellin MULEZI 2">
+  <rect width="720" height="260" rx="12" fill="#0b0b10"/>
+  <text x="24" y="36" fill="#fff" font-size="18" font-weight="700">Commits per contributor</text>
+  <text x="24" y="58" fill="#a3a3ae" font-size="13">191 commits, merges excluded, as of 2026-12-27</text>
+  <text x="194" y="101" text-anchor="end" fill="#fff">Jacques Masuruku</text>
+  <rect x="210" y="84" width="430" height="24" rx="4" fill="#ffb800"/>
+  <text x="650" y="101" fill="#c9c9d1" font-weight="600">142</text>
+  <text x="194" y="141" text-anchor="end" fill="#fff">Gentil-cizungu</text>
+  <rect x="210" y="124" width="127" height="24" rx="4" fill="#ffb800"/>
+  <text x="347" y="141" fill="#c9c9d1" font-weight="600">42</text>
+  <text x="194" y="181" text-anchor="end" fill="#fff">Olivier Mwatsimulamo</text>
+  <rect x="210" y="164" width="15" height="24" rx="4" fill="#ffb800"/>
+  <text x="235" y="181" fill="#c9c9d1" font-weight="600">5</text>
+  <text x="194" y="221" text-anchor="end" fill="#fff">Marcellin MULEZI</text>
+  <rect x="210" y="204" width="6" height="24" rx="4" fill="#ffb800"/>
+  <text x="226" y="221" fill="#c9c9d1" font-weight="600">2</text>
+</svg>
