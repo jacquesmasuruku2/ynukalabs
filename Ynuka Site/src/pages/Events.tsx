@@ -164,8 +164,8 @@ const Events = () => {
   const showAgenda = activeAction === "agenda";
 
   return (
-    <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-[#0a1628]">
-      <header className="border-b border-[#0f2847]/15 bg-[#0f2847] text-white">
+    <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
+      <header className="border-b border-[#0f2847]/15 bg-night-card text-white">
         <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6 md:px-8">
           <Link
             to="/blockchains#events"
@@ -205,7 +205,7 @@ const Events = () => {
       <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 md:px-8 md:py-10">
         {showAgenda ? (
           <section id="agenda" className="scroll-mt-28">
-            <aside className="mb-8 overflow-hidden bg-[#0f2847] text-white">
+            <aside className="mb-8 overflow-hidden bg-night-card text-white">
               <div className="flex flex-col gap-4 px-5 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
                 <div className="min-w-0 text-center md:text-left">
                   <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#ffb800]/90">
@@ -264,11 +264,11 @@ const Events = () => {
             </div>
 
             {loading ? (
-              <div className="border border-slate-200 bg-white py-16 text-center text-sm text-muted-foreground dark:border-slate-700 dark:bg-[#0c1a2e]">
+              <div className="border border-slate-200 bg-white py-16 text-center text-sm text-muted-foreground dark:border-slate-700 dark:bg-night-card">
                 {t("admin.loading")}
               </div>
             ) : loadError ? (
-              <div className="rounded-card border border-slate-200 bg-white px-6 py-12 text-center dark:border-slate-700 dark:bg-[#0c1a2e]">
+              <div className="rounded-card border border-slate-200 bg-white px-6 py-12 text-center dark:border-slate-700 dark:bg-night-card">
                 <p className="font-medium text-[#0f2847] dark:text-white">{t("events.loadError")}</p>
                 <p className="mt-2 text-sm text-[#315795] dark:text-slate-400">
                   {t("events.loadErrorHint")}
@@ -283,7 +283,7 @@ const Events = () => {
                 </Button>
               </div>
             ) : events.length === 0 ? (
-              <div className="rounded-card border border-slate-200 bg-white py-16 text-center text-sm text-muted-foreground dark:border-slate-700 dark:bg-[#0c1a2e]">
+              <div className="rounded-card border border-slate-200 bg-white py-16 text-center text-sm text-muted-foreground dark:border-slate-700 dark:bg-night-card">
                 {t("events.emptyAll")}
                 {lumaFailed ? (
                   <div className="mx-auto mt-6 max-w-xl overflow-hidden rounded-card border border-slate-200 dark:border-slate-700">
@@ -298,7 +298,7 @@ const Events = () => {
                 ) : null}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="rounded-card border border-slate-200 bg-white py-16 text-center text-sm text-muted-foreground dark:border-slate-700 dark:bg-[#0c1a2e]">
+              <div className="rounded-card border border-slate-200 bg-white py-16 text-center text-sm text-muted-foreground dark:border-slate-700 dark:bg-night-card">
                 {t("events.emptyFilter")}
               </div>
             ) : (

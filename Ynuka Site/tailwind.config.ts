@@ -75,6 +75,20 @@ export default {
           "periwinkle-soft": "hsl(var(--brand-periwinkle-soft) / <alpha-value>)",
           cloud: "hsl(var(--brand-cloud) / <alpha-value>)",
         },
+        /** Mode sombre : noir profond, cartes à peine plus claires. */
+        night: {
+          DEFAULT: "rgb(0 0 0 / <alpha-value>)",
+          card: "rgb(10 9 16 / <alpha-value>)",
+          raised: "rgb(27 25 38 / <alpha-value>)",
+        },
+        /** Gris sombres neutres (remplacent les bleutés de Tailwind). */
+        slate: {
+          600: "rgb(63 61 74 / <alpha-value>)",
+          700: "rgb(42 40 51 / <alpha-value>)",
+          800: "rgb(27 25 38 / <alpha-value>)",
+          900: "rgb(10 9 16 / <alpha-value>)",
+          950: "rgb(0 0 0 / <alpha-value>)",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

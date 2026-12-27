@@ -114,8 +114,8 @@ const ProjectDetail = () => {
   const hasImage = Boolean(project.featured_image);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-[#0a1628] dark:via-background dark:to-[#0a1628]">
-      <header className="relative overflow-hidden bg-[#0f2847] text-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-night dark:via-background dark:to-night">
+      <header className="relative overflow-hidden bg-night-card text-white">
         <div className={`${PAGE_SHELL} relative z-10 py-10 md:py-14`}>
           <Link
             to="/projects"
@@ -139,8 +139,8 @@ const ProjectDetail = () => {
 
       <section className={`${PAGE_SHELL} py-10 md:py-14`}>
         <article className="mx-auto max-w-3xl">
-          <div className="mb-8 overflow-hidden rounded-card border border-[#0f2847]/12 bg-[#152a48]/40 dark:border-white/10">
-            <div className="relative flex min-h-[12rem] items-center justify-center bg-[#152a48]/40 sm:min-h-[16rem]">
+          <div className="mb-8 overflow-hidden rounded-card border border-[#0f2847]/12 bg-night-raised/40 dark:border-white/10">
+            <div className="relative flex min-h-[12rem] items-center justify-center bg-night-raised/40 sm:min-h-[16rem]">
               <img
                 src={project.featured_image || FALLBACK_IMAGE}
                 alt={project.title}
@@ -185,7 +185,7 @@ const ProjectDetail = () => {
                   href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#0f2847]/20 bg-[#0f2847] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:border-[#ffb800] dark:border-white/20"
+                  className="inline-flex items-center gap-2 border border-[#0f2847]/20 bg-night-card px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:border-[#ffb800] dark:border-white/20"
                 >
                   <GithubLogo weight="fill" className="h-4 w-4" aria-hidden />
                   {t("projects.viewGithub")}

@@ -148,7 +148,7 @@ const Resources = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-40px" }}
                     transition={{ duration: 0.45, delay: Math.min(imgIndex * 0.04, 0.28) }}
-                    className={`group relative overflow-hidden rounded-card border border-[#0f2847]/10 bg-[#0f2847]/5 dark:border-white/10 ${spanClass}`}
+                    className={`group relative overflow-hidden rounded-card border border-[#0f2847]/10 bg-night-card/5 dark:border-white/10 ${spanClass}`}
                   >
                     <img
                       src={img.imageUrl}
@@ -156,7 +156,7 @@ const Resources = () => {
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       loading="lazy"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2847]/90 via-[#0f2847]/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/90 via-night/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     {(img.title || img.description) && (
                       <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 px-3 py-3 text-left opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                         {img.title ? (

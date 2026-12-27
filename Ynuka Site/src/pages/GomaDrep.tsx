@@ -254,7 +254,7 @@ const GomaDrep = () => {
                   href={profileHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#0f2847] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#163a66]"
+                  className="inline-flex items-center justify-center gap-2 bg-night-card px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-night-raised"
                 >
                   {t("gomaDrep.viewProfile")}
                   <ExternalLink className="h-4 w-4" aria-hidden />
@@ -290,7 +290,7 @@ const GomaDrep = () => {
       </section>
 
       {/* 5. Communauté */}
-      <section id="communaute" className="scroll-mt-28 bg-[#0f2847] py-16 text-white md:py-20">
+      <section id="communaute" className="scroll-mt-28 bg-night-card py-16 text-white md:py-20">
         <div className="container mx-auto px-4 text-center">
           <motion.div {...fadeUp} className="mx-auto max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{t("gomaDrep.communityTitle")}</h2>

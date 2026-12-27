@@ -37,7 +37,7 @@ const ChainLogo = ({
     return (
       <div
         className={cn(
-          "flex items-center justify-center bg-[#122033] font-display text-lg font-bold text-[#ffb800]",
+          "flex items-center justify-center bg-night-raised font-display text-lg font-bold text-[#ffb800]",
           className
         )}
         aria-hidden
@@ -127,7 +127,7 @@ const BlockchainEcosystemSection = ({
                 whileTap={{ scale: 0.98 }}
                 onClick={() => openChain(id)}
                 className={cn(
-                  "group relative flex min-h-[6.5rem] items-stretch overflow-hidden rounded-xl border border-white/10 bg-[#071727]/45 text-left backdrop-blur-sm transition-[border-color,background-color] duration-300 hover:border-[#ffb800]/55 hover:bg-[#071727]/65 sm:min-h-[7.25rem]",
+                  "group relative flex min-h-[6.5rem] items-stretch overflow-hidden rounded-xl border border-white/10 bg-night-card/45 text-left backdrop-blur-sm transition-[border-color,background-color] duration-300 hover:border-[#ffb800]/55 hover:bg-night-card/65 sm:min-h-[7.25rem]",
                   selected && "border-[#ffb800] shadow-[0_0_0_1px_rgba(255,184,0,0.35)]",
                   index === BLOCKCHAIN_ORDER.length - 1 && "md:col-span-2 md:max-w-[calc(50%-0.5rem)] md:justify-self-center"
                 )}
@@ -176,7 +176,7 @@ const BlockchainEcosystemSection = ({
         <SheetContent
           side={isDesktop ? "right" : "bottom"}
           className={cn(
-            "flex w-full flex-col border-black/10 bg-[#fbfaf7] p-0 text-[#122033] dark:border-white/10 dark:bg-[#121a22] dark:text-slate-100",
+            "flex w-full flex-col border-black/10 bg-[#fbfaf7] p-0 text-[#122033] dark:border-white/10 dark:bg-night-card dark:text-slate-100",
             isDesktop ? "max-w-full sm:max-w-md lg:max-w-lg" : "max-h-[92vh] rounded-t-2xl"
           )}
         >
@@ -245,7 +245,7 @@ const BlockchainEcosystemSection = ({
                       href={active.websiteUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-[#122033] px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 dark:bg-[#ffb800] dark:text-[#122033]"
+                      className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-night-raised px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 dark:bg-[#ffb800] dark:text-[#122033]"
                     >
                       {ui.visitSite}
                       <ExternalLink className="h-4 w-4" aria-hidden />

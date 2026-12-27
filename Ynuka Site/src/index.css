@@ -86,6 +86,9 @@
   .dark {
     color-scheme: dark;
 
+    --brand-navy: 0 0% 0%;
+    --brand-navy-muted: 250 20% 12%;
+
     --background: transparent;
     --foreground: 42 25% 96%;
 
@@ -102,29 +105,29 @@
     --secondary-foreground: 42 20% 94%;
 
     --muted: transparent;
-    --muted-foreground: 230 15% 72%;
+    --muted-foreground: 240 5% 67%;
 
-    --accent: 218 32% 20%;
+    --accent: 250 20% 12%;
     --accent-foreground: 43 96% 58%;
 
     --destructive: 0 62% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 218 28% 22%;
-    --input: 218 30% 18%;
+    --border: 250 6% 16%;
+    --input: 250 8% 17%;
     --ring: var(--brand-gold);
 
     --glow: var(--brand-gold);
     --glow-purple: 230 45% 55%;
-    --surface-glass: 218 45% 14%;
+    --surface-glass: 249 28% 5%;
 
-    --sidebar-background: 218 50% 9%;
+    --sidebar-background: 249 28% 5%;
     --sidebar-foreground: 42 25% 96%;
     --sidebar-primary: var(--brand-gold);
     --sidebar-primary-foreground: 218 55% 8%;
-    --sidebar-accent: 218 32% 16%;
+    --sidebar-accent: 250 20% 12%;
     --sidebar-accent-foreground: 42 25% 96%;
-    --sidebar-border: 218 28% 20%;
+    --sidebar-border: 250 6% 16%;
     --sidebar-ring: var(--brand-gold);
 
     --ujuzi-border-subtle: rgba(255, 255, 255, 0.1);
@@ -144,11 +147,16 @@
     line-height: 1.6;
     transition: background-color 0.3s, color 0.3s;
     background-color: hsl(var(--brand-navy));
-    background-image: linear-gradient(hsl(var(--brand-navy) / 0.75), hsl(var(--brand-navy) / 0.75)), url('/network-motif.jpg');
+    background-image: linear-gradient(rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.9)), url('/network-motif.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
     background-repeat: no-repeat;
+  }
+
+  html {
+    scrollbar-color: #ffb800 #15131c;
+    scrollbar-width: thin;
   }
 
   html,
@@ -267,7 +275,10 @@
   }
 
   .dark .gradient-text {
-    color: hsl(42 28% 96%);
+    color: transparent;
+    background: linear-gradient(180deg, #fff 30%, #a9a7b8);
+    -webkit-background-clip: text;
+    background-clip: text;
   }
 
   .grid-pattern {

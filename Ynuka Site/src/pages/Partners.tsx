@@ -39,7 +39,7 @@ const Partners = () => {
     },
     {
       name: "Wada",
-      logo: "/partners/wada.jpg",
+      logo: "/partners/wada.png",
       description:
         "Organisation et d'un incubateur communautaire axé sur l'adoption de la blockchain Cardano et de l'intelligence artificielle en Afrique.",
       url: "https://wada.org/",
@@ -104,7 +104,7 @@ const Partners = () => {
 
   return (
     <div>
-      <section className="relative bg-[#A5CEDD] pt-28 md:pt-32 pb-10 md:pb-12">
+      <section className="relative border-b border-white/10 bg-night/60 pt-28 md:pt-32 pb-10 md:pb-12">
         <div className="container mx-auto px-4 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
@@ -126,7 +126,7 @@ const Partners = () => {
                     className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/90"
                     aria-label={partner.name}
                   >
-                    <div className="bg-white rounded-card border border-black/10 p-4 md:p-5 h-[100px] w-[200px] md:h-[108px] md:w-[220px] flex items-center justify-center">
+                    <div className={`${/ekival/i.test(partner.name) ? "bg-night-raised border-white/15" : "bg-white border-black/10"} rounded-card border p-4 md:p-5 h-[100px] w-[200px] md:h-[108px] md:w-[220px] flex items-center justify-center`}>
                       <img
                         src={partner.logo}
                         alt=""

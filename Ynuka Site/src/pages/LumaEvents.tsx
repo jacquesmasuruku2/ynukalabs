@@ -60,8 +60,8 @@ const LumaEvents = () => {
   }, [envCalId, envLuma]);
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-[#f4f6f9] dark:bg-[#07111f]">
-      <header className="shrink-0 border-b border-[#0f2847]/12 bg-[#0f2847] text-white">
+    <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-[#f4f6f9] dark:bg-night">
+      <header className="shrink-0 border-b border-[#0f2847]/12 bg-night-card text-white">
         <div className="mx-auto flex max-w-[1100px] flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="min-w-0">
             <Link
@@ -91,7 +91,7 @@ const LumaEvents = () => {
       </header>
 
       <main className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col px-3 py-4 sm:px-5 sm:py-5">
-        <div className="mb-3 flex flex-col items-center justify-center gap-2 border border-[#0f2847]/15 bg-white px-4 py-3 text-center sm:flex-row sm:gap-3 dark:border-slate-700 dark:bg-[#0c1a2e]">
+        <div className="mb-3 flex flex-col items-center justify-center gap-2 border border-[#0f2847]/15 bg-white px-4 py-3 text-center sm:flex-row sm:gap-3 dark:border-slate-700 dark:bg-night-card">
           <p className="text-sm font-semibold text-[#0f2847] dark:text-white">
             {t("events.lumaEmptyHint")}
           </p>
@@ -115,7 +115,7 @@ const LumaEvents = () => {
             >
               <div className="flex flex-col items-center gap-3">
                 <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#0f2847]/15 border-t-[#ffb800]" />
-                <p className="text-sm font-medium text-[#315795]">{t("events.lumaLoading")}</p>
+                <p className="text-sm font-medium text-[#315795] dark:text-zinc-400">{t("events.lumaLoading")}</p>
               </div>
             </div>
           ) : null}

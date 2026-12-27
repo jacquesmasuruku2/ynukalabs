@@ -103,8 +103,8 @@ const NavDropdownPanel = ({
               className={cn(
                 "mx-1.5 flex items-center justify-between gap-3 border-l-[3px] px-3 py-2.5 font-nav text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors",
                 active
-                  ? "border-[#ffb800] bg-[#0f2847] text-white"
-                  : "border-transparent text-[#0f2847]/80 hover:border-[#ffb800]/50 hover:bg-[#0f2847]/[0.04] hover:text-[#0f2847] dark:text-slate-200 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                  ? "border-[#ffb800] bg-night-raised text-white"
+                  : "border-transparent text-[#0f2847]/80 hover:border-[#ffb800]/50 hover:bg-night-card/[0.04] hover:text-[#0f2847] dark:text-slate-200 dark:hover:bg-white/[0.06] dark:hover:text-white"
               )}
             >
               <span>{t(`nav.${sub.key}`)}</span>
@@ -486,8 +486,8 @@ const Navbar = () => {
           className={cn(
             "flex w-full min-h-[3.25rem] items-center gap-2 py-2.5 pl-4 pr-3 md:min-h-[3.5rem] md:gap-3 md:py-3 md:pl-6 md:pr-5 lg:gap-4 lg:min-h-[3.75rem] lg:py-3.5 lg:pl-8 lg:pr-6 transition-all duration-500",
             isScrolled
-              ? "rounded-[1.25rem] border border-slate-200/90 bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-[#0f2847]/95"
-              : "rounded-[1.25rem] border border-transparent bg-white/70 backdrop-blur-md shadow-none dark:bg-[#0f2847]/60"
+              ? "rounded-[1.25rem] border border-slate-200/90 bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-night/85"
+              : "rounded-[1.25rem] border border-transparent bg-white/70 backdrop-blur-md shadow-none dark:border-white/10 dark:bg-night/50"
           )}
         >
           <Link to="/" className="flex shrink-0 items-center gap-3 md:gap-3.5">
@@ -580,7 +580,7 @@ const Navbar = () => {
                     <MenuExpandHint open={mobileExpanded === item.label} />
                   </button>
                   {mobileExpanded === item.label && (
-                    <div className="ml-2 mt-1 flex flex-col gap-0.5 border-l-[3px] border-[#ffb800] bg-[#0f2847]/[0.03] py-1 dark:bg-white/[0.03]">
+                    <div className="ml-2 mt-1 flex flex-col gap-0.5 border-l-[3px] border-[#ffb800] bg-night-card/[0.03] py-1 dark:bg-white/[0.03]">
                       {item.items.map((sub) => {
                         return (
                           <Link
@@ -590,7 +590,7 @@ const Navbar = () => {
                             className={cn(
                               "mx-1 flex items-center justify-between gap-2 px-3 py-2.5 font-nav text-[0.9375rem] font-semibold tracking-[-0.01em]",
                               isActive(sub.path)
-                                ? "bg-[#0f2847] text-white"
+                                ? "bg-night-raised text-white"
                                 : "text-[#0f2847]/80 dark:text-slate-200"
                             )}
                           >

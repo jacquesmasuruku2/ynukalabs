@@ -22,7 +22,7 @@ const Opportunities = () => {
             <h1 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl lg:text-[2.75rem]">
               {t("opportunities.title")}
             </h1>
-            <p className="mt-3 max-w-3xl text-justify text-base font-semibold leading-relaxed text-[#1e3a5f] dark:text-[#93c5fc] md:text-lg">
+            <p className="mt-3 max-w-3xl text-justify text-base font-semibold leading-relaxed text-[#1e3a5f] dark:text-zinc-400 md:text-lg">
               {t("opportunities.subtitle")}
             </p>
           </motion.div>

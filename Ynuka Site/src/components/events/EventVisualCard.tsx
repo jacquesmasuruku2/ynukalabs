@@ -86,7 +86,7 @@ const EventVisualCard = ({
   return (
     <div
       className={cn(
-        "flex overflow-hidden rounded-card bg-[#0f2847] text-white ring-1 ring-[#ffb800]/35",
+        "flex overflow-hidden rounded-card bg-night-card text-white ring-1 ring-[#ffb800]/35",
         compact ? "min-h-[220px] p-3.5 md:min-h-[260px] md:p-4" : "min-h-[320px] p-4 md:min-h-[360px] md:p-5",
         className
       )}

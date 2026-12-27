@@ -79,22 +79,22 @@ function OpportunityCard({
       className={cn(
         "flex h-full min-h-[300px] w-full flex-col overflow-hidden rounded-card border transition-colors md:min-h-[320px]",
         featured
-          ? "border-[#ffb800]/45 bg-[#0f2847] text-white"
-          : "border-black/[0.08] bg-white text-[#0f2847] dark:border-[#3b82f6]/30 dark:bg-[#152a48] dark:text-[#dbeafe]"
+          ? "border-[#ffb800]/45 bg-night-card text-white"
+          : "border-black/[0.08] bg-white text-[#0f2847] dark:border-[#3b82f6]/30 dark:bg-night-raised dark:text-zinc-400"
       )}
     >
       <Link to={to} className="flex h-full min-h-0 w-full flex-col">
         <div className="relative h-[112px] shrink-0 overflow-hidden md:h-[120px]">
           <img src={img} alt="" className="h-full w-full object-cover" aria-hidden />
           <div
-            className={cn("absolute inset-0", featured ? "bg-[#0f2847]/25" : "bg-[#0f2847]/10")}
+            className={cn("absolute inset-0", featured ? "bg-night-card/25" : "bg-night-card/10")}
             aria-hidden
           />
           {opportunity.category ? (
             <span
               className={cn(
                 "typo-meta absolute left-0 top-0 px-2.5 py-1",
-                featured ? "bg-[#ffb800] text-[#0f2847]" : "bg-[#0f2847] text-white"
+                featured ? "bg-[#ffb800] text-[#0f2847]" : "bg-night-card text-white"
               )}
             >
               {opportunity.category}
@@ -106,7 +106,7 @@ function OpportunityCard({
               isPast
                 ? featured
                   ? "bg-white text-[#0f2847]"
-                  : "bg-[#0f2847] text-white"
+                  : "bg-night-card text-white"
                 : "bg-[#ffb800] text-[#0f2847]"
             )}
           >
@@ -118,7 +118,7 @@ function OpportunityCard({
           <h3
             className={cn(
               "line-clamp-2 min-h-[2.4rem] text-[0.95rem] font-bold leading-snug tracking-tight md:text-base",
-              featured ? "text-white" : "text-[#0f2847] dark:text-[#93c5fc]"
+              featured ? "text-white" : "text-[#0f2847] dark:text-zinc-400"
             )}
           >
             {title}
@@ -126,7 +126,7 @@ function OpportunityCard({
           <p
             className={cn(
               "mt-1.5 line-clamp-2 min-h-[2.5rem] text-[0.8rem] leading-relaxed",
-              featured ? "text-white/75" : "text-[#315795] dark:text-[#93c5fc]/80"
+              featured ? "text-white/75" : "text-[#315795] dark:text-zinc-400"
             )}
           >
             {excerpt || "\u00a0"}
@@ -135,7 +135,7 @@ function OpportunityCard({
           <div
             className={cn(
               "space-y-1 pt-3 text-[0.72rem]",
-              featured ? "text-white/85" : "text-[#315795] dark:text-[#93c5fc]/85"
+              featured ? "text-white/85" : "text-[#315795] dark:text-zinc-400"
             )}
           >
             <p className="flex items-center gap-1.5">
@@ -269,7 +269,7 @@ const OpportunitiesSection = ({ showHeading = true }: OpportunitiesSectionProps)
       <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl lg:text-[2.75rem]">
         {t("opportunities.title")}
       </h2>
-      <p className="mt-3 max-w-3xl text-justify text-base font-semibold leading-relaxed text-[#1e3a5f] dark:text-[#93c5fc] md:text-lg">
+      <p className="mt-3 max-w-3xl text-justify text-base font-semibold leading-relaxed text-[#1e3a5f] dark:text-zinc-400 md:text-lg">
         {t("opportunities.subtitle")}
       </p>
     </motion.div>

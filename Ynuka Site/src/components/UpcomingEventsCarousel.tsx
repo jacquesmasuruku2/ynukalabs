@@ -104,7 +104,7 @@ export function EventSlideCard({
 
   const pastBtnClass =
     pastCta?.tone === "past"
-      ? "w-full rounded-xl !px-3 !py-2 text-xs font-bold !bg-[#163a66] !text-white hover:!bg-[#1e4d87] !border !border-white/10 shadow-sm transition-colors"
+      ? "w-full rounded-xl !px-3 !py-2 text-xs font-bold !bg-night-raised !text-white hover:!bg-night-raised !border !border-white/10 shadow-sm transition-colors"
       : "w-full rounded-xl !bg-[#ffb800] !px-3 !py-2 text-xs font-bold !text-[#0f2847] hover:!bg-[#e6a600] shadow-sm transition-colors";
 
   const handleCardClick = () => {
@@ -192,7 +192,7 @@ export function EventSlideCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full w-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0d1c31]/90 p-3.5 shadow-md backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:shadow-xl hover:-translate-y-1 cursor-pointer",
+        "group relative flex h-full w-full flex-col justify-between rounded-2xl border border-white/10 bg-night-card/90 p-3.5 shadow-md backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:shadow-xl hover:-translate-y-1 cursor-pointer",
         className
       )}
       onClick={handleCardClick}
@@ -282,7 +282,7 @@ export function EventSlideCard({
 }
 
 const navBtnClass =
-  "z-20 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0f2847] text-white transition hover:border-[#ffb800] hover:bg-[#ffb800] hover:text-[#0f2847] md:h-10 md:w-10 shadow-sm";
+  "z-20 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-night-card text-white transition hover:border-[#ffb800] hover:bg-[#ffb800] hover:text-[#0f2847] md:h-10 md:w-10 shadow-sm";
 
 type UpcomingEventsCarouselProps = {
   events: CarouselEvent[];
@@ -431,7 +431,7 @@ const UpcomingEventsCarousel = ({ events, onRegister }: UpcomingEventsCarouselPr
               aria-current={i === activeIndex}
               className={cn(
                 "h-1.5 rounded-full transition-all",
-                i === activeIndex ? "w-6 bg-[#ffb800]" : "w-1.5 bg-[#0f2847]/25 hover:bg-[#0f2847]/45 dark:bg-white/30"
+                i === activeIndex ? "w-6 bg-[#ffb800]" : "w-1.5 bg-night-card/25 hover:bg-night-card/45 dark:bg-white/30"
               )}
               onClick={() => setActiveIndex(i)}
             />

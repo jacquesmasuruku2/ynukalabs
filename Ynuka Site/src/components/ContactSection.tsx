@@ -118,9 +118,9 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
           viewport={{ once: true }}
-          className="rounded-card border border-slate-200 bg-white p-5 shadow-none sm:p-7 md:p-8 dark:border-slate-700 dark:bg-[#0c1a2e]"
+          className="rounded-card border border-slate-200 bg-white p-5 shadow-none sm:p-7 md:p-8 dark:border-slate-700 dark:bg-night-card"
         >
-          <div className="mb-8 rounded-card bg-[#0f2847] px-5 py-6 text-white md:px-6 md:py-7 dark:bg-[#152a48]">
+          <div className="mb-8 rounded-card bg-night-card px-5 py-6 text-white md:px-6 md:py-7 dark:bg-night-raised">
             <h2 className="text-2xl font-bold tracking-tight text-[#ffb800] md:text-3xl">
               {t("contact.bannerKicker")}
             </h2>

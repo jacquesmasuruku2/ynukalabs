@@ -104,7 +104,7 @@ export default function GoogleSignInDialog({
       <button
         type="button"
         aria-label="Fermer"
-        className="absolute inset-0 bg-[#0f2847]/55 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-night-card/55 backdrop-blur-[2px]"
         onClick={onClose}
       />
       <motion.div
@@ -113,7 +113,7 @@ export default function GoogleSignInDialog({
         transition={{ duration: 0.28 }}
         className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/20 bg-white shadow-2xl"
       >
-        <div className="relative bg-[#0f2847] px-6 pb-10 pt-6 text-white">
+        <div className="relative bg-night-card px-6 pb-10 pt-6 text-white">
           <button
             type="button"
             onClick={onClose}

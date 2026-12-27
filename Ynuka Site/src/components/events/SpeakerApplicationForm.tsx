@@ -94,7 +94,7 @@ export default function SpeakerApplicationForm({ onBackToAgenda }: SpeakerApplic
 
   if (done) {
     return (
-      <div className="mx-auto max-w-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-700 dark:bg-[#0c1a2e] sm:p-8">
+      <div className="mx-auto max-w-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-700 dark:bg-night-card sm:p-8">
         <h2 className="text-xl font-bold text-[#0f2847] dark:text-white">
           {t("events.speakerSuccessTitle")}
         </h2>
@@ -109,7 +109,7 @@ export default function SpeakerApplicationForm({ onBackToAgenda }: SpeakerApplic
   }
 
   return (
-    <div className="mx-auto max-w-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#0c1a2e] sm:p-8">
+    <div className="mx-auto max-w-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-night-card sm:p-8">
       <div className="mb-6 text-center">
         <h2 className="text-xl font-bold text-[#0f2847] dark:text-white">
           {t("events.navSpeaker")}

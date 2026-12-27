@@ -78,7 +78,7 @@ export function BlockchainCommunityJourney() {
             transition={transition}
             className="flex flex-col lg:col-span-5 lg:sticky lg:top-28"
           >
-            <div className="relative flex flex-col rounded-3xl border border-white/10 bg-[#0d1627]/80 p-6 shadow-2xl backdrop-blur-xl sm:p-8 md:p-9">
+            <div className="relative flex flex-col rounded-3xl border border-white/10 bg-night-card/80 p-6 shadow-2xl backdrop-blur-xl sm:p-8 md:p-9">
               <div>
                 <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#38bdf8]">
                   {t("blockchainJourney.eyebrow")}

@@ -166,7 +166,7 @@ export function PartnerTestimonialsSection() {
                   className="w-full flex flex-col items-center"
                 >
                   {/* Active Blue Speech Bubble Card */}
-                  <div className="relative w-full rounded-2xl bg-[#0f2249] px-6 py-6 sm:px-7 sm:py-7 shadow-[0_16px_40px_-10px_rgba(26,100,245,0.45)]">
+                  <div className="relative w-full rounded-2xl bg-night-card px-6 py-6 sm:px-7 sm:py-7 shadow-[0_16px_40px_-10px_rgba(26,100,245,0.45)]">
                     <div className="flex items-start gap-3 sm:gap-3.5">
                       <svg
                         className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 fill-current text-white/50"
@@ -183,7 +183,7 @@ export function PartnerTestimonialsSection() {
 
                   {/* Connector dot */}
                   <div className="flex flex-col items-center justify-center my-3.5" aria-hidden="true">
-                    <div className="h-2 w-2 rounded-full bg-[#0e2350] shadow-[0_0_10px_#38bdf8]" />
+                    <div className="h-2 w-2 rounded-full bg-night-card shadow-[0_0_10px_#38bdf8]" />
                   </div>
 
                   {/* Active Avatar & Author */}

@@ -123,7 +123,7 @@ export default function EventExchangeSpace({
           : "Inscription reçue";
 
   return (
-    <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-[#0a1628]">
+    <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
       <GoogleSignInDialog
         open={showAuth}
         onClose={() => setShowAuth(false)}
@@ -135,7 +135,7 @@ export default function EventExchangeSpace({
         description="Connectez-vous avec Google pour échanger avec l'équipe Ynuka Labs au sujet de cet événement."
       />
 
-      <header className="border-b border-[#0f2847]/15 bg-[#0f2847] text-white">
+      <header className="border-b border-[#0f2847]/15 bg-night-card text-white">
         <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6">
           <Link
             to={`/events/${eventId}`}
@@ -153,7 +153,7 @@ export default function EventExchangeSpace({
       </header>
 
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_280px]">
-        <section className="flex min-h-[28rem] flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-[#0c1a2e]">
+        <section className="flex min-h-[28rem] flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-night-card">
           <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
             <h2 className="font-semibold text-[#0f2847] dark:text-white">Discussion avec l'équipe</h2>
             <p className="text-xs text-slate-500">Posez vos questions — nous vous répondons ici.</p>
@@ -179,7 +179,7 @@ export default function EventExchangeSpace({
                     <div
                       className={`max-w-[85%] rounded-md px-3.5 py-2.5 text-sm leading-relaxed ${
                         mine
-                          ? "bg-[#0f2847] text-white"
+                          ? "bg-night-card text-white"
                           : m.senderType === "system"
                             ? "border border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
                             : "bg-[#ffb800]/15 text-[#0f2847] dark:text-white"
@@ -238,7 +238,7 @@ export default function EventExchangeSpace({
           )}
         </section>
 
-        <aside className="h-fit rounded-md border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-[#0c1a2e]">
+        <aside className="h-fit rounded-md border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-night-card">
           <div className="mb-3 flex items-center gap-2">
             <Bell className="h-4 w-4 text-[#ffb800]" />
             <h3 className="font-semibold text-[#0f2847] dark:text-white">Notifications</h3>

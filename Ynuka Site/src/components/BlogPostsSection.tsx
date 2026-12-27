@@ -100,9 +100,9 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.3) }}
-                  className="group flex h-full flex-col overflow-hidden rounded-card border border-[#0f2847]/12 bg-white transition-colors duration-300 hover:border-[#ffb800]/70 dark:border-white/10 dark:bg-[#12253f]"
+                  className="group flex h-full flex-col overflow-hidden rounded-card border border-[#0f2847]/12 bg-white transition-colors duration-300 hover:border-[#ffb800]/70 dark:border-white/10 dark:bg-night-raised"
                 >
-                  <Link to={`/blog/${post.id}`} className="relative block aspect-[16/9] overflow-hidden bg-[#152a48]">
+                  <Link to={`/blog/${post.id}`} className="relative block aspect-[16/9] overflow-hidden bg-night-raised">
                     {post.cover_url ? (
                       <img
                         src={post.cover_url}
@@ -111,11 +111,11 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
                         loading="lazy"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1e4a7e] to-[#0f2847]">
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-night to-night">
                         <span className="font-display text-2xl font-bold text-white/25">Ynuka</span>
                       </div>
                     )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2847]/55 via-transparent to-transparent opacity-80" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/55 via-transparent to-transparent opacity-80" />
                     {post.category ? (
                       <span className="absolute left-0 top-3 bg-[#ffb800] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#0f2847]">
                         {post.category}
@@ -131,7 +131,7 @@ const BlogPostsSection = ({ showHeading = true }: BlogPostsSectionProps) => {
                     </h3>
 
                     {excerpt ? (
-                      <p className="mt-1.5 line-clamp-2 flex-1 text-[0.8rem] leading-snug text-slate-600 dark:text-[#93c5fc]/85">
+                      <p className="mt-1.5 line-clamp-2 flex-1 text-[0.8rem] leading-snug text-slate-600 dark:text-zinc-400">
                         {excerpt}
                       </p>
                     ) : (

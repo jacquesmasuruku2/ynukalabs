@@ -62,6 +62,9 @@
     "treesPlanted": "Trees planted"
   },
   "home": {
+    "galaxyTitle": "Everything orbits around",
+    "galaxyHighlight": "the community",
+    "galaxySubtitle": "Projects, learning, events: pick your orbit and join the movement.",
     "heroRotating": ["Central Africa", "Education", "Incubation", "Community"],
     "pills": ["Blockchain", "Web3", "Education", "Incubation", "Community", "Data", "Creativity", "Hackathons", "Workshops"],
     "scrollHint": "See what's next",

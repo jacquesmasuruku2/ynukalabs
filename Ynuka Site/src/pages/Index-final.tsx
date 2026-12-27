@@ -23,6 +23,9 @@ import { RotatingText } from "@/components/motion/RotatingText";
 import { FallingPills, type Pill } from "@/components/motion/FallingPills";
 import { LogoMarquee, type MarqueeLogo } from "@/components/motion/LogoMarquee";
 import { ConnectCta } from "@/components/motion/ConnectCta";
+import { EcosystemGalaxy } from "@/components/motion/EcosystemGalaxy";
+import { TiltOnScroll } from "@/components/motion/TiltOnScroll";
+import { trackSpotlight } from "@/components/motion/spotlight";
 import "@/styles/AboutDesign.css";
 
 const FALLBACK_PARTNERS: MarqueeLogo[] = [
@@ -158,7 +161,7 @@ const HomeStatCounter = ({ value, suffix }: { value: number; suffix: string }) =
   });
 
   return (
-    <div ref={elementRef} className="text-2xl font-extrabold leading-none tracking-tight text-white lg:text-3xl" aria-label={`${value}${suffix}`}>
+    <div ref={elementRef} className="gradient-text text-2xl font-extrabold leading-none tracking-tight lg:text-3xl" aria-label={`${value}${suffix}`}>
       {count.toLocaleString("fr-FR")}{suffix}
     </div>
   );
@@ -232,7 +235,7 @@ function HomeProjectCard({ project, delay }: { project: HomeProject; delay: numb
   );
 
   const cardClass =
-    "group flex h-full min-h-[240px] flex-col rounded-[1.5rem] border border-slate-200/80 bg-white px-8 py-8 transition-all duration-300 hover:shadow-[0_20px_40px_-15px_rgba(15,40,71,0.08)] hover:-translate-y-1 dark:border-white/10 dark:bg-[#0f2847]/40 dark:hover:bg-[#0f2847]/70 dark:hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]";
+    "group flex h-full min-h-[240px] flex-col rounded-[1.5rem] border border-slate-200/80 bg-white px-8 py-8 transition-all duration-300 hover:shadow-[0_20px_40px_-15px_rgba(15,40,71,0.08)] hover:-translate-y-1 dark:border-white/10 dark:bg-night-card/40 dark:hover:bg-night-card/70 dark:hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]";
   const isExternal = Boolean(project.href && /^https?:\/\//i.test(project.href));
 
   return (
@@ -680,7 +683,7 @@ const Index = () => {
             title="Ynuka Labs"
             tabIndex={-1}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0f2848]/60 via-[#0f2847]/40 to-[#0c2646]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-night/60 via-night/40 to-night/90" />
         </div>
 
         <Container className="relative z-10 w-full">
@@ -691,6 +694,7 @@ const Index = () => {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="mb-8 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-6 py-2.5 text-[0.9rem] font-medium text-white/90 backdrop-blur-md shadow-sm"
             >
+              <span className="yn-dot mr-3" aria-hidden="true" />
               <span className="mr-1.5">Hub d'Innovation Web3 :</span>
               <RotatingText words={heroWords} />
             </motion.div>
@@ -795,7 +799,8 @@ const Index = () => {
                 À propos de Ynuka Labs
               </span>
               <h2 className="font-display text-[clamp(1.8rem,4vw,2.5rem)] leading-tight font-extrabold mb-6">
-                Ynuka Labs imagine un avenir où la technologie devient un véritable moteur de transformation.
+                Ynuka Labs imagine un avenir où la technologie devient un véritable{" "}
+                <span className="yn-gradient-text">moteur de transformation.</span>
               </h2>
               <p className="text-white/80 text-lg leading-relaxed mb-8">
                 Nous réunissons innovation, Web3, données et créativité pour aider les organisations et les communautés à relever les défis de demain et à créer de nouvelles opportunités.
@@ -824,7 +829,7 @@ const Index = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-[#0f2847]/95 backdrop-blur-xl rounded-[2rem] p-4 md:p-6 flex flex-col md:flex-row justify-between items-stretch shadow-[0_20px_50px_-12px_rgba(15,40,71,0.5)] border border-blue-400/20"
+          className="yn-beam bg-night-card/95 backdrop-blur-xl rounded-[2rem] p-4 md:p-6 flex flex-col md:flex-row justify-between items-stretch shadow-[0_20px_60px_-20px_rgba(168,85,247,0.35)] border border-white/10"
         >
           {[
             { icon: Users, value: 500, suffix: "+", label: "Membres de la communauté" },
@@ -835,8 +840,8 @@ const Index = () => {
             <div key={i} className="flex flex-col md:flex-row w-full md:flex-1 items-center">
               {i !== 0 && (
                 <>
-                  <div className="w-full h-px bg-blue-400/10 md:hidden my-2" />
-                  <div className="hidden md:block w-px h-12 bg-blue-400/10" />
+                  <div className="w-full h-px bg-white/10 md:hidden my-2" />
+                  <div className="hidden md:block w-px h-12 bg-white/10" />
                 </>
               )}
               <div className="group flex items-center gap-5 py-3 md:py-2 px-2 md:px-6 w-full flex-1 justify-center md:justify-start transition-all hover:bg-white/5 rounded-2xl">
@@ -845,7 +850,7 @@ const Index = () => {
                 </div>
                 <div className="flex flex-col text-left">
                   <HomeStatCounter value={stat.value} suffix={stat.suffix} />
-                  <div className="text-xs lg:text-sm text-blue-200/80 font-medium">{stat.label}</div>
+                  <div className="text-xs lg:text-sm text-zinc-400 font-medium">{stat.label}</div>
                 </div>
               </div>
             </div>
@@ -864,22 +869,24 @@ const Index = () => {
       </section>
 
       {/* Section Solutions / Projets Phares */}
-      <section className="py-10 md:py-16 relative z-10 text-white">
+      <section className="overflow-x-clip py-10 md:py-16 relative z-10 text-white">
         <Container>
           <BlurFade className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
             <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] leading-tight font-extrabold mb-4 sm:mb-6">
-              Des solutions pour la communauté
+              Des solutions pour <span className="yn-gradient-text">la communauté</span>
             </h2>
             <p className="text-white/80 text-base md:text-lg leading-relaxed">
               Découvrez nos projets phares qui offrent des réponses concrètes aux besoins de la communauté.
             </p>
           </BlurFade>
 
+          <TiltOnScroll>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {showcaseProjects.map((project, i) => (
               <BlurFade key={project.id || project.slug} delay={(i % 3) * 0.1} className="h-full">
               <div
-                className="h-full bg-[#0f2847]/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl flex flex-col group border border-white/10 transition-all hover:bg-[#0f2847] hover:border-white/25 hover:-translate-y-1"
+                onPointerMove={trackSpotlight}
+                className="yn-spot h-full bg-night-card/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl flex flex-col group border border-white/10 transition-all hover:bg-night-card hover:border-white/25 hover:-translate-y-1"
               >
                 <Link to={`/projects/${project.slug}`} className="block h-56 overflow-hidden relative bg-slate-900">
                   <img
@@ -891,7 +898,7 @@ const Index = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
                 </Link>
                 <div className="p-6 md:p-8 flex flex-col flex-1">
-                  <div className="bg-blue-500/20 text-blue-300 text-[0.65rem] font-bold uppercase tracking-widest py-1.5 px-3.5 rounded-full self-start mb-4 border border-blue-400/20">
+                  <div className="bg-blue-500/20 text-blue-300 text-[0.65rem] font-bold uppercase tracking-widest py-1.5 px-3.5 rounded-full self-start mb-4 border border-white/10">
                     {project.category}
                   </div>
                   <h3 className="text-xl md:text-2xl font-extrabold text-white mb-3 leading-snug group-hover:text-[#ffb800] transition-colors">
@@ -915,6 +922,7 @@ const Index = () => {
               </BlurFade>
             ))}
           </div>
+          </TiltOnScroll>
 
           <div className="mt-12 text-center">
             <ModernButton
@@ -929,6 +937,8 @@ const Index = () => {
         </Container>
       </section>
 
+      <EcosystemGalaxy />
+
       {/* Events — compact editorial carousel */}
       <ModernSectionWrapper className="py-10 md:py-14">
         <div id="upcoming-events" className="relative">
@@ -942,7 +952,7 @@ const Index = () => {
               <h2 className="text-3xl font-bold tracking-tight text-[#0f2847] dark:text-white md:text-4xl lg:text-[2.75rem]">
                 {t("home.upcomingTitle")}
               </h2>
-              <p className="mt-3 max-w-3xl text-justify text-base font-semibold leading-relaxed text-[#1e3a5f] dark:text-[#93c5fc] md:text-lg">
+              <p className="mt-3 max-w-3xl text-justify text-base font-semibold leading-relaxed text-[#1e3a5f] dark:text-zinc-400 md:text-lg">
                 {t("home.upcomingSubtitle")}
               </p>
             </div>
@@ -981,7 +991,7 @@ const Index = () => {
             <div className="max-w-3xl">
               <span className="text-[#ffb800] font-bold tracking-widest uppercase text-sm mb-4 block">Research & Insights</span>
               <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold uppercase tracking-tight text-[#0f2847] dark:text-white leading-[1.1]">
-                Ideas that <br /><span className="text-slate-400 dark:text-slate-500">Move Forward.</span>
+                Ideas that <br /><span className="yn-gradient-text">Move Forward.</span>
               </h2>
             </div>
             <ModernButton href="/blog" variant="outline" className="hidden md:flex rounded-full px-6 py-2 border-slate-300 dark:border-white/20 text-[#0f2847] dark:text-white font-semibold">
@@ -1060,11 +1070,11 @@ const Index = () => {
                       <h3 className="mt-5 text-2xl font-bold leading-snug tracking-tight text-[#0f2847] transition-colors group-hover:text-[#0a3f95] dark:text-white md:text-[1.7rem]">
                         {getTitle(featuredBlogPost)}
                       </h3>
-                      <p className="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-slate-500 dark:text-[#93c5fc]/80">
+                      <p className="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-slate-500 dark:text-zinc-400">
                         {getExcerpt(featuredBlogPost)}
                       </p>
                       <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-100 pt-4 dark:border-white/10">
-                        <span className="text-sm text-slate-400 dark:text-[#93c5fc]/65">
+                        <span className="text-sm text-slate-400 dark:text-zinc-400">
                           {t("home.blogPublishedOn")} {getDate(featuredBlogPost, true)}
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f2847] dark:text-[#ffb800]">
@@ -1086,7 +1096,7 @@ const Index = () => {
                       >
                         <Link
                           to={`/blog/${post.id}`}
-                          className="group flex gap-3.5 rounded-card border border-slate-100 bg-slate-50/80 p-3 transition-colors hover:border-[#ffb800]/40 hover:bg-white dark:border-[#3b82f6]/20 dark:bg-[#152a48]/70 dark:hover:bg-[#152a48]"
+                          className="group flex gap-3.5 rounded-card border border-slate-100 bg-slate-50/80 p-3 transition-colors hover:border-[#ffb800]/40 hover:bg-white dark:border-[#3b82f6]/20 dark:bg-night-raised/70 dark:hover:bg-night-raised"
                         >
                           <div className="h-[92px] w-[108px] shrink-0 overflow-hidden rounded-card sm:h-[100px] sm:w-[118px]">
                             <img
@@ -1099,7 +1109,7 @@ const Index = () => {
                             <h3 className="line-clamp-2 text-[0.95rem] font-bold leading-snug text-[#0f2847] transition-colors group-hover:text-[#0a3f95] dark:text-white">
                               {getTitle(post)}
                             </h3>
-                            <p className="mt-1.5 text-xs text-slate-400 dark:text-[#93c5fc]/65">
+                            <p className="mt-1.5 text-xs text-slate-400 dark:text-zinc-400">
                               {getDate(post)}
                             </p>
                             <span className="mt-auto inline-flex items-center gap-1 self-end pt-2 text-xs font-semibold text-[#0f2847] dark:text-[#ffb800]">

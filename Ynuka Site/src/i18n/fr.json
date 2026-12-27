@@ -62,6 +62,9 @@
     "treesPlanted": "Arbres plantés"
   },
   "home": {
+    "galaxyTitle": "Tout gravite autour de",
+    "galaxyHighlight": "la communauté",
+    "galaxySubtitle": "Projets, formation, événements : choisis ton orbite et rejoins le mouvement.",
     "heroRotating": ["Afrique Centrale", "Éducation", "Incubation", "Communauté"],
     "pills": ["Blockchain", "Web3", "Éducation", "Incubation", "Communauté", "Données", "Créativité", "Hackathons", "Ateliers"],
     "scrollHint": "Découvrir la suite",

@@ -90,17 +90,17 @@ function ProjectCard({
             img.className = "absolute inset-0 m-auto h-10 w-10 object-contain opacity-50";
           }}
         />
-        <span className="absolute bottom-3 left-3 inline-flex rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#1554f6] shadow-sm">
+        <span className="absolute bottom-3 left-3 inline-flex rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#0f2847] shadow-sm">
           {categoryLabel}
         </span>
       </Link>
 
       <div className="flex flex-1 flex-col px-1 pb-2 pt-3">
-        <Link to={detailHref} className="font-display text-base font-bold leading-[1.05] tracking-tight text-[#e6e7ea] transition-colors hover:text-[#1554f6] md:text-lg">
+        <Link to={detailHref} className="font-display text-base font-bold leading-[1.05] tracking-tight text-[#e6e7ea] transition-colors hover:text-[#ffb800] md:text-lg">
           {project.title}
         </Link>
         {project.shortPresentation ? (
-          <Link to={detailHref} className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-500 hover:text-[#061a4b]">
+          <Link to={detailHref} className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-400 hover:text-white">
             {project.shortPresentation}
           </Link>
         ) : null}
@@ -309,7 +309,7 @@ const Projects = () => {
             <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-[#ead836] sm:text-[2.65rem] md:text-6xl">
               {t("projects.title")}
             </h1>
-            <p className="typo-lead mx-auto mt-3 max-w-2xl text-sm text-slate-500 sm:text-base">
+            <p className="typo-lead mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
               {t("projects.subtitle")}
             </p>
           </motion.div>
@@ -341,7 +341,7 @@ const Projects = () => {
                   className="h-full w-full object-cover object-center rounded-xl"
                   decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#1d496af7] via-[#0f3847]/40 to-[#0c2648] rounded-xl" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1d496af7] via-night/40 to-night rounded-xl" />
               </div>
 
               {/* Top-Left Web3 Overlay Box */}
@@ -349,7 +349,7 @@ const Projects = () => {
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.45, delay: 0.36 }}
-                className="absolute left-0 top-[3%] z-10 hidden w-[25%] rounded-xl bg-[#06051a] p-4 text-white md:block"
+                className="absolute left-0 top-[3%] z-10 hidden w-[25%] rounded-xl bg-night p-4 text-white md:block"
               >
                 <p className="font-display text-[clamp(1.5rem,4.3vw,5rem)] font-bold leading-none">Web3</p>
                 <p className="mt-[clamp(0.35rem,1vw,1.25rem)] text-[clamp(0.5rem,0.85vw,0.9rem)] font-medium leading-snug text-white/70">
@@ -375,15 +375,15 @@ const Projects = () => {
                         "group inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-md cursor-pointer whitespace-nowrap",
                         active
                           ? "bg-[#ffb800] text-[#0f2847] shadow-[0_0_18px_rgba(255,184,0,0.5)] scale-105"
-                          : "border border-white/20 bg-[#0f2847]/85 text-white backdrop-blur-md hover:border-[#ffb800]/80 hover:bg-[#ffb800] hover:text-[#0f2847] hover:scale-105"
+                          : "border border-white/20 bg-night-card/85 text-white backdrop-blur-md hover:border-[#ffb800]/80 hover:bg-[#ffb800] hover:text-[#0f2847] hover:scale-105"
                       )}
                     >
                       <span
                         className={cn(
                           "h-2 w-2 rounded-full transition-colors shrink-0",
                           active
-                            ? "bg-[#0f2847]"
-                            : "bg-[#ffb800] group-hover:bg-[#0f2847]"
+                            ? "bg-night-card"
+                            : "bg-[#ffb800] group-hover:bg-night-card"
                         )}
                         aria-hidden="true"
                       />
@@ -411,25 +411,25 @@ const Projects = () => {
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={t("projects.searchPlaceholder")}
                       aria-label={t("projects.searchPlaceholder")}
-                      className="w-full rounded-xl border border-[#0f2847]/15 bg-white/30 py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#1554f6]/20 dark:border-white/15 dark:bg-white/5"
+                      className="w-full rounded-xl border border-[#0f2847]/15 bg-white/30 py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#ffb800]/20 dark:border-white/15 dark:bg-white/5"
                     />
                   </div>
                   <div className="inline-flex self-end rounded-xl border border-white/75 bg-white/25 p-1 text-xs font-semibold text-[#0f2847] shadow-sm sm:self-auto dark:border-white/15 dark:bg-white/5 dark:text-white">
-                    <span className="rounded-lg bg-white/65 px-3 py-1.5 text-[#1554f6]">▦ Grille</span>
+                    <span className="rounded-lg bg-white/10 px-3 py-1.5 text-[#ffb800]">▦ Grille</span>
                     <span className="px-3 py-1.5 text-slate-400">☰ Liste</span>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span className="mr-1 text-xs font-semibold text-slate-500">Filtres :</span>
-                  <button type="button" onClick={() => selectCategory(ALL_CATEGORY)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === ALL_CATEGORY ? "border-[#1554f6] text-[#1554f6]" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#1554f6]/50 dark:border-white/15 dark:text-white"}`}>
+                  <span className="mr-1 text-xs font-semibold text-slate-400">Filtres :</span>
+                  <button type="button" onClick={() => selectCategory(ALL_CATEGORY)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === ALL_CATEGORY ? "border-[#ffb800] text-[#ffb800]" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
                     {t("projects.all")}
                   </button>
                   {categories.map((category) => (
-                    <button key={category} type="button" onClick={() => selectCategory(category)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === category ? "border-[#1554f6] text-[#1554f6]" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#1554f6]/50 dark:border-white/15 dark:text-white"}`}>
+                    <button key={category} type="button" onClick={() => selectCategory(category)} className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${activeCategory === category ? "border-[#ffb800] text-[#ffb800]" : "border-[#0f2847]/15 text-[#0f2847] hover:border-[#ffb800]/50 dark:border-white/15 dark:text-white"}`}>
                       {category}
                     </button>
                   ))}
-                  <button type="button" onClick={() => { setSearchQuery(""); selectCategory(ALL_CATEGORY); }} className="px-2 py-2 text-xs font-medium text-[#1554f6]">Réinitialiser</button>
+                  <button type="button" onClick={() => { setSearchQuery(""); selectCategory(ALL_CATEGORY); }} className="px-2 py-2 text-xs font-medium text-[#ffb800]">Réinitialiser</button>
                   <span className="ml-auto py-2 text-xs text-slate-400">{filteredProjects.length} projet{filteredProjects.length > 1 ? "s" : ""} trouvé{filteredProjects.length > 1 ? "s" : ""}</span>
                 </div>
               </div>
@@ -463,7 +463,7 @@ const Projects = () => {
                   ))}
 
                   {filteredProjects.length === 0 && (
-                    <div className="rounded-2xl border border-[#061a4b]/10 p-5 text-center text-muted-foreground sm:col-span-2 lg:col-span-3">
+                    <div className="rounded-2xl border border-white/10 p-5 text-center text-muted-foreground sm:col-span-2 lg:col-span-3">
                       {emptyMessage}
                     </div>
                   )}
@@ -472,17 +472,17 @@ const Projects = () => {
             </div>
 
             <aside className="space-y-4 xl:sticky xl:top-24">
-              <div className="rounded-2xl border border-[#ffb800]/45 p-5 text-[#2953bc]">
+              <div className="rounded-2xl border border-[#ffb800]/45 p-5 text-white">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffb800] text-base">ϟ</span>
                 <h2 className="mt-3 font-display text-lg font-bold">Vous avez un projet ?</h2>
                 <p className="mt-2 text-xs leading-relaxed text-slate-400">Nous sommes là pour vous accompagner et créer des solutions utiles pour votre communauté.</p>
                 <Link to="/about#services" className="mt-5 block rounded-xl bg-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">Découvrir nos services</Link>
               </div>
-              <div className="rounded-2xl border border-[#1554f6]/20 p-5 text-[#2b56c3]">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#1554f6]/20 text-sm text-[#1554f6]">♧</span>
+              <div className="rounded-2xl border border-[#ffb800]/20 p-5 text-white">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#ffb800]/20 text-sm text-[#ffb800]">♧</span>
                 <h2 className="mt-3 font-display text-lg font-bold">Parlez à nos experts</h2>
                 <p className="mt-2 text-xs leading-relaxed text-slate-400">Laissez-nous un message pour prendre rendez-vous avec nous.</p>
-                <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#2f5fd8]">Prendre rendez-vous</Link>
+                <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#ffb800]">Prendre rendez-vous</Link>
               </div>
             </aside>
           </div>

@@ -243,7 +243,7 @@ const About = () => {
                 transition={{ duration: 0.7 }}
                 className="space-y-4 sm:space-y-6"
               >
-                <div className="inline-flex items-center rounded-full border border-blue-400/20 bg-blue-500/10 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-blue-100">
+                <div className="inline-flex items-center rounded-full border border-white/10 bg-blue-500/10 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-blue-100">
                   <span className="whitespace-nowrap">{t("about.heroBadge")}</span>
                 </div>
 
@@ -409,8 +409,8 @@ const About = () => {
                     onClick={() => setActiveInterv(i)}
                     className={`group relative w-full rounded-none border-l-[3px] px-4 py-3.5 text-left transition-all duration-300 md:px-5 md:py-4 ${
                       active
-                        ? "border-[#ffb800] bg-[#0f2847] text-white"
-                        : "border-transparent bg-transparent text-[#0f2847] hover:border-[#ffb800]/50 hover:bg-[#0f2847]/[0.04] dark:text-[#dbeafe]"
+                        ? "border-[#ffb800] bg-night-card text-white"
+                        : "border-transparent bg-transparent text-[#0f2847] hover:border-[#ffb800]/50 hover:bg-night-card/[0.04] dark:text-zinc-400"
                     }`}
                   >
                     <span
@@ -429,7 +429,7 @@ const About = () => {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative flex h-full min-h-[280px] flex-col justify-center overflow-hidden bg-[#0f2847] px-6 py-8 text-white md:min-h-[320px] md:px-8 md:py-10">
+              <div className="relative flex h-full min-h-[280px] flex-col justify-center overflow-hidden bg-night-card px-6 py-8 text-white md:min-h-[320px] md:px-8 md:py-10">
                 <div
                   className="pointer-events-none absolute -right-16 top-0 h-40 w-40 rounded-full bg-[#ffb800]/15 blur-3xl"
                   aria-hidden
@@ -489,7 +489,7 @@ const About = () => {
               <span className="text-[#ffb800]">{t("about.servicesHighlight")}</span>
             </h2>
             <div className="mx-auto mt-4 h-[3px]  w-14 bg-[#ffb800]" aria-hidden />
-            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#0f2847]/70 dark:text-[#93c5fc]/85 md:text-lg md:leading-[1.7]">
+            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#0f2847]/70 dark:text-zinc-400 md:text-lg md:leading-[1.7]">
               {t("about.servicesDesc")}
             </p>
           </motion.div>
@@ -508,7 +508,7 @@ const About = () => {
                   transition={{ duration: 0.45, delay: i * 0.04 }}
                   viewport={{ once: true }}
                   className={`border-b border-[#0f2847]/10 last:border-b-0 dark:border-white/10 ${
-                    open ? "bg-[#0f2847] text-white" : "bg-transparent"
+                    open ? "bg-night-card text-white" : "bg-transparent"
                   }`}
                 >
                   <button
@@ -533,7 +533,7 @@ const About = () => {
                         {service.title}
                       </h3>
                       {!open && (
-                        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#0f2847]/65 dark:text-[#93c5fc]/75 md:text-[0.95rem]">
+                        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#0f2847]/65 dark:text-zinc-400 md:text-[0.95rem]">
                           {service.description}
                         </p>
                       )}
@@ -616,7 +616,7 @@ const About = () => {
               <span className="text-[#ffb800]">{t("about.teamTitleHighlight")}</span>
             </h2>
             <div className="mx-auto mt-4 h-[3px] w-14 bg-[#ffb800]" aria-hidden />
-            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#0f2847]/70 dark:text-[#93c5fc]/85 md:text-lg md:leading-[1.7]">
+            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#0f2847]/70 dark:text-zinc-400 md:text-lg md:leading-[1.7]">
               {t("about.teamIntro")}
             </p>
           </motion.div>
@@ -637,7 +637,7 @@ const About = () => {
                     viewport={{ once: true }}
                     className="flex min-h-[14rem] flex-col self-stretch md:min-h-0"
                   >
-                    <div className="flex h-full flex-col border border-[#0f2847] bg-[#0f2847] px-4 py-5 text-left text-white sm:px-5 sm:py-6">
+                    <div className="flex h-full flex-col border border-[#0f2847] bg-night-card px-4 py-5 text-left text-white sm:px-5 sm:py-6">
                       <p className="border-b border-[#ffb800]/80 pb-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#ffb800]">
                         {t("about.teamDepartments")}
                       </p>
@@ -707,7 +707,7 @@ const About = () => {
                       </div>
                     )}
                     {hasAnySocial && (
-                      <div className="absolute inset-x-0 bottom-0 flex justify-center gap-2 bg-gradient-to-t from-[#0f2847]/55 to-transparent px-2 pb-2.5 pt-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                      <div className="absolute inset-x-0 bottom-0 flex justify-center gap-2 bg-gradient-to-t from-night/55 to-transparent px-2 pb-2.5 pt-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
                         {hasX && (
                           <a
                             href={member.social.x}
@@ -747,7 +747,7 @@ const About = () => {
                   <h3 className="mt-3 text-sm font-bold leading-snug text-[#0f2847] dark:text-white md:text-[0.95rem]">
                     {member.name}
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-[#0f2847]/55 dark:text-[#93c5fc]/70 md:text-[0.8rem]">
+                  <p className="mt-1 text-xs font-medium text-[#0f2847]/55 dark:text-zinc-400 md:text-[0.8rem]">
                     {member.role}
                   </p>
                 </motion.article>
@@ -772,7 +772,7 @@ const About = () => {
               <span className="text-[#ffb800]">{t("partners.titleHighlight")}</span>
             </h2>
             <div className="mx-auto mt-4 h-[3px] w-14 bg-[#ffb800]" aria-hidden />
-            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#0f2847]/70 dark:text-[#93c5fc]/85 md:text-lg md:leading-[1.7]">
+            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#0f2847]/70 dark:text-zinc-400 md:text-lg md:leading-[1.7]">
               {t("partners.subtitle")}
             </p>
           </motion.div>
@@ -790,7 +790,7 @@ const About = () => {
                     className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb800] focus-visible:ring-offset-2"
                     aria-label={`${t("partners.visit")} — ${partner.name}`}
                   >
-                    <div className="flex h-[80px] w-[220px] items-center gap-4 rounded-2xl border border-white/10 bg-[#181a20]/60 backdrop-blur-md px-5 transition-all hover:bg-white/10 hover:scale-105 hover:border-white/20">
+                    <div className="flex h-[80px] w-[220px] items-center gap-4 rounded-2xl border border-white/10 bg-night-card/60 backdrop-blur-md px-5 transition-all hover:bg-white/10 hover:scale-105 hover:border-white/20">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center">
                         <img
                           src={partner.logo}

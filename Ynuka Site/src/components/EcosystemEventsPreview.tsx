@@ -283,7 +283,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.3, delay: idx * 0.04 }}
                       onClick={() => handleCardClick(event)}
-                      className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0d1c31]/85 p-3.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+                      className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-night-card/85 p-3.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:shadow-xl hover:-translate-y-1 cursor-pointer"
                     >
                       {/* Media Header with Badges */}
                       <div>
@@ -358,7 +358,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
           {/* Right Column: 3 Sidebar Modules */}
           <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-4">
             {/* Widget 1: Trending Now */}
-            <div className="rounded-2xl border border-white/10 bg-[#0d1c31]/85 p-5 shadow-sm backdrop-blur-md">
+            <div className="rounded-2xl border border-white/10 bg-night-card/85 p-5 shadow-sm backdrop-blur-md">
               <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
                 <h3 className="font-display text-sm font-bold text-white tracking-tight">
                   Trending Now
@@ -393,7 +393,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
             </div>
 
             {/* Widget 2: Get the Daily Briefing */}
-            <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-[#091b36] to-[#071326] p-5 text-white shadow-md">
+            <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-night to-night p-5 text-white shadow-md">
               <div className="flex items-center gap-2 text-[#ffb800] mb-2">
                 <Sparkles className="h-4 w-4" />
                 <span className="text-[10px] font-bold uppercase tracking-widest">Newsletter Hub</span>

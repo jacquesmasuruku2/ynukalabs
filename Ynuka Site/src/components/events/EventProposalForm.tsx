@@ -246,7 +246,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
 
   if (done) {
     return (
-      <div className="mx-auto max-w-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-700 dark:bg-[#0c1a2e] sm:p-8">
+      <div className="mx-auto max-w-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-700 dark:bg-night-card sm:p-8">
         <h2 className="text-xl font-bold text-[#0f2847] dark:text-white">
           {t("events.proposalSuccessTitle")}
         </h2>
@@ -264,7 +264,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
   const showOnline = form.format === "online" || form.format === "hybrid";
 
   return (
-    <div className="mx-auto max-w-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#0c1a2e] sm:p-8">
+    <div className="mx-auto max-w-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-night-card sm:p-8">
       <div className="mb-6 text-center">
         <h2 className="text-xl font-bold text-[#0f2847] dark:text-white">{t("events.navPropose")}</h2>
         <p className="mx-auto mt-2 max-w-lg text-sm text-[#315795] dark:text-slate-400">
@@ -410,7 +410,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
             onClick={() => fileInputRef.current?.click()}
             className="flex w-full items-center gap-3 border border-dashed border-[#ffb800]/70 bg-[#ffb800]/5 p-3 text-left transition-colors hover:bg-[#ffb800]/10"
           >
-            <span className="flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden bg-[#0f2847]/10">
+            <span className="flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden bg-night-card/10">
               {imagePreview ? (
                 <img src={imagePreview} alt="" className="h-full w-full object-cover" />
               ) : (
@@ -595,8 +595,8 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
             <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#0f2847]/60 dark:text-slate-400">
               {t("events.proposalPreview")}
             </p>
-            <div className="overflow-hidden rounded-card border border-slate-200 bg-white dark:border-slate-700 dark:bg-[#0c1a2e]">
-              <div className="aspect-[16/10] bg-[#0f2847]/10">
+            <div className="overflow-hidden rounded-card border border-slate-200 bg-white dark:border-slate-700 dark:bg-night-card">
+              <div className="aspect-[16/10] bg-night-card/10">
                 {imagePreview ? (
                   <img src={imagePreview} alt="" className="h-full w-full object-cover" />
                 ) : (

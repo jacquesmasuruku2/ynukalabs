@@ -195,8 +195,8 @@ const EventDetail = () => {
     ));
 
   return (
-    <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-[#0a1628]">
-      <header className="border-b border-[#0f2847]/15 bg-[#0f2847] text-white">
+    <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
+      <header className="border-b border-[#0f2847]/15 bg-night-card text-white">
         <div className="mx-auto max-w-3xl px-4 py-5 sm:px-6 md:py-6">
           <Link
             to="/events#agenda"
@@ -235,12 +235,12 @@ const EventDetail = () => {
               <img
                 src={event.imageUrl}
                 alt={title}
-                className="max-h-[32rem] w-full object-contain object-center bg-[#0f2847]/5"
+                className="max-h-[32rem] w-full object-contain object-center bg-night-card/5"
               />
             </div>
           ) : null}
 
-          <div className="mb-8 grid gap-5 rounded-card border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#0c1a2e] sm:grid-cols-2">
+          <div className="mb-8 grid gap-5 rounded-card border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-night-card sm:grid-cols-2">
             <div className="flex gap-3">
               <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-[#ffb800]" aria-hidden />
               <DetailRow label={t("events.dateLabel")} value={dateDisplay} />
@@ -300,7 +300,7 @@ const EventDetail = () => {
           )}
 
           {eventIsPast ? (
-            <div className="space-y-4 border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#0c1a2e]">
+            <div className="space-y-4 border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-night-card">
               <p className="text-sm font-semibold text-[#0f2847] dark:text-white">
                 {t("events.registrationClosed")}
               </p>
@@ -328,7 +328,7 @@ const EventDetail = () => {
             upcomingRegister
           )}
 
-          <aside className="mt-10 overflow-hidden rounded-card border-2 border-[#ffb800] bg-[#0f2847] text-white">
+          <aside className="mt-10 overflow-hidden rounded-card border-2 border-[#ffb800] bg-night-card text-white">
             <div className="flex flex-col items-center gap-3 px-5 py-5 text-center sm:flex-row sm:justify-between sm:text-left sm:px-6">
               <p className="text-sm font-extrabold sm:text-base">{t("events.supportThisEvent")}</p>
               <Link
@@ -368,7 +368,7 @@ const EventDetail = () => {
               {user.avatar ? (
                 <img src={user.avatar} alt="" className="h-10 w-10 rounded-full object-cover" />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0f2847] text-sm font-bold text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-night-card text-sm font-bold text-white">
                   {user.name.slice(0, 1).toUpperCase()}
                 </div>
               )}

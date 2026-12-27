@@ -71,7 +71,7 @@ function ValidatorCard({
     <motion.article
       {...fadeUp}
       transition={{ ...fadeUp.transition, delay: index * 0.1 }}
-      className="group relative flex h-full flex-col rounded-[1.25rem] border border-white/[0.08] bg-[#0b1220]/55 p-5 shadow-[0_18px_50px_-32px_rgba(0,0,0,0.85)] backdrop-blur-md transition-[border-color,background-color,transform] duration-300 hover:border-white/20 hover:bg-[#0b1220]/70 sm:p-6"
+      className="group relative flex h-full flex-col rounded-[1.25rem] border border-white/[0.08] bg-night-card/55 p-5 shadow-[0_18px_50px_-32px_rgba(0,0,0,0.85)] backdrop-blur-md transition-[border-color,background-color,transform] duration-300 hover:border-white/20 hover:bg-night-card/70 sm:p-6"
     >
       <div className="flex items-start gap-4">
         <div

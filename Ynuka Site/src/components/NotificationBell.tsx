@@ -171,7 +171,7 @@ export default function NotificationBell() {
       </button>
 
       {open ? (
-        <div className="absolute right-0 z-[60] mt-2 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-md border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-[#0c1a2e]">
+        <div className="absolute right-0 z-[60] mt-2 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-md border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-night-card">
           <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2.5 dark:border-slate-700">
             <p className="text-sm font-semibold text-[#0f2847] dark:text-white">Notifications</p>
             {unread > 0 ? (

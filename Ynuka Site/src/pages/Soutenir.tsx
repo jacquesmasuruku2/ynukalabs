@@ -170,8 +170,8 @@ const Soutenir = () => {
   };
 
   return (
-    <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-[#0a1628]">
-      <header className="border-b border-[#0f2847]/15 bg-[#0f2847] text-white">
+    <div className="min-h-[70vh] bg-[#f7f8fa] dark:bg-night">
+      <header className="border-b border-[#0f2847]/15 bg-night-card text-white">
         <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6 md:px-8">
           <Link
             to="/events#agenda"
@@ -192,7 +192,7 @@ const Soutenir = () => {
       </header>
 
       <main className="mx-auto max-w-[880px] px-4 py-7 sm:px-6 md:py-9">
-        <section className="bg-white p-5 dark:bg-[#0c1a2e] sm:p-6">
+        <section className="bg-white p-5 dark:bg-night-card sm:p-6">
           <h2 className="text-center text-lg font-extrabold text-[#0f2847] dark:text-white">
             {t("support.destinationTitle")}
           </h2>
@@ -219,7 +219,7 @@ const Soutenir = () => {
       </main>
 
       <Dialog open={!!openDest} onOpenChange={closeDialog}>
-        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto border-[#0f2847]/20 bg-white dark:bg-[#0c1a2e]">
+        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto border-[#0f2847]/20 bg-white dark:bg-night-card">
           {openDest ? (
             <>
               <DialogHeader>
@@ -254,14 +254,14 @@ const Soutenir = () => {
                               className={cn(
                                 "group flex w-full gap-3 border p-3.5 text-left transition-colors",
                                 active
-                                  ? "border-[#ffb800] bg-[#0f2847] text-white"
+                                  ? "border-[#ffb800] bg-night-card text-white"
                                   : "border-slate-200 bg-[#f7f8fa] hover:border-[#ffb800]/80 dark:border-slate-600 dark:bg-slate-900"
                               )}
                             >
                               <span
                                 className={cn(
                                   "flex h-10 w-10 shrink-0 items-center justify-center",
-                                  active ? "bg-[#ffb800] text-[#0f2847]" : "bg-[#0f2847] text-[#ffb800]"
+                                  active ? "bg-[#ffb800] text-[#0f2847]" : "bg-night-card text-[#ffb800]"
                                 )}
                               >
                                 <Icon className="h-5 w-5" aria-hidden />

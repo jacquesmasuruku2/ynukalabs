@@ -21,10 +21,10 @@ const Layout = ({ children }: { children: ReactNode }) => {
   const isHome = pathname === "/";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0f2847] text-foreground transition-colors duration-300 dark:bg-background relative">
+    <div className="min-h-screen flex flex-col bg-night-card text-foreground transition-colors duration-300 dark:bg-background relative">
       <div className="fixed inset-0 z-[-1] opacity-80 pointer-events-none">
         <CursorRingField 
-          background="#0f2847" 
+          background="#000000" 
           colors={["#ffb800", "#00e7df", "#a855f7"]} 
           density={250}
         />

@@ -12,11 +12,11 @@
   --light-muted: hsl(var(--muted-foreground));
 
   /* Horizonte Claro (secondaire) + Sol de Minas (or) */
-  --accent-orange: hsl(230 42% 55%);
+  --accent-orange: #ffb800;
   --accent-red: #e74c3c;
   --accent-yellow: #ffb800;
   --accent-logo-yellow: #ffb800;
-  --accent-logo-blue: hsl(230 42% 55%);
+  --accent-logo-blue: #ffb800;
   --accent-beige: #ffffff;
 
   --on-card: #0a0a0a;
@@ -285,7 +285,7 @@
   left: 6px;
   top: 2px;
   border-radius: 42px 16px 16px 16px;
-  background: #0f2847;
+  background: #1b1926;
 }
 
 .mission-visual-grid::after {
@@ -294,7 +294,7 @@
   right: 2px;
   bottom: 0;
   border-radius: 16px 16px 42px 16px;
-  background: #0f2847;
+  background: #1b1926;
 }
 
 .mission-visual-blob--tr {
@@ -372,7 +372,7 @@
 /* Base marine + décalage jaune sur le même coin */
 .mv-corner::before {
   inset: 0;
-  background: #0f2847;
+  background: #1b1926;
 }
 
 .mv-corner::after {
@@ -418,7 +418,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 22px;
-  background: #0f2847;
+  background: #1b1926;
   border: 1px solid rgba(20, 46, 88, 0.1);
 }
 
@@ -761,8 +761,8 @@
   max-height: min(86vh, 860px);
   overflow-y: auto;
   border-radius: 16px;
-  border: 1px solid rgba(104, 156, 255, 0.35);
-  background: linear-gradient(160deg, #0f2f76 0%, #08204f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(160deg, #1b1926 0%, #0a0910 100%);
   box-shadow: none;
   padding: 26px 24px 20px;
   animation: servicePopupIn 0.28s ease-out;
