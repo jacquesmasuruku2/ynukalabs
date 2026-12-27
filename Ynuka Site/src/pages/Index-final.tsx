@@ -166,98 +166,14 @@ const Index = () => {
       navigate("/luma-events");
       return;
     }
-    if (event.id && !event.id.startsWith("preview-")) {
+    if (event.id) {
       navigate(`/events/${event.id}`);
       return;
     }
     navigate("/events");
   };
 
-  const fallbackEvents = useMemo<Event[]>(() => {
-    const locale = i18n.language === "fr" ? "fr-FR" : "en-US";
-    const formatDate = (iso: string) =>
-      new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
-    return [
-      {
-        id: "preview-1",
-        title: t("events.event1Title"),
-        date: formatDate("2026-10-18"),
-        type: t("events.workshop"),
-        location: "Goma Innovation Center",
-        time: "14:00 - 18:00",
-        image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop",
-        description: t("events.event1Desc"),
-        fullDescription: t("events.event1Desc"),
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2026-10-18",
-      },
-      {
-        id: "preview-2",
-        title: t("events.event2Title"),
-        date: formatDate("2026-11-08"),
-        type: t("events.hackathon"),
-        location: "Virunga Tech Park",
-        time: "09:00 - 20:00",
-        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop",
-        description: t("events.event2Desc"),
-        fullDescription: t("events.event2Desc"),
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2026-11-08",
-      },
-      {
-        id: "preview-3",
-        title: t("events.event3Title"),
-        date: formatDate("2026-12-05"),
-        type: t("events.meetup"),
-        location: "Ynuka Labs, Goma",
-        time: "17:00 - 19:00",
-        image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&h=600&fit=crop",
-        description: t("events.event3Desc"),
-        fullDescription: t("events.event3Desc"),
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2026-12-05",
-      },
-      {
-        id: "preview-4",
-        title: "Web3 Pitch Night",
-        date: formatDate("2027-01-15"),
-        type: "Pitch",
-        location: "Kivu Tech Hub",
-        time: "18:00 - 21:00",
-        image: "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?w=800&h=600&fit=crop",
-        description: "Une soirée dédiée aux startups Web3 pour présenter leurs projets devant un panel d'investisseurs locaux et internationaux.",
-        fullDescription: "Une soirée dédiée aux startups Web3 pour présenter leurs projets devant un panel d'investisseurs locaux et internationaux.",
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2027-01-15",
-      },
-      {
-        id: "preview-5",
-        title: "Masterclass Blockchain Basics",
-        date: formatDate("2027-02-10"),
-        type: "Masterclass",
-        location: "Ynuka Labs, Goma",
-        time: "10:00 - 15:00",
-        image: "https://images.unsplash.com/photo-1639762681485-074b7f4ec8e5?w=800&h=600&fit=crop",
-        description: "Apprenez les bases de la technologie blockchain et comment elle transforme les secteurs clés en Afrique.",
-        fullDescription: "Apprenez les bases de la technologie blockchain et comment elle transforme les secteurs clés en Afrique.",
-        isPast: false,
-        recapUrl: null,
-        youtubeUrl: null,
-        sortDate: "2027-02-10",
-      },
-    ];
-  }, [t, i18n.language]);
-
   useEffect(() => {
-    setUpcomingEvents(fallbackEvents.slice(0, 4));
     const fetchUpcoming = async () => {
       try {
         const result = await withTimeout(
@@ -288,13 +204,13 @@ const Index = () => {
           timezone: event.timezone,
           sortDate: event.sortDate,
         }));
-        setUpcomingEvents(preview.length > 0 ? preview : fallbackEvents.slice(0, 4));
+        setUpcomingEvents(preview);
       } catch {
-        setUpcomingEvents(fallbackEvents.slice(0, 4));
+        setUpcomingEvents([]);
       }
     };
     void fetchUpcoming();
-  }, [i18n.language, fallbackEvents, t]);
+  }, [i18n.language, t]);
 
   const [latestBlogPosts, setLatestBlogPosts] = useState<HomeBlogPost[]>([]);
   const [blogPostsLoading, setBlogPostsLoading] = useState(true);
@@ -629,6 +545,7 @@ const Index = () => {
       <EcosystemGalaxy />
 
       {/* Events — compact editorial carousel */}
+      {upcomingEvents.length > 0 && (
       <ModernSectionWrapper className="py-10 md:py-14">
         <div id="upcoming-events" className="relative">
           <motion.div
@@ -647,9 +564,6 @@ const Index = () => {
             </div>
 
             <UpcomingEventsCarousel events={upcomingEvents} onRegister={handleOpenModal} />
-            {upcomingEvents.length === 0 && (
-              <p className="text-center text-muted-foreground">{t("home.noEvents")}</p>
-            )}
 
             <div className="mt-8 text-center">
               <ModernButton
@@ -664,6 +578,7 @@ const Index = () => {
           </motion.div>
         </div>
       </ModernSectionWrapper>
+      )}
 
       {/* Opportunities from the published database content */}
       <OpportunitiesSection />

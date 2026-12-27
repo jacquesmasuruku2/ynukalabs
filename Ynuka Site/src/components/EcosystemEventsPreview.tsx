@@ -5,10 +5,7 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   Bookmark,
-  Calendar,
-  MapPin,
   Send,
-  Radio,
   Check,
   Sparkles,
 } from "lucide-react";
@@ -17,99 +14,6 @@ import {
   loadMergedCarouselEvents,
   type UnifiedCarouselEvent,
 } from "@/services/events/eventsCatalog";
-
-const FALLBACK_EVENTS: UnifiedCarouselEvent[] = [
-  {
-    id: "event-1",
-    title: "Introduction au Web3, Blockchain & Smart Contracts",
-    date: "18 Octobre 2026",
-    type: "Workshop",
-    location: "Goma Innovation Center",
-    time: "14:00 - 18:00",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop",
-    description: "Atelier pratique pour comprendre l'architecture décentralisée et coder son premier smart contract.",
-    fullDescription: "Atelier pratique pour comprendre l'architecture décentralisée et coder son premier smart contract.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2026-10-18",
-    source: "site",
-  },
-  {
-    id: "event-2",
-    title: "Hackathon Goma Web3 Build : Solutions Locales",
-    date: "08 Novembre 2026",
-    type: "Hackathon",
-    location: "Virunga Tech Park",
-    time: "09:00 - 20:00",
-    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop",
-    description: "48 heures pour concevoir des applications décentralisées au service de l'agriculture et de l'environnement.",
-    fullDescription: "48 heures pour concevoir des applications décentralisées au service de l'agriculture et de l'environnement.",
-    isPast: false,
-    isLive: true,
-    sortDate: "2026-11-08",
-    source: "site",
-  },
-  {
-    id: "event-3",
-    title: "Meetup Communauté Cardano & Ynuka Labs Hub",
-    date: "05 Décembre 2026",
-    type: "Meetup",
-    location: "Ynuka Labs, Goma",
-    time: "17:00 - 19:00",
-    image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&h=600&fit=crop",
-    description: "Échanges ouverts sur les actualités de la blockchain, la gouvernance participative et le networking.",
-    fullDescription: "Échanges ouverts sur les actualités de la blockchain, la gouvernance participative et le networking.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2026-12-05",
-    source: "site",
-  },
-  {
-    id: "event-4",
-    title: "Web3 Pitch Night : Présentation des Projets Incubés",
-    date: "15 Janvier 2027",
-    type: "Pitch",
-    location: "Kivu Tech Hub",
-    time: "18:00 - 21:00",
-    image: "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?w=800&h=600&fit=crop",
-    description: "Soirée de présentation devant un panel de mentors, investisseurs et partenaires de l'écosystème.",
-    fullDescription: "Soirée de présentation devant un panel de mentors, investisseurs et partenaires de l'écosystème.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2027-01-15",
-    source: "site",
-  },
-  {
-    id: "event-5",
-    title: "Masterclass Blockchain Basics & Sécurité Numérique",
-    date: "10 Février 2027",
-    type: "Workshop",
-    location: "Ynuka Labs, Goma",
-    time: "10:00 - 15:00",
-    image: "https://images.unsplash.com/photo-1639762681485-074b7f4ec8e5?w=800&h=600&fit=crop",
-    description: "Fondamentaux de la cryptographie, gestion des portefeuilles et sécurité des transactions on-chain.",
-    fullDescription: "Fondamentaux de la cryptographie, gestion des portefeuilles et sécurité des transactions on-chain.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2027-02-10",
-    source: "site",
-  },
-  {
-    id: "event-6",
-    title: "Atelier Agriculture Régénérative & Traçabilité Web3",
-    date: "02 Mars 2027",
-    type: "Web3",
-    location: "Hub Régional Goma",
-    time: "14:00 - 17:30",
-    image: "https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=800&h=600&fit=crop",
-    description: "Comment la blockchain révolutionne la chaîne de valeur agricole et la certification carbone en RDC.",
-    fullDescription: "Comment la blockchain révolutionne la chaîne de valeur agricole et la certification carbone en RDC.",
-    isPast: false,
-    isLive: false,
-    sortDate: "2027-03-02",
-    source: "site",
-  },
-];
 
 export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: boolean }) => {
   const { t, i18n } = useTranslation();
@@ -144,18 +48,6 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
     };
   }, [i18n.language, t]);
 
-  // Merge live items with fallback to ensure we always have 6 rich cards + sidebar
-  const allEvents = useMemo(() => {
-    if (items.length >= 6) return items;
-    const combined = [...items];
-    for (const fb of FALLBACK_EVENTS) {
-      if (!combined.some((ev) => ev.title.toLowerCase() === fb.title.toLowerCase())) {
-        combined.push(fb);
-      }
-    }
-    return combined;
-  }, [items]);
-
   const categories = useMemo(() => {
     return [
       { id: "all", label: "All" },
@@ -168,8 +60,8 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
   }, []);
 
   const filteredEvents = useMemo(() => {
-    if (activeFilter === "all") return allEvents;
-    return allEvents.filter((ev) => {
+    if (activeFilter === "all") return items;
+    return items.filter((ev) => {
       const typeStr = (ev.type || "").toLowerCase();
       const titleStr = ev.title.toLowerCase();
       if (activeFilter === "workshop") return typeStr.includes("workshop") || typeStr.includes("atelier");
@@ -179,15 +71,15 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
       if (activeFilter === "pitch") return typeStr.includes("pitch") || typeStr.includes("masterclass");
       return true;
     });
-  }, [allEvents, activeFilter]);
+  }, [items, activeFilter]);
 
   const mainSixEvents = useMemo(() => {
     return filteredEvents.slice(0, 6);
   }, [filteredEvents]);
 
   const trendingEvents = useMemo(() => {
-    return allEvents.slice(0, 5);
-  }, [allEvents]);
+    return items.slice(0, 5);
+  }, [items]);
 
   const toggleBookmark = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -210,7 +102,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
   };
 
   const handleCardClick = (event: UnifiedCarouselEvent) => {
-    if (event.id && !event.id.startsWith("preview-") && !event.id.startsWith("luma-") && !event.id.startsWith("event-")) {
+    if (event.id && !event.id.startsWith("luma-")) {
       navigate(`/events/${event.id}`);
     } else if (event.viewUrl) {
       window.open(event.viewUrl, "_blank", "noopener,noreferrer");
@@ -266,6 +158,11 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 items-start">
           {/* Left Column: 6 Cards in 2 rows x 3 cols */}
           <div className="lg:col-span-8">
+            {mainSixEvents.length === 0 && (
+              <p className="rounded-2xl border border-dashed border-ink/15 px-6 py-16 text-center text-sm text-ink/60">
+                {loading ? t("common.loading") : t("home.noEvents")}
+              </p>
+            )}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
               <AnimatePresence mode="popLayout">
                 {mainSixEvents.map((event, idx) => {
@@ -358,6 +255,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
           {/* Right Column: 3 Sidebar Modules */}
           <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-4">
             {/* Widget 1: Trending Now */}
+            {trendingEvents.length > 0 && (
             <div className="rounded-2xl border border-ink/10 bg-night-card/85 p-5 shadow-sm backdrop-blur-md">
               <div className="mb-4 flex items-center justify-between border-b border-ink/10 pb-3">
                 <h3 className="font-display text-sm font-bold text-ink tracking-tight">
@@ -391,6 +289,7 @@ export const EcosystemEventsPreview = ({ showDivider = false }: { showDivider?: 
                 ))}
               </div>
             </div>
+            )}
 
             {/* Widget 2: Get the Daily Briefing */}
             <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-night to-night p-5 text-ink shadow-md">
