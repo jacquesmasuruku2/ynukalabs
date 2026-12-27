@@ -243,15 +243,15 @@ const About = () => {
                 transition={{ duration: 0.7 }}
                 className="space-y-4 sm:space-y-6"
               >
-                <div className="inline-flex items-center rounded-full border border-white/10 bg-blue-500/10 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-blue-100">
+                <div className="inline-flex items-center rounded-full border border-white/10 bg-black/40 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white/80">
                   <span className="whitespace-nowrap">{t("about.heroBadge")}</span>
                 </div>
 
                 <h1 className="typo-page-title font-bold text-white">
-                  {t("about.title")} <span className="text-blue-400">{t("about.titleHighlight")}</span>
+                  {t("about.title")} <span className="text-[#ffb800]">{t("about.titleHighlight")}</span>
                 </h1>
 
-                <p className="typo-lead max-w-xl text-justify text-blue-50/90">
+                <p className="typo-lead max-w-xl text-justify text-white/80">
                   {t("about.heroDesc")}
                 </p>
 
@@ -310,7 +310,7 @@ const About = () => {
                   />
                 </motion.div>
 
-                <div className="absolute -left-12 -bottom-12 w-32 sm:w-40 md:w-48 lg:w-48 h-32 sm:h-40 md:h-48 lg:h-48 rounded-full bg-blue-500/15 blur-2xl hidden sm:block" />
+                <div className="absolute -left-12 -bottom-12 w-32 sm:w-40 md:w-48 lg:w-48 h-32 sm:h-40 md:h-48 lg:h-48 rounded-full bg-[#ffb800]/10 blur-2xl hidden sm:block" />
               </div>
             </div>
           </div>
@@ -568,7 +568,7 @@ const About = () => {
                               initial={{ opacity: 0, y: 8 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.35, delay: 0.35 }}
-                              className="mt-6 inline-flex items-center gap-2 border border-[#ffb800] bg-[#ffb800] px-4 py-2.5 text-sm font-bold text-[#111111] transition hover:brightness-105"
+                              className="rounded-full mt-6 inline-flex items-center gap-2 border border-[#ffb800] bg-[#ffb800] px-4 py-2.5 text-sm font-bold text-[#111111] transition hover:brightness-105"
                             >
                               {t("about.serviceContactCta")}
                               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -637,7 +637,7 @@ const About = () => {
                     viewport={{ once: true }}
                     className="flex min-h-[14rem] flex-col self-stretch md:min-h-0"
                   >
-                    <div className="flex h-full flex-col border border-[#0f2847] bg-night-card px-4 py-5 text-left text-white sm:px-5 sm:py-6">
+                    <div className="flex h-full flex-col border border-white/10 bg-night-card px-4 py-5 text-left text-white sm:px-5 sm:py-6">
                       <p className="border-b border-[#ffb800]/80 pb-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#ffb800]">
                         {t("about.teamDepartments")}
                       </p>
@@ -831,7 +831,7 @@ const About = () => {
           >
             <a
               href={`/contact?subject=${encodeURIComponent(t("partners.becomeCta"))}`}
-              className="inline-flex items-center gap-2 border border-[#ffb800] bg-[#ffb800] px-5 py-2.5 text-sm font-bold text-[#111111] transition hover:brightness-105 rounded-xl"
+              className="inline-flex items-center gap-2 border border-[#ffb800] bg-[#ffb800] px-5 py-2.5 text-sm font-bold text-[#111111] transition hover:brightness-105 rounded-full"
             >
               {t("partners.becomeCta")}
               <ArrowRight className="h-4 w-4" aria-hidden />

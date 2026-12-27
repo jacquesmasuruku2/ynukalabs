@@ -82,7 +82,7 @@ const LumaEvents = () => {
             href={lumaPageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#ffb800] px-4 py-2.5 text-sm font-bold text-[#0f2847] transition-opacity hover:opacity-90 sm:w-auto"
+            className="rounded-full inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#ffb800] px-4 py-2.5 text-sm font-bold text-[#0f2847] transition-opacity hover:opacity-90 sm:w-auto"
           >
             {t("events.lumaOpenExternal")}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />

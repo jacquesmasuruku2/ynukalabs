@@ -105,7 +105,7 @@ export function EventSlideCard({
   const pastBtnClass =
     pastCta?.tone === "past"
       ? "w-full rounded-xl !px-3 !py-2 text-xs font-bold !bg-night-raised !text-white hover:!bg-night-raised !border !border-white/10 shadow-sm transition-colors"
-      : "w-full rounded-xl !bg-[#ffb800] !px-3 !py-2 text-xs font-bold !text-[#0f2847] hover:!bg-[#e6a600] shadow-sm transition-colors";
+      : "w-full rounded-full !bg-[#ffb800] !px-3 !py-2 text-xs font-bold !text-[#0f2847] hover:!bg-[#e6a600] shadow-sm transition-colors";
 
   const handleCardClick = () => {
     if (onSelect) {
@@ -168,7 +168,7 @@ export function EventSlideCard({
           variant="primary"
           size="sm"
           href={externalRegisterHref}
-          className="w-full rounded-xl bg-[#ffb800] !px-3 !py-2 text-xs font-bold text-[#0f2847] hover:bg-[#e6a600] transition-colors shadow-sm"
+          className="w-full rounded-full bg-[#ffb800] !px-3 !py-2 text-xs font-bold text-[#0f2847] hover:bg-[#e6a600] transition-colors shadow-sm"
         >
           {event.isLive ? t("events.joinLive") : t("home.registerNow")}
           <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
@@ -179,7 +179,7 @@ export function EventSlideCard({
         <ModernButton
           variant="primary"
           size="sm"
-          className="w-full rounded-xl bg-[#ffb800] !px-3 !py-2 text-xs font-bold text-[#0f2847] hover:bg-[#e6a600] transition-colors shadow-sm"
+          className="w-full rounded-full bg-[#ffb800] !px-3 !py-2 text-xs font-bold text-[#0f2847] hover:bg-[#e6a600] transition-colors shadow-sm"
           onClick={onRegister}
         >
           {event.isLive ? t("events.joinLive") : t("home.registerNow")}

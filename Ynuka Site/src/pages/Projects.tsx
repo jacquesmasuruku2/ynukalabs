@@ -474,13 +474,13 @@ const Projects = () => {
             <aside className="space-y-4 xl:sticky xl:top-24">
               <div className="rounded-2xl border border-[#ffb800]/45 p-5 text-white">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffb800] text-base">ϟ</span>
-                <h2 className="mt-3 font-display text-lg font-bold">Vous avez un projet ?</h2>
+                <h2 className="mt-3 font-display !text-lg font-bold">Vous avez un projet ?</h2>
                 <p className="mt-2 text-xs leading-relaxed text-slate-400">Nous sommes là pour vous accompagner et créer des solutions utiles pour votre communauté.</p>
-                <Link to="/about#services" className="mt-5 block rounded-xl bg-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">Découvrir nos services</Link>
+                <Link to="/about#services" className="mt-5 block rounded-full bg-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#061a4b]">Découvrir nos services</Link>
               </div>
               <div className="rounded-2xl border border-[#ffb800]/20 p-5 text-white">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#ffb800]/20 text-sm text-[#ffb800]">♧</span>
-                <h2 className="mt-3 font-display text-lg font-bold">Parlez à nos experts</h2>
+                <h2 className="mt-3 font-display !text-lg font-bold">Parlez à nos experts</h2>
                 <p className="mt-2 text-xs leading-relaxed text-slate-400">Laissez-nous un message pour prendre rendez-vous avec nous.</p>
                 <Link to="/contact" className="mt-5 block rounded-xl border border-[#ffb800] px-3 py-3 text-center text-xs font-bold text-[#ffb800]">Prendre rendez-vous</Link>
               </div>

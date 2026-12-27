@@ -22,6 +22,7 @@ import { BlurFade } from "@/components/motion/BlurFade";
 import { RotatingText } from "@/components/motion/RotatingText";
 import { FallingPills, type Pill } from "@/components/motion/FallingPills";
 import { LogoMarquee, type MarqueeLogo } from "@/components/motion/LogoMarquee";
+import { HeroFinder } from "@/components/motion/HeroFinder";
 import { ConnectCta } from "@/components/motion/ConnectCta";
 import { EcosystemGalaxy } from "@/components/motion/EcosystemGalaxy";
 import { TiltOnScroll } from "@/components/motion/TiltOnScroll";
@@ -161,7 +162,7 @@ const HomeStatCounter = ({ value, suffix }: { value: number; suffix: string }) =
   });
 
   return (
-    <div ref={elementRef} className="gradient-text text-2xl font-extrabold leading-none tracking-tight lg:text-3xl" aria-label={`${value}${suffix}`}>
+    <div ref={elementRef} className="yn-figure gradient-text tabular-nums" aria-label={`${value}${suffix}`}>
       {count.toLocaleString("fr-FR")}{suffix}
     </div>
   );
@@ -672,18 +673,19 @@ const Index = () => {
     <div className="relative min-h-screen text-foreground transition-colors duration-300">
       {/* Hero */}
       <section
-        className="relative min-h-[95vh] flex items-center overflow-hidden bg-transparent pt-32 md:pt-40"
+        className="relative flex min-h-screen items-center overflow-hidden bg-night pb-14 pt-36 md:pt-40"
         ref={heroRef}
       >
         <div className="absolute inset-0 overflow-hidden">
           <iframe
             src="https://www.youtube.com/embed/3Lp9Zj2tSRo?autoplay=1&mute=1&loop=1&controls=0&playlist=3Lp9Zj2tSRo&showinfo=0&modestbranding=1&iv_load_policy=3&disablekb=1&rel=0&fs=0"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] min-h-full w-[177.78%] min-w-full max-w-none -translate-x-1/2 -translate-y-1/2 md:h-[150%] md:w-[200%] opacity-80 mix-blend-luminosity"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] min-h-full w-[177.78%] min-w-full max-w-none -translate-x-1/2 -translate-y-1/2 md:h-[150%] md:w-[200%] opacity-35 mix-blend-luminosity"
             allow="autoplay; encrypted-media"
             title="Ynuka Labs"
             tabIndex={-1}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-night/60 via-night/40 to-night/90" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgb(0_0_0/0.35),#000_100%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-night" />
         </div>
 
         <Container className="relative z-10 w-full">
@@ -692,42 +694,40 @@ const Index = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-8 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-6 py-2.5 text-[0.9rem] font-medium text-white/90 backdrop-blur-md shadow-sm"
+              className="mb-8 inline-flex items-center rounded-full border border-white/15 whitespace-nowrap bg-black/40 px-3.5 py-2 text-[0.68rem] font-medium text-white/80 backdrop-blur-md sm:px-4 sm:text-sm"
             >
               <span className="yn-dot mr-3" aria-hidden="true" />
-              <span className="mr-1.5">Hub d'Innovation Web3 :</span>
-              <RotatingText words={heroWords} />
+              {t("home.heroBadge")}
             </motion.div>
 
-            <h1
-              ref={titleRef}
-              className="font-display text-[clamp(3.5rem,8vw,6.5rem)] leading-[1.1] tracking-tight font-extrabold text-white mb-6"
-            >
-              Ynuka <span className="text-[#ffb800]">Labs</span>
+            <h1 ref={titleRef} className="yn-hero-title font-display mb-6 text-white">
+              {t("home.heroTitle")}
+              <br />
+              <RotatingText words={heroWords} interval={3000} wordClassName="yn-gradient-text" />
             </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-sans text-[clamp(1.1rem,2vw,1.25rem)] font-normal text-white/90 max-w-4xl mb-12 leading-relaxed"
+              className="mb-8 max-w-2xl text-balance font-sans text-base font-normal leading-relaxed text-zinc-400 md:text-xl"
             >
-              Former la prochaine génération de builders blockchain en RDC à travers l'éducation, l'incubation et la communauté.
+              {t("home.heroSubtitle")}
             </motion.p>
 
             <div
               ref={buttonsRef}
-              className="flex flex-col sm:flex-row gap-5 justify-center w-full sm:w-auto"
+              className="flex w-full flex-wrap justify-center gap-3"
             >
               <span className="yn-shine">
               <ModernButton
                 variant="primary"
                 size="lg"
                 href="/about"
-                className="w-full !bg-[#ffb800] !text-[#0a1128] font-bold shadow-[0_0_40px_-10px_rgba(255,184,0,0.5)] hover:shadow-[0_0_60px_-10px_rgba(255,184,0,0.7)] transition-all duration-300 px-8 py-4 h-auto rounded-xl text-[1.05rem]"
+                className="w-full !bg-[#ffb800] !text-[#0a1128] font-bold px-6 py-2.5 text-sm md:text-base"
               >
-                Découvrir Ynuka Labs
-                <ArrowRight className="ml-2 h-5 w-5" />
+                {t("home.heroCta")}
+                <ArrowRight className="ml-2 h-4 w-4" />
               </ModernButton>
               </span>
 
@@ -735,16 +735,18 @@ const Index = () => {
                 variant="outline"
                 size="lg"
                 href="/community"
-                className="bg-white/10 border-white/20 text-white hover:bg-white/20 hover:border-white/30 backdrop-blur-md font-semibold px-8 py-4 h-auto transition-all duration-300 hover:-translate-y-1 rounded-xl text-[1.05rem]"
+                className="border-white/20 bg-black/40 px-6 py-2.5 text-sm text-white hover:border-white/40 hover:bg-white/10 md:text-base"
               >
-                Rejoindre la communauté
+                {t("nav.joinOurCommunity")}
               </ModernButton>
             </div>
+
+            <HeroFinder />
 
             <a
               href="#a-propos"
               aria-label={t("home.scrollHint")}
-              className="yn-nudge mt-14 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white/80 transition-colors hover:border-[#ffb800] hover:text-[#ffb800]"
+              className="yn-nudge mt-10 flex h-10 w-10 items-center justify-center rounded-full text-white/60 transition-colors hover:border-[#ffb800] hover:text-[#ffb800]"
             >
               <ArrowDown className="h-5 w-5" />
             </a>
@@ -753,7 +755,7 @@ const Index = () => {
       </section>
 
       {/* Section About Ynuka (Transparente sans fond) */}
-      <section id="a-propos" className="py-10 md:py-16 relative z-10 text-white">
+      <section id="a-propos" className="relative z-10 py-16 text-white md:py-24">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Colonne gauche : Grille d'images */}
@@ -768,7 +770,7 @@ const Index = () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="rounded-2xl border border-white/20 bg-white/5 backdrop-blur-md p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                  <div className="yn-card p-6 flex flex-col items-center justify-center text-center shadow-lg">
                     <span className="text-4xl font-extrabold text-[#ffb800] mb-1">5+</span>
                     <span className="text-sm font-medium text-white/80 uppercase tracking-widest">Années d'Expertise</span>
                   </div>
@@ -811,7 +813,7 @@ const Index = () => {
                   variant="primary"
                   size="lg"
                   href="/about"
-                  className="!bg-[#ffb800] !text-[#0a1128] font-bold shadow-[0_0_20px_-5px_rgba(255,184,0,0.4)] hover:!bg-[#ffb800]/90 transition-all rounded-xl px-8 py-3 h-auto"
+                  className="!bg-[#ffb800] !text-[#0a1128] font-bold shadow-[0_0_20px_-5px_rgba(255,184,0,0.4)] hover:!bg-[#ffb800]/90 transition-all rounded-full px-8 py-3 h-auto"
                 >
                   En savoir plus
                 </ModernButton>
@@ -829,30 +831,21 @@ const Index = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="yn-beam bg-night-card/95 backdrop-blur-xl rounded-[2rem] p-4 md:p-6 flex flex-col md:flex-row justify-between items-stretch shadow-[0_20px_60px_-20px_rgba(168,85,247,0.35)] border border-white/10"
+          className="yn-frame yn-beam grid grid-cols-2 lg:grid-cols-4"
         >
+          <i style={{ left: 0, top: 0 }} />
+          <i style={{ left: "100%", top: 0 }} />
+          <i style={{ left: 0, top: "100%" }} />
+          <i style={{ left: "100%", top: "100%" }} />
           {[
-            { icon: Users, value: 500, suffix: "+", label: "Membres de la communauté" },
-            { icon: Calendar, value: 30, suffix: "+", label: "Événements organisés" },
-            { icon: Rocket, value: 15, suffix: "+", label: "Projets incubés" },
-            { icon: Trees, value: 10000, suffix: "+", label: "Arbres plantés" },
-          ].map((stat, i) => (
-            <div key={i} className="flex flex-col md:flex-row w-full md:flex-1 items-center">
-              {i !== 0 && (
-                <>
-                  <div className="w-full h-px bg-white/10 md:hidden my-2" />
-                  <div className="hidden md:block w-px h-12 bg-white/10" />
-                </>
-              )}
-              <div className="group flex items-center gap-5 py-3 md:py-2 px-2 md:px-6 w-full flex-1 justify-center md:justify-start transition-all hover:bg-white/5 rounded-2xl">
-                <div className="flex-shrink-0 w-14 h-14 rounded-full bg-white/5 flex items-center justify-center transition-transform group-hover:scale-110">
-                  <stat.icon className="h-6 w-6 text-white" />
-                </div>
-                <div className="flex flex-col text-left">
-                  <HomeStatCounter value={stat.value} suffix={stat.suffix} />
-                  <div className="text-xs lg:text-sm text-zinc-400 font-medium">{stat.label}</div>
-                </div>
-              </div>
+            { value: 500, suffix: "+", label: "Membres de la communauté" },
+            { value: 30, suffix: "+", label: "Événements organisés" },
+            { value: 15, suffix: "+", label: "Projets incubés" },
+            { value: 10000, suffix: "+", label: "Arbres plantés" },
+          ].map((stat) => (
+            <div key={stat.label} className="px-3 py-9 text-center md:py-12">
+              <HomeStatCounter value={stat.value} suffix={stat.suffix} />
+              <div className="mt-3 text-sm text-zinc-400">{stat.label}</div>
             </div>
           ))}
         </motion.div>
@@ -869,7 +862,7 @@ const Index = () => {
       </section>
 
       {/* Section Solutions / Projets Phares */}
-      <section className="overflow-x-clip py-10 md:py-16 relative z-10 text-white">
+      <section className="overflow-x-clip relative z-10 py-16 text-white md:py-24">
         <Container>
           <BlurFade className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
             <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] leading-tight font-extrabold mb-4 sm:mb-6">
@@ -886,7 +879,7 @@ const Index = () => {
               <BlurFade key={project.id || project.slug} delay={(i % 3) * 0.1} className="h-full">
               <div
                 onPointerMove={trackSpotlight}
-                className="yn-spot h-full bg-night-card/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl flex flex-col group border border-white/10 transition-all hover:bg-night-card hover:border-white/25 hover:-translate-y-1"
+                className="yn-spot yn-card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-white/30"
               >
                 <Link to={`/projects/${project.slug}`} className="block h-56 overflow-hidden relative bg-slate-900">
                   <img
@@ -898,7 +891,7 @@ const Index = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
                 </Link>
                 <div className="p-6 md:p-8 flex flex-col flex-1">
-                  <div className="bg-blue-500/20 text-blue-300 text-[0.65rem] font-bold uppercase tracking-widest py-1.5 px-3.5 rounded-full self-start mb-4 border border-white/10">
+                  <div className="bg-white/5 text-white/80 text-[0.65rem] font-bold uppercase tracking-widest py-1.5 px-3.5 rounded-full self-start mb-4 border border-white/10">
                     {project.category}
                   </div>
                   <h3 className="text-xl md:text-2xl font-extrabold text-white mb-3 leading-snug group-hover:text-[#ffb800] transition-colors">
@@ -928,7 +921,7 @@ const Index = () => {
             <ModernButton
               variant="primary"
               href="/projects"
-              className="rounded-xl bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
+              className="rounded-full bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
             >
               Découvrir tous les projets
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -966,7 +959,7 @@ const Index = () => {
               <ModernButton
                 variant="primary"
                 href="/blockchains#events"
-                className="rounded-xl bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
+                className="rounded-full bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
               >
                 {t("home.viewAllEvents")}
                 <ArrowRight className="ml-2 h-4 w-4" />

@@ -110,7 +110,7 @@ const Footer = () => {
   )}`;
 
   return (
-    <footer className="border-t border-white/10 bg-night-card text-white overflow-hidden relative">
+    <footer className="border-t border-white/10 bg-night text-white overflow-hidden relative">
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#ffb800]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="max-w-[1300px] mx-auto px-4 md:px-6 py-4 md:py-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-12 lg:gap-16">
@@ -271,7 +271,7 @@ const Footer = () => {
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#ffb800] px-4 py-2 text-sm font-medium text-[#111111] hover:bg-[#e6a600] transition-colors"
+                className="rounded-full bg-[#ffb800] px-4 py-2 text-sm font-medium text-[#111111] hover:bg-[#e6a600] transition-colors"
                 disabled={submitting}
               >
                 {submitting ? "..." : t("home.subscribe")}

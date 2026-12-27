@@ -37,7 +37,7 @@
 
 /* Reflet qui parcourt la bordure d'un bouton */
 @keyframes yn-shine { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
-.yn-shine { position: relative; display: inline-flex; border-radius: 0.9rem; }
+.yn-shine { position: relative; display: inline-flex; border-radius: 999px; }
 .yn-shine::after {
   content: "";
   position: absolute;
@@ -204,4 +204,48 @@
 
 @media (prefers-reduced-motion: reduce) {
   .yn-gradient-text, .yn-dot::after, .yn-beam::before, .yn-ring, .yn-planet > *, .yn-star, .yn-rays { animation: none; }
+}
+
+/* ---------- Mise en page : héros, cartes, cadre de chiffres ---------- */
+h1.yn-hero-title {
+  font-size: clamp(2.4rem, 6.4vw, 4.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.yn-hero-title .yn-gradient-text { padding-bottom: 0.14em; }
+
+.yn-card {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: linear-gradient(rgb(255 255 255 / 0.055), transparent) #050409;
+}
+
+/* Défilement horizontal discret des raccourcis */
+.yn-chips {
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, #000 88%, transparent);
+}
+.yn-chips::-webkit-scrollbar { display: none; }
+
+/* Cadre avec repères « + » aux quatre coins */
+.yn-frame { position: relative; border: 1px solid rgb(255 255 255 / 0.14); background: #050409; }
+.yn-frame > i {
+  position: absolute;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  translate: -50% -50%;
+  pointer-events: none;
+  background:
+    linear-gradient(#fff 0 0) center / 13px 1px no-repeat,
+    linear-gradient(#fff 0 0) center / 1px 13px no-repeat;
+  opacity: 0.75;
+}
+.yn-figure {
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
 }

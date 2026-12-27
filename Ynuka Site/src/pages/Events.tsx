@@ -221,7 +221,7 @@ const Events = () => {
                 <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
                   <Link
                     to="/luma-events"
-                    className="inline-flex w-full items-center justify-center gap-2 bg-[#ffb800] px-5 py-2.5 text-sm font-bold text-[#0f2847] transition-opacity hover:opacity-90 sm:w-auto"
+                    className="rounded-full inline-flex w-full items-center justify-center gap-2 bg-[#ffb800] px-5 py-2.5 text-sm font-bold text-[#0f2847] transition-opacity hover:opacity-90 sm:w-auto"
                   >
                     {t("events.lumaCta")}
                     <ArrowRight className="h-4 w-4" aria-hidden />
@@ -230,7 +230,7 @@ const Events = () => {
                     href={LUMA_PUBLIC_PAGE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 border border-white/35 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 sm:w-auto"
+                    className="rounded-full inline-flex w-full items-center justify-center gap-2 border border-white/35 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 sm:w-auto"
                   >
                     {t("events.lumaOpenExternal")}
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -252,7 +252,7 @@ const Events = () => {
                   aria-selected={activeFilter === f.key}
                   onClick={() => setActiveFilter(f.key)}
                   className={cn(
-                    "px-3 py-1.5 text-sm font-medium transition-colors",
+                    "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                     activeFilter === f.key
                       ? "bg-[#ffb800] text-[#0f2847]"
                       : "border border-slate-200 bg-white text-[#0f2847] hover:border-[#ffb800] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"

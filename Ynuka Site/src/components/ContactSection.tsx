@@ -217,7 +217,7 @@ const ContactSection = ({ initialSubject = "" }: ContactSectionProps) => {
                 <button
                   type="submit"
                   disabled={submitting || !captchaOk}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#ffb800] px-7 py-3 text-sm font-bold text-[#0f2847] transition-colors hover:bg-[#e6a600] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ffb800] px-7 py-3 text-sm font-bold text-[#0f2847] transition-colors hover:bg-[#e6a600] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? t("events.submitting") : t("contact.send")}
                   <Send className="h-4 w-4" />

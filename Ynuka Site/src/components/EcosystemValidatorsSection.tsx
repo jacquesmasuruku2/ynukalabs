@@ -255,7 +255,7 @@ export const EcosystemValidatorsSection = ({
           </div>
           <Link
             to={contactHref}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-bold text-white transition-[border-color,background-color,transform] duration-200 hover:border-[#ffb800]/70 hover:bg-[#ffb800]/10 active:scale-[0.96]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-bold text-white transition-[border-color,background-color,transform] duration-200 hover:border-[#ffb800]/70 hover:bg-[#ffb800]/10 active:scale-[0.96]"
           >
             {t("validators.learnMoreCta")}
             <ArrowUpRight className="h-4 w-4" aria-hidden />

@@ -88,7 +88,7 @@ const NavDropdownPanel = ({
     <div
       ref={panelRef}
       className={cn(
-        "absolute top-full z-50 mt-2.5 w-max min-w-[15rem] overflow-hidden rounded-none border border-[#0f2847]/12 bg-white shadow-[0_18px_40px_-18px_rgba(15,40,71,0.45)]",
+        "absolute top-full z-50 mt-2.5 w-max min-w-[15rem] overflow-hidden rounded-2xl border border-[#0f2847]/12 bg-white shadow-[0_18px_40px_-18px_rgba(15,40,71,0.45)]",
         "dark:border-white/10 dark:bg-slate-950 dark:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.65)]",
         preferAlignEnd ? "right-0 left-auto origin-top-right" : "left-0 origin-top-left"
       )}
@@ -464,11 +464,11 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 z-50 w-full shrink-0 isolate">
       {/* Bandeau transparent */}
-      <div className="flex w-full flex-col">
-        <div className="flex w-full min-h-[46px] min-w-0 flex-row items-center justify-between gap-3 bg-transparent px-4 py-2.5 text-white md:min-h-[52px] md:py-0 md:pl-5 md:pr-5 lg:min-h-[56px] lg:pl-8 lg:pr-10">
+      <div className="w-full border-b border-white/10 bg-night">
+        <div className="mx-auto flex min-h-[44px] w-full min-w-0 max-w-[1200px] flex-row items-center justify-between gap-3 px-4 py-1.5 text-white sm:px-6 md:px-8 lg:px-10">
           <a
             href={`mailto:${EMAIL}`}
-            className="inline-flex min-w-0 max-w-full items-center gap-2 text-xs font-bold text-white underline-offset-2 hover:underline sm:text-sm md:text-[0.95rem]"
+            className="inline-flex min-w-0 max-w-full items-center gap-2 text-xs font-medium text-white/80 underline-offset-2 hover:text-white hover:underline sm:text-sm"
           >
             <EnvelopeSimple className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" weight="duotone" />
             <span className="truncate sm:whitespace-normal sm:break-all">{EMAIL}</span>
@@ -479,19 +479,17 @@ const Navbar = () => {
 
       <div
         className={cn(
-          "relative z-20 mx-auto flex w-full max-w-[1200px] justify-center px-4 sm:px-6 md:px-8 lg:px-10 mt-2"
+          "relative z-20 flex w-full justify-center border-b border-white/10 backdrop-blur-xl transition-colors duration-500",
+          isScrolled ? "bg-night/85" : "bg-night/60"
         )}
       >
         <nav
           className={cn(
-            "flex w-full min-h-[3.25rem] items-center gap-2 py-2.5 pl-4 pr-3 md:min-h-[3.5rem] md:gap-3 md:py-3 md:pl-6 md:pr-5 lg:gap-4 lg:min-h-[3.75rem] lg:py-3.5 lg:pl-8 lg:pr-6 transition-all duration-500",
-            isScrolled
-              ? "rounded-[1.25rem] border border-slate-200/90 bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:border-white/10 dark:bg-night/85"
-              : "rounded-[1.25rem] border border-transparent bg-white/70 backdrop-blur-md shadow-none dark:border-white/10 dark:bg-night/50"
+            "flex min-h-[4rem] w-full max-w-[1200px] items-center gap-2 px-4 py-2 sm:px-6 md:gap-3 md:px-8 lg:gap-4 lg:px-10"
           )}
         >
           <Link to="/" className="flex shrink-0 items-center gap-3 md:gap-3.5">
-            <img src={logo} alt="Ynuka Labs" className="h-11 w-11 md:h-14 md:w-14" />
+            <img src={logo} alt="Ynuka Labs" className="h-10 w-10 md:h-11 md:w-11" />
             <span className="font-nav text-xl font-bold tracking-[-0.03em] text-slate-800 dark:text-white md:text-2xl">
               Ynuka <span style={{ color: GOLD }}>Labs</span>
             </span>
@@ -542,7 +540,7 @@ const Navbar = () => {
               <LanguageSwitcher />
               <Link
                 to="/contact"
-                className="hidden rounded-lg bg-[#ffb800] px-3.5 py-2 text-xs font-bold text-[#0f2847] transition-colors hover:bg-[#ffd04a] sm:inline-flex sm:items-center"
+                className="hidden rounded-full bg-[#ffb800] px-3.5 py-2 text-xs font-bold text-[#0f2847] transition-colors hover:bg-[#ffd04a] sm:inline-flex sm:items-center"
               >
                 {t("nav.contact")}
               </Link>

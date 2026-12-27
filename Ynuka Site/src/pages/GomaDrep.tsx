@@ -254,13 +254,13 @@ const GomaDrep = () => {
                   href={profileHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-night-card px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-night-raised"
+                  className="rounded-full inline-flex items-center justify-center gap-2 bg-night-raised px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-night-raised"
                 >
                   {t("gomaDrep.viewProfile")}
                   <ExternalLink className="h-4 w-4" aria-hidden />
                 </a>
               ) : (
-                <span className="inline-flex cursor-not-allowed items-center justify-center gap-2 bg-slate-300 px-6 py-3 text-sm font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                <span className="inline-flex cursor-not-allowed rounded-full items-center justify-center gap-2 bg-slate-300 px-6 py-3 text-sm font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-300">
                   {t("gomaDrep.viewProfile")}
                 </span>
               )}
@@ -269,13 +269,13 @@ const GomaDrep = () => {
                   href={delegateHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#ffb800] px-6 py-3 text-sm font-bold text-[#0f2847] transition-colors hover:bg-[#e6a600]"
+                  className="rounded-full inline-flex items-center justify-center gap-2 bg-[#ffb800] px-6 py-3 text-sm font-bold text-[#0f2847] transition-colors hover:bg-[#e6a600]"
                 >
                   {t("gomaDrep.startDelegation")}
                   <ExternalLink className="h-4 w-4" aria-hidden />
                 </a>
               ) : (
-                <span className="inline-flex cursor-not-allowed items-center justify-center gap-2 bg-slate-200 px-6 py-3 text-sm font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                <span className="inline-flex cursor-not-allowed rounded-full items-center justify-center gap-2 bg-slate-200 px-6 py-3 text-sm font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                   {t("gomaDrep.startDelegation")}
                 </span>
               )}
@@ -302,14 +302,14 @@ const GomaDrep = () => {
                 href={communityHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center justify-center gap-2 bg-[#ffb800] px-7 py-3 text-sm font-bold text-[#0f2847] transition-colors hover:bg-[#e6a600]"
+                className="rounded-full mt-8 inline-flex items-center justify-center gap-2 bg-[#ffb800] px-7 py-3 text-sm font-bold text-[#0f2847] transition-colors hover:bg-[#e6a600]"
               >
                 {t("gomaDrep.joinButton")}
                 <ExternalLink className="h-4 w-4" aria-hidden />
               </a>
             ) : (
               <>
-                <span className="mt-8 inline-flex cursor-not-allowed items-center justify-center gap-2 bg-white/20 px-7 py-3 text-sm font-bold text-white/70">
+                <span className="mt-8 inline-flex cursor-not-allowed rounded-full items-center justify-center gap-2 bg-white/20 px-7 py-3 text-sm font-bold text-white/70">
                   {t("gomaDrep.joinButton")}
                 </span>
                 <p className="mt-3 text-sm text-white/60">{t("gomaDrep.communityPending")}</p>

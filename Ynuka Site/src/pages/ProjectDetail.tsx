@@ -174,7 +174,7 @@ const ProjectDetail = () => {
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#ffb800] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#0f2847] transition hover:bg-[#e6a600]"
+                  className="rounded-full inline-flex items-center gap-2 bg-[#ffb800] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#0f2847] transition hover:bg-[#e6a600]"
                 >
                   {t("projects.openLive")}
                   <ExternalLink className="h-4 w-4" aria-hidden />
@@ -185,7 +185,7 @@ const ProjectDetail = () => {
                   href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#0f2847]/20 bg-night-card px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:border-[#ffb800] dark:border-white/20"
+                  className="rounded-full inline-flex items-center gap-2 border border-[#0f2847]/20 bg-night-card px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:border-[#ffb800] dark:border-white/20"
                 >
                   <GithubLogo weight="fill" className="h-4 w-4" aria-hidden />
                   {t("projects.viewGithub")}

@@ -193,7 +193,7 @@ const Soutenir = () => {
 
       <main className="mx-auto max-w-[880px] px-4 py-7 sm:px-6 md:py-9">
         <section className="bg-white p-5 dark:bg-night-card sm:p-6">
-          <h2 className="text-center text-lg font-extrabold text-[#0f2847] dark:text-white">
+          <h2 className="text-center !text-lg font-extrabold text-[#0f2847] dark:text-white">
             {t("support.destinationTitle")}
           </h2>
           <p className="mt-1 text-center text-sm font-medium text-[#0f2847]/75 dark:text-slate-300">

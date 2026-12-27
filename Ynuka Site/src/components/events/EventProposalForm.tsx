@@ -247,7 +247,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
   if (done) {
     return (
       <div className="mx-auto max-w-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-700 dark:bg-night-card sm:p-8">
-        <h2 className="text-xl font-bold text-[#0f2847] dark:text-white">
+        <h2 className="!text-xl font-bold text-[#0f2847] dark:text-white">
           {t("events.proposalSuccessTitle")}
         </h2>
         <p className="mt-3 text-sm text-[#315795] dark:text-slate-400">
@@ -266,7 +266,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
   return (
     <div className="mx-auto max-w-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-night-card sm:p-8">
       <div className="mb-6 text-center">
-        <h2 className="text-xl font-bold text-[#0f2847] dark:text-white">{t("events.navPropose")}</h2>
+        <h2 className="!text-xl font-bold text-[#0f2847] dark:text-white">{t("events.navPropose")}</h2>
         <p className="mx-auto mt-2 max-w-lg text-sm text-[#315795] dark:text-slate-400">
           {t("events.proposalIntro")}
         </p>
@@ -274,7 +274,7 @@ export default function EventProposalForm({ onBackToAgenda }: EventProposalFormP
           href={LUMA_PUBLIC_PAGE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center justify-center gap-2 border border-[#0f2847]/20 bg-[#f7f8fa] px-4 py-2.5 text-sm font-bold text-[#0f2847] transition-colors hover:border-[#ffb800] hover:bg-white dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:border-[#ffb800]"
+          className="rounded-full mt-4 inline-flex items-center justify-center gap-2 border border-[#0f2847]/20 bg-[#f7f8fa] px-4 py-2.5 text-sm font-bold text-[#0f2847] transition-colors hover:border-[#ffb800] hover:bg-white dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:border-[#ffb800]"
         >
           {t("events.proposalLumaLink")}
           <ExternalLink className="h-3.5 w-3.5" aria-hidden />
