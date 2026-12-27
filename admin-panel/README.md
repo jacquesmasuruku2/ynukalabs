@@ -1,28 +1,28 @@
-# Administration Ynuka Labs
+# Ynuka Labs admin panel
 
-L'administration [admin.ynukalabs.com](https://admin.ynukalabs.com), qui sert aussi d'**API** au site public. Pour une vue d'ensemble, voir le [README du dépôt](../README.md).
+The admin panel, [admin.ynukalabs.com](https://admin.ynukalabs.com), which is also the **API** of the public website. For an overview, see the [repository README](../README.md).
 
-## Ce qu'on y fait
+## What it does
 
-- Publier : articles, projets, événements, opportunités, offres d'emploi, partenaires, équipe et galerie.
-- Recevoir : messages, demandes de partenariat, inscriptions et candidatures.
-- Échanger avec les inscrits d'un événement.
-- Gérer la newsletter et voir les visites du site.
+- Publish: articles, projects, events, opportunities, job offers, partners, team and gallery.
+- Receive: messages, partnership requests, registrations and applications.
+- Chat with people registered for an event.
+- Manage the newsletter and see website visits.
 
-Il y a deux rôles : **super administrateur** et **administrateur**. Les emails de `SUPER_ADMIN_EMAILS` deviennent super administrateurs.
+There are two roles: **super administrator** and **administrator**. The emails listed in `SUPER_ADMIN_EMAILS` become super administrators.
 
-## Installer et lancer
+## Install and run
 
-Il faut Node.js 22 et une base **CockroachDB**.
+You need Node.js 22 and a **CockroachDB** database.
 
-Créez un fichier `admin-panel/.env` (ignoré par Git) :
+Create an `admin-panel/.env` file (ignored by Git):
 
 ```bash
 DATABASE_URL="postgresql://…"
-SUPER_ADMIN_EMAILS="vous@exemple.com"
+SUPER_ADMIN_EMAILS="you@example.com"
 ```
 
-Puis :
+Then:
 
 ```bash
 npm ci
@@ -30,50 +30,50 @@ npm run dev      # http://localhost:3000
 ```
 
 > [!CAUTION]
-> `npm run build` applique les migrations à la base indiquée dans `DATABASE_URL`. En local, utilisez une base de test, **jamais celle de production**.
+> `npm run build` applies the migrations to the database set in `DATABASE_URL`. Locally, use a test database, **never the production one**.
 
-Le premier compte se crée avec `scripts/ensure-admin-login.cjs`. Son en-tête indique les variables à fournir.
+Create the first account with `scripts/ensure-admin-login.cjs`. Its header lists the variables to provide.
 
-Pour que le site local utilise cette API, mettez `VITE_ADMIN_API_URL=http://localhost:3000` dans `Ynuka Site/.env.local`.
+To make the local website use this API, set `VITE_ADMIN_API_URL=http://localhost:3000` in `Ynuka Site/.env.local`.
 
-## Réglages
+## Configuration
 
-Ces valeurs sont secrètes, sauf celles qui commencent par `NEXT_PUBLIC_`. Ne les mettez jamais dans Git.
+Keep all of these on the server and never commit them. `NEXT_PUBLIC_` values are visible to visitors, so they must not contain secrets.
 
-| Variable | Rôle |
+| Variable | Purpose |
 | --- | --- |
-| `DATABASE_URL` | Connexion à CockroachDB. Obligatoire |
-| `CLOUDINARY_URL` | Envoi des images |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Envoi des emails |
-| `SUPER_ADMIN_EMAILS` | Super administrateurs, séparés par des virgules |
-| `ALLOWED_ORIGINS` | Sites autorisés à appeler l'API. Par défaut : les adresses `ynukalabs.com` |
-| `ADMIN_PANEL_URL` | Adresse de l'administration, pour les liens des emails |
-| `PUBLIC_SITE_URL`, `NEXT_PUBLIC_MAIN_SITE_URL` | Adresse du site public |
+| `DATABASE_URL` | CockroachDB connection. Required |
+| `CLOUDINARY_URL` | Image uploads |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Sending emails |
+| `SUPER_ADMIN_EMAILS` | Super administrators, separated by commas |
+| `ALLOWED_ORIGINS` | Sites allowed to call the API. Default: the `ynukalabs.com` addresses |
+| `ADMIN_PANEL_URL` | Admin panel address, used in email links |
+| `PUBLIC_SITE_URL`, `NEXT_PUBLIC_MAIN_SITE_URL` | Public website address |
 
-## Où se trouve quoi
+## Project structure
 
 ```text
 src/
-├── app/          une page par dossier ; app/api/ contient l'API
-├── components/   éléments de l'interface
-├── lib/          base de données, sessions, emails, anti-spam
-└── proxy.ts      origines autorisées et limite d'envois par IP
-prisma/           schéma et migrations de la base
-scripts/          création de compte, migrations, imports
+├── app/          one folder per page; app/api/ holds the API
+├── components/   interface elements
+├── lib/          database, sessions, emails, anti-spam
+└── proxy.ts      allowed origins and submission limits per IP
+prisma/           database schema and migrations
+scripts/          account creation, migrations, imports
 ```
 
-## API publique
+## Public API
 
-Le site lit surtout ces adresses, en `GET` :
+The website mainly reads these addresses with `GET`:
 
 `/api/articles` · `/api/projects` · `/api/events` · `/api/opportunities` · `/api/partners` · `/api/team-members` · `/api/gallery-events`
 
-Les formulaires contact, newsletter, partenariat et commentaires passent par `src/lib/anti-spam.ts`. Pour protéger un nouveau formulaire, appelez `findSpamReason` avant d'enregistrer, et ajoutez une limite dans `src/proxy.ts`.
+The contact, newsletter, partnership and comment forms go through `src/lib/anti-spam.ts`. To protect a new form, call `findSpamReason` before saving, and add a limit in `src/proxy.ts`.
 
-## Mettre en ligne
+## Deployment
 
-1. Sauvegardez la base si le changement contient une migration.
-2. Sur le serveur, lancez `npm run deploy` dans `admin-panel/`. La commande installe, construit, puis demande le redémarrage.
-3. Ouvrez l'administration et vérifiez la connexion, puis une page du site.
+1. Back up the database if the change contains a migration.
+2. On the server, run `npm run deploy` in `admin-panel/`. It installs, builds, then requests a restart.
+3. Open the admin panel and check that you can sign in, then check a page of the website.
 
-Le passage de l'ancienne API PHP à celle-ci est décrit dans [CUTOVER.md](CUTOVER.md).
+The move from the legacy PHP API to this one is described (in French) in [CUTOVER.md](CUTOVER.md).

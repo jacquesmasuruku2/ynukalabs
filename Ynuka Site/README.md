@@ -1,88 +1,88 @@
-# Site Ynuka Labs
+# Ynuka Labs website
 
-Le site public [ynukalabs.com](https://ynukalabs.com). Pour une vue d'ensemble avec les images, voir le [README du dépôt](../README.md).
+The public website, [ynukalabs.com](https://ynukalabs.com). For an overview with screenshots, see the [repository README](../README.md).
 
-![Accueil du site](../docs/screenshots/accueil-sombre.jpg)
+![Website home page](../docs/screenshots/accueil-sombre.jpg)
 
-## Installer et lancer
+## Install and run
 
-Il faut Node.js 22.
+You need Node.js 22.
 
 ```bash
 npm ci
 npm run dev      # http://localhost:8080
 ```
 
-| Commande | Rôle |
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | Lance le site en développement |
-| `npm test` | Lance les tests |
-| `npm run build` | Produit `dist/`, avec les titres de chaque page et le sitemap |
-| `npm run preview` | Affiche le contenu de `dist/` |
-| `npm run lint` | Vérifie le style du code |
+| `npm run dev` | Starts the development server |
+| `npm test` | Runs the tests |
+| `npm run build` | Creates `dist/`, with a title for each page and the sitemap |
+| `npm run preview` | Serves the contents of `dist/` |
+| `npm run lint` | Checks the code style |
 
-Si les couleurs semblent fausses après un changement de `tailwind.config.ts`, relancez avec `npm run dev -- --force`.
+If colours look wrong after a change to `tailwind.config.ts`, restart with `npm run dev -- --force`.
 
-## Réglages
+## Configuration
 
-Le site s'ouvre sans réglage, mais l'API en ligne refuse les appels venant de `localhost`. Pour voir le contenu publié, lancez le [panneau admin](../admin-panel/README.md) et réglez `VITE_ADMIN_API_URL=http://localhost:3000`.
+The website runs without any configuration, but the live API rejects requests from `localhost`. To see published content, run the [admin panel](../admin-panel/README.md) and set `VITE_ADMIN_API_URL=http://localhost:3000`.
 
-Pour changer un réglage, créez un fichier `.env.local` (ignoré par Git). Ces valeurs sont **publiques** : n'y mettez aucun secret.
+To change a setting, create a `.env.local` file (ignored by Git). These values are **public**: never put a secret in them.
 
-| Variable | Rôle |
+| Variable | Purpose |
 | --- | --- |
-| `VITE_ADMIN_API_URL` | Adresse de l'API. Par défaut : `https://admin.ynukalabs.com` |
-| `VITE_GOOGLE_CLIENT_ID` | Connexion Google |
-| `VITE_FLUTTERWAVE_PUBLIC_KEY` | Dons par carte et Mobile Money |
-| `VITE_CARDANO_DONATION_ADDRESS_MAINNET`, `…_PREPROD` | Adresses de don Cardano |
-| `VITE_BLOCKFROST_PREPROD_PROJECT_ID` | Dons Cardano sur le réseau de test |
-| `VITE_LUMA_CALENDAR_ID`, `VITE_LUMA_EVENTS_URL` | Calendrier Luma |
-| `VITE_GOMA_DREP_ID`, `…_PROFILE_URL`, `…_DELEGATE_URL`, `…_COMMUNITY_URL` | Page Goma DRep |
-| `VITE_COMMUNITY_WHATSAPP_URL` | Lien du groupe WhatsApp |
+| `VITE_ADMIN_API_URL` | API address. Default: `https://admin.ynukalabs.com` |
+| `VITE_GOOGLE_CLIENT_ID` | Google sign-in |
+| `VITE_FLUTTERWAVE_PUBLIC_KEY` | Card and Mobile Money donations |
+| `VITE_CARDANO_DONATION_ADDRESS_MAINNET`, `…_PREPROD` | Cardano donation addresses |
+| `VITE_BLOCKFROST_PREPROD_PROJECT_ID` | Cardano donations on the test network |
+| `VITE_LUMA_CALENDAR_ID`, `VITE_LUMA_EVENTS_URL` | Luma calendar |
+| `VITE_GOMA_DREP_ID`, `…_PROFILE_URL`, `…_DELEGATE_URL`, `…_COMMUNITY_URL` | Goma DRep page |
+| `VITE_COMMUNITY_WHATSAPP_URL` | WhatsApp group link |
 
-## Où se trouve quoi
+## Project structure
 
 ```text
 src/
-├── pages/        une page par fichier (l'accueil est Index-final.tsx)
-├── components/   éléments réutilisables ; motion/ contient les animations
-├── data/         cours, équipe, réseaux sociaux, textes légaux
-├── config/       Luma, Goma DRep, identité légale, titres des pages
-├── i18n/         textes en français et en anglais
-├── lib/api.ts    tous les appels à l'API
-├── index.css     couleurs des modes sombre et clair
+├── pages/        one file per page (the home page is Index-final.tsx)
+├── components/   reusable elements; motion/ holds the animations
+├── data/         courses, team, social links, legal texts
+├── config/       Luma, Goma DRep, legal identity, page titles
+├── i18n/         French and English texts
+├── lib/api.ts    calls to the content API
+├── index.css     dark and light mode colours
 └── test/         tests
 public/
-├── .htaccess       règles Apache : adresses, cache, compression
-├── luma-proxy.php  relaie le calendrier Luma
-└── share.php       aperçus WhatsApp, Facebook et LinkedIn
+├── .htaccess       Apache rules: routes, cache, compression
+├── luma-proxy.php  relays the Luma calendar
+└── share.php       WhatsApp, Facebook and LinkedIn link previews
 tools/
-└── build-static-meta.mjs   titres des pages et sitemap, après le build
+└── build-static-meta.mjs   page titles and sitemap, after the build
 ```
 
-`strapi/`, `supabase/` et une partie de `php/` viennent d'anciennes versions. Le contenu passe aujourd'hui par le [panneau admin](../admin-panel/README.md), mais les dons et la page `/admin` du site utilisent encore l'ancienne API PHP : ne supprimez pas ces dossiers sans vérifier.
+`strapi/`, `supabase/` and part of `php/` come from earlier versions. Content now goes through the [admin panel](../admin-panel/README.md), but donations and the site's own `/admin` page still use the legacy PHP API: do not delete these folders without checking first.
 
-## Recettes
+## How to
 
-**Ajouter une page**
+**Add a page**
 
-1. Créez `src/pages/MaPage.tsx`.
-2. Ajoutez la route dans `src/App.tsx`.
-3. Ajoutez son titre et sa description dans `src/config/seoPages.json`.
-4. Ajoutez le lien dans `Navbar.tsx` ou `Footer.tsx`.
+1. Create `src/pages/MyPage.tsx`.
+2. Add the route in `src/App.tsx`.
+3. Add its title and description in `src/config/seoPages.json`.
+4. Add the link in `Navbar.tsx` or `Footer.tsx`.
 
-**Ajouter un texte**
+**Add a text**
 
-Ajoutez la même clé dans `fr.json` et `en.json`, puis utilisez `t("section.cle")`. Un test échoue si une langue est oubliée.
+Add the same key to `fr.json` and `en.json`, then use `t("section.key")`. A test fails if one language is missing.
 
-**Ajouter une image**
+**Add an image**
 
-Mettez-la dans `public/`, à moins de 500 Ko et avec un nom en minuscules. Un test refuse les images trop lourdes ou introuvables.
+Put it in `public/`, under 500 KB, with a lowercase name. A test rejects images that are too heavy or missing.
 
-**Choisir une couleur**
+**Choose a colour**
 
-Utilisez `text-ink`, `text-gold`, `bg-night` et `bg-night-card`, qui s'adaptent seules aux deux modes. Vérifiez toujours le résultat en clair **et** en sombre.
+Use `text-ink`, `text-gold`, `bg-night` and `bg-night-card`, which adapt to both modes. Always check the result in light **and** dark mode.
 
-## Mettre en ligne
+## Deployment
 
-Voir [Mettre en ligne](../README.md#mettre-en-ligne). L'erreur la plus fréquente est d'oublier `.htaccess`, qui est un fichier caché : sans lui, les pages donnent une erreur quand on ouvre leur lien direct.
+See [Deployment](../README.md#deployment). The most common mistake is forgetting `.htaccess`, which is a hidden file: without it, pages return an error when opened directly.

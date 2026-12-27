@@ -1,126 +1,126 @@
 # Ynuka Labs
 
-Le site et les outils de **Ynuka Labs**, un hub d'innovation Web3 basé à Goma, en RD Congo.
+The website and tools of **Ynuka Labs**, a Web3 innovation hub based in Goma, DR Congo.
 
-**Site :** [ynukalabs.com](https://ynukalabs.com) · **Administration :** [admin.ynukalabs.com](https://admin.ynukalabs.com) · **Événements :** [luma.com/goma](https://luma.com/goma)
+**Website:** [ynukalabs.com](https://ynukalabs.com) · **Admin panel:** [admin.ynukalabs.com](https://admin.ynukalabs.com) · **Events:** [luma.com/goma](https://luma.com/goma)
 
-![Le site en mode sombre et en mode clair, sur ordinateur et sur téléphone](docs/screenshots/apercu.jpg)
+![The website in dark and light mode, on desktop and mobile](docs/screenshots/apercu.jpg)
 
-## Sommaire
+## Contents
 
-- [Ce que contient ce dépôt](#ce-que-contient-ce-dépôt)
-- [Comment ça marche](#comment-ça-marche)
-- [Visite du site](#visite-du-site)
-- [Démarrer en 5 minutes](#démarrer-en-5-minutes)
-- [Publier du contenu](#publier-du-contenu)
-- [Mettre en ligne](#mettre-en-ligne)
-- [Sécurité et données](#sécurité-et-données)
-- [Contribuer](#contribuer)
-- [Problèmes connus](#problèmes-connus)
-- [Équipe](#équipe)
+- [What is in this repository](#what-is-in-this-repository)
+- [How it works](#how-it-works)
+- [Tour of the website](#tour-of-the-website)
+- [Quick start](#quick-start)
+- [Publishing content](#publishing-content)
+- [Deployment](#deployment)
+- [Security and data](#security-and-data)
+- [Contributing](#contributing)
+- [Known issues](#known-issues)
+- [Team](#team)
 
-## Ce que contient ce dépôt
+## What is in this repository
 
-| Dossier | Rôle | Technologies |
+| Folder | Purpose | Technologies |
 | --- | --- | --- |
-| [`Ynuka Site/`](Ynuka%20Site/README.md) | Le site public | React 18, Vite, TypeScript, Tailwind |
-| [`admin-panel/`](admin-panel/README.md) | L'administration et l'API qui fournit le contenu | Next.js 16, Prisma, CockroachDB |
-| `mobile-app/` | L'application mobile. C'est encore le modèle de départ d'Expo | Expo, React Native |
-| `api/` | Un ancien script PHP pour les activités | PHP |
-| `docs/screenshots/` | Les images de ce README | |
+| [`Ynuka Site/`](Ynuka%20Site/README.md) | The public website | React 18, Vite, TypeScript, Tailwind |
+| [`admin-panel/`](admin-panel/README.md) | The admin panel and the API that serves the content | Next.js 16, Prisma, CockroachDB |
+| `mobile-app/` | The mobile app. It is still the Expo starter template | Expo, React Native |
+| `api/` | An old PHP script for activities | PHP |
+| `docs/screenshots/` | The images used in this README | |
 
-## Comment ça marche
+## How it works
 
 ```mermaid
 flowchart LR
-  V[Visiteur] --> S[Site public<br/>ynukalabs.com]
-  E[Équipe] --> A[Administration<br/>admin.ynukalabs.com]
-  S -- lit le contenu, envoie les formulaires --> API[API du panneau admin]
+  V[Visitor] --> S[Public website<br/>ynukalabs.com]
+  E[Team] --> A[Admin panel<br/>admin.ynukalabs.com]
+  S -- reads content, sends forms --> API[Admin panel API]
   A --> API
   API --> DB[(CockroachDB)]
   API --> C[Cloudinary<br/>images]
-  S -- relais PHP --> L[Luma<br/>événements]
-  S -- dons --> P[Ancienne API PHP]
+  S -- PHP relay --> L[Luma<br/>events]
+  S -- donations --> P[Legacy PHP API]
 ```
 
-1. L'équipe publie un article, un projet ou un événement dans l'administration.
-2. Le site le demande à l'API et l'affiche. Il n'y a **rien à redéployer**.
-3. Les messages, inscriptions et candidatures des visiteurs arrivent dans l'administration.
+1. The team publishes an article, project or event in the admin panel.
+2. The website requests it from the API and displays it. **No redeployment is needed.**
+3. Messages, registrations and applications from visitors arrive in the admin panel.
 
-## Visite du site
+## Tour of the website
 
-Le site existe en **français et en anglais**, en **mode sombre et en mode clair**. Les deux boutons sont en haut à droite.
+The website is available in **French and English**, in **dark and light mode**. Both switches are at the top right. The screenshots below show the French version.
 
-| Mode sombre | Mode clair |
+| Dark mode | Light mode |
 | --- | --- |
-| ![Accueil en mode sombre](docs/screenshots/accueil-sombre.jpg) | ![Accueil en mode clair](docs/screenshots/accueil-clair.jpg) |
+| ![Home page in dark mode](docs/screenshots/accueil-sombre.jpg) | ![Home page in light mode](docs/screenshots/accueil-clair.jpg) |
 
-### Découvrir Ynuka Labs
+### Discover Ynuka Labs
 
-| Accueil : la communauté | À propos |
+| Home: the community | About |
 | --- | --- |
-| ![Rubriques en orbite autour du logo](docs/screenshots/accueil-communaute.jpg) | ![Page À propos](docs/screenshots/a-propos.jpg) |
-| **Équipe** | **Partenaires** |
-| ![Page Équipe](docs/screenshots/equipe.jpg) | ![Page Partenaires](docs/screenshots/partenaires.jpg) |
+| ![Site sections orbiting around the logo](docs/screenshots/accueil-communaute.jpg) | ![About page](docs/screenshots/a-propos.jpg) |
+| **Team** | **Partners** |
+| ![Team page](docs/screenshots/equipe.jpg) | ![Partners page](docs/screenshots/partenaires.jpg) |
 
-### Projets, événements et opportunités
+### Projects, events and opportunities
 
-| Projets | Événements |
+| Projects | Events |
 | --- | --- |
-| ![Page Projets](docs/screenshots/projets.jpg) | ![Page Événements](docs/screenshots/evenements.jpg) |
-| **Opportunités** | **Galerie** |
-| ![Page Opportunités](docs/screenshots/opportunites.jpg) | ![Page Galerie](docs/screenshots/galerie.jpg) |
+| ![Projects page](docs/screenshots/projets.jpg) | ![Events page](docs/screenshots/evenements.jpg) |
+| **Opportunities** | **Gallery** |
+| ![Opportunities page](docs/screenshots/opportunites.jpg) | ![Gallery page](docs/screenshots/galerie.jpg) |
 
-Une rubrique sans contenu publié le dit clairement. Le site n'affiche pas de contenu d'exemple.
+When a section has no published content, it says so. The website never shows sample content.
 
-### Apprendre
+### Learn
 
-| Ressources | Un cours |
+| Resources | A course |
 | --- | --- |
-| ![Catalogue de cours](docs/screenshots/ressources.jpg) | ![Page d'un cours](docs/screenshots/cours.jpg) |
+| ![Course catalogue](docs/screenshots/ressources.jpg) | ![Course page](docs/screenshots/cours.jpg) |
 
 ### Web3
 
-| Blockchains | Validateurs |
+| Blockchains | Validators |
 | --- | --- |
-| ![Page Blockchains](docs/screenshots/blockchains.jpg) | ![Page Validateurs](docs/screenshots/validateurs.jpg) |
-| **Goma DRep** | **Outils développeur** |
-| ![Page Goma DRep](docs/screenshots/goma-drep.jpg) | ![Page Outils](docs/screenshots/outils.jpg) |
+| ![Blockchains page](docs/screenshots/blockchains.jpg) | ![Validators page](docs/screenshots/validateurs.jpg) |
+| **Goma DRep** | **Developer tools** |
+| ![Goma DRep page](docs/screenshots/goma-drep.jpg) | ![Tools page](docs/screenshots/outils.jpg) |
 
-### Contacter et soutenir
+### Contact and support
 
-| Contact | Soutenir |
+| Contact | Support us |
 | --- | --- |
-| ![Page Contact](docs/screenshots/contact.jpg) | ![Page Soutenir](docs/screenshots/soutenir.jpg) |
+| ![Contact page](docs/screenshots/contact.jpg) | ![Support page](docs/screenshots/soutenir.jpg) |
 
-### Sur téléphone
+### On mobile
 
 <p>
-  <img src="docs/screenshots/telephone-sombre.jpg" alt="Accueil sur téléphone, mode sombre" width="260">
-  <img src="docs/screenshots/telephone-clair.jpg" alt="Projets sur téléphone, mode clair" width="260">
+  <img src="docs/screenshots/telephone-sombre.jpg" alt="Home page on mobile, dark mode" width="260">
+  <img src="docs/screenshots/telephone-clair.jpg" alt="Projects page on mobile, light mode" width="260">
 </p>
 
-### Toutes les adresses
+### All routes
 
-| Adresse | Page |
+| Route | Page |
 | --- | --- |
-| `/` | Accueil |
-| `/about`, `/team`, `/team/:slug` | À propos, équipe, fiche d'un membre |
-| `/projects`, `/projects/:slug` | Projets |
-| `/events`, `/events/:id`, `/events/:id/espace` | Événements, détail, espace d'échange des inscrits |
-| `/luma-events` | Calendrier Luma |
-| `/opportunities`, `/opportunities/:id` | Opportunités et candidature |
-| `/resources`, `/resources/courses/:slug` | Ressources et cours |
-| `/catalog`, `/documentation`, `/tools` | Catalogue, contenus éducatifs, outils |
+| `/` | Home |
+| `/about`, `/team`, `/team/:slug` | About, team, member profile |
+| `/projects`, `/projects/:slug` | Projects |
+| `/events`, `/events/:id`, `/events/:id/espace` | Events, event details, discussion space for attendees |
+| `/luma-events` | Luma calendar |
+| `/opportunities`, `/opportunities/:id` | Opportunities and applications |
+| `/resources`, `/resources/courses/:slug` | Resources and courses |
+| `/catalog`, `/documentation`, `/tools` | Catalogue, educational content, tools |
 | `/blog`, `/blog/:id` | Blog |
-| `/gallery` | Galerie |
-| `/blockchains`, `/validators`, `/goma-drep` | Écosystème Web3 |
-| `/partners`, `/contact`, `/soutenir` | Partenaires, contact, dons |
-| `/confidentialite`, `/mentions-legales` | Pages légales |
+| `/gallery` | Gallery |
+| `/blockchains`, `/validators`, `/goma-drep` | Web3 ecosystem |
+| `/partners`, `/contact`, `/soutenir` | Partners, contact, donations |
+| `/confidentialite`, `/mentions-legales` | Privacy policy, legal notice |
 
-## Démarrer en 5 minutes
+## Quick start
 
-Il faut **Node.js 22** et npm.
+You need **Node.js 22** and npm.
 
 ```bash
 git clone https://github.com/jacquesmasuruku2/ynukalabs.git
@@ -129,71 +129,72 @@ npm ci
 npm run dev
 ```
 
-Le site s'ouvre sur <http://localhost:8080>.
+The website opens at <http://localhost:8080>.
 
-Toutes les pages s'ouvrent, mais les articles, projets et événements publiés ne se chargent pas : l'API en ligne n'accepte que les adresses `ynukalabs.com`. Pour les voir en local, lancez aussi [l'administration](admin-panel/README.md) et réglez `VITE_ADMIN_API_URL`.
+Every page opens, but published articles, projects and events do not load: the live API only accepts requests from `ynukalabs.com` addresses. To see them locally, also run the [admin panel](admin-panel/README.md) and set `VITE_ADMIN_API_URL`.
 
 > [!WARNING]
-> Les dons passent encore par l'ancienne API PHP **en ligne**, même en local. Ne testez pas ce formulaire avec de fausses données.
+> Donations still go through the **live** legacy PHP API, even in local development. Do not test that form with fake data.
 
-La suite est dans le [guide du site](Ynuka%20Site/README.md) et le [guide de l'administration](admin-panel/README.md).
+Read more in the [website guide](Ynuka%20Site/README.md) and the [admin panel guide](admin-panel/README.md).
 
-## Publier du contenu
+## Publishing content
 
-| Pour changer… | Où |
+| To change… | Go to |
 | --- | --- |
-| Articles, projets, événements, opportunités, partenaires, galerie | Administration |
-| Équipe | Administration, et `Ynuka Site/src/data/teamMembers.ts` pour les membres de base |
-| Cours | `Ynuka Site/src/data/learningCourses.ts` |
-| Textes de l'interface | `Ynuka Site/src/i18n/fr.json` **et** `en.json` |
-| Réseaux sociaux | `Ynuka Site/src/data/socialLinks.tsx` |
-| Pages légales | `Ynuka Site/src/config/legal.ts` et `src/data/legalContent.ts` |
+| Articles, projects, events, opportunities, partners, gallery | Admin panel |
+| Team | Admin panel, and `Ynuka Site/src/data/teamMembers.ts` for the core members |
+| Courses | `Ynuka Site/src/data/learningCourses.ts` |
+| Interface texts | `Ynuka Site/src/i18n/fr.json` **and** `en.json` |
+| Social links | `Ynuka Site/src/data/socialLinks.tsx` |
+| Legal pages | `Ynuka Site/src/config/legal.ts` and `src/data/legalContent.ts` |
 
-## Mettre en ligne
+## Deployment
 
-La mise en ligne est **manuelle**. Pousser sur `main` lance les vérifications, mais ne met pas le site à jour.
+Deployment is **manual**. Pushing to `main` runs the checks but does not update the website.
 
-**Le site** (hébergement Apache/PHP chez InterServer, derrière Cloudflare)
+**The website** (Apache/PHP hosting at InterServer, behind Cloudflare)
 
-1. Dans `Ynuka Site/`, lancez `npm run build`.
-2. Envoyez **tout** le contenu de `dist/` à la racine du site, y compris le fichier caché `.htaccess`, `luma-proxy.php` et `share.php`.
-3. Ne supprimez pas le dossier `php/` déjà présent sur le serveur.
-4. Ouvrez `/about` et `/projects` directement dans le navigateur pour vérifier.
+1. In `Ynuka Site/`, run `npm run build`.
+2. Upload **everything** in `dist/` to the site root, including the hidden `.htaccess` file, `luma-proxy.php` and `share.php`.
+3. Do not delete the `php/` folder that is already on the server.
+4. Open `/about` and `/projects` directly in the browser to check that they work.
 
-**L'administration** : voir [son guide](admin-panel/README.md#mettre-en-ligne).
+**The admin panel:** see [its guide](admin-panel/README.md#deployment).
 
-## Sécurité et données
+## Security and data
 
-- Ne mettez **jamais** de mot de passe ou de clé dans Git. Les fichiers `.env` et `config.local.php` sont ignorés.
-- Les variables `VITE_…` sont **publiques** : elles se retrouvent dans le code envoyé aux visiteurs.
-- L'API limite le nombre d'envois par adresse IP et filtre les robots sur les formulaires contact, newsletter, partenariat et commentaires.
-- Les statistiques de visite sont internes et conservées 7 jours.
-- À chaque envoi sur `main` et à chaque pull request, GitHub cherche les secrets oubliés, vérifie les dépendances, puis lance les tests et le build du site.
+- **Never** commit passwords or keys. `.env` and `config.local.php` files are ignored by Git.
+- `VITE_…` variables are **public**: they end up in the code sent to visitors.
+- The API limits submissions per IP address, and filters bots on the contact, newsletter, partnership and comment forms.
+- Visit statistics are internal and kept for 7 days.
+- On every push to `main` and every pull request, GitHub looks for leaked secrets, audits dependencies, then runs the website tests and build.
 
-## Contribuer
+## Contributing
 
 ```bash
 git switch main && git pull
-git switch -c feat/ma-modification
-# … vos changements …
-cd "Ynuka Site" && npm test && npm run build
+git switch -c feat/my-change
+# … your changes …
+(cd "Ynuka Site" && npm test && npm run build)
+git add -A
 git commit -m "feat(events): add a filter by city"
-git push -u origin feat/ma-modification
+git push -u origin feat/my-change
 ```
 
-Ouvrez ensuite une pull request. Faites de petits commits, un par changement, avec un message en anglais : `feat(…)`, `fix(…)`, `docs`, `test`, `chore`.
+Then open a pull request. Keep commits small, one per change, with a message in English: `feat(…)`, `fix(…)`, `docs`, `test`, `chore`.
 
-## Problèmes connus
+## Known issues
 
-- **CV des candidats :** l'envoi échoue pour les visiteurs, car `/api/upload` demande un compte admin et n'accepte que des images.
-- **Don en Cardano :** il échoue probablement dans le navigateur, car des modules manquent dans le build.
-- **Chiffres de l'accueil** (membres, événements, projets, arbres) : ils sont écrits dans `src/pages/Index-final.tsx` et doivent être tenus à jour à la main.
-- **Chiffres des validateurs :** c'est un relevé manuel, pas une mesure en direct.
-- **Mentions légales :** la forme juridique, le numéro d'enregistrement et le responsable restent à compléter.
+- **Applicant CVs:** uploads fail for visitors, because `/api/upload` requires an admin account and only accepts images.
+- **Cardano donations:** they probably fail in the browser, because some modules are missing from the build.
+- **Home page figures** (members, events, projects, trees): they are hard-coded in `Ynuka Site/src/pages/Index-final.tsx` and must be updated by hand.
+- **Validator figures:** they are a manual snapshot, not live data.
+- **Legal notice:** the legal form, registration number and publication director still need to be filled in.
 
-## Équipe
+## Team
 
-- **Développement :** Jacques Masuruku, avec Olivier Mwatsimulamo
-- **Coordination :** Martin Musagara et Boaz Bandu Balume
+- **Development:** Jacques Masuruku, with Olivier Mwatsimulamo
+- **Coordination:** Martin Musagara and Boaz Bandu Balume
 
-Contact : [contact@ynukalabs.com](mailto:contact@ynukalabs.com)
+Contact: [contact@ynukalabs.com](mailto:contact@ynukalabs.com)
