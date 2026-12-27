@@ -123,7 +123,7 @@ const Footer = () => {
               Ynuka <span className="text-gold">Labs</span>
             </h3>
             <p className="text-ink/60 font-medium text-[0.95rem] leading-relaxed max-w-xs">
-              Building Africa's next future through decentralized technologies, AI, and ecological resilience.
+              {t("footer.tagline")}
             </p>
             <div className="flex items-center gap-2 text-ink/60 text-[0.95rem] font-medium">
               <MapPin className="h-4 w-4" />
@@ -249,9 +249,9 @@ const Footer = () => {
                   ) {
                     toast({ title: t("home.alreadySubscribed"), variant: "destructive" });
                   } else if (error.code === "NETWORK_ERROR" || errorMessage.toLowerCase().includes("failed to fetch")) {
-                    toast({ title: "Impossible de joindre le service newsletter. Vérifiez votre connexion et réessayez.", variant: "destructive" });
+                    toast({ title: t("home.subscribeError"), variant: "destructive" });
                   } else {
-                    toast({ title: errorMessage || "Impossible de vous inscrire à la newsletter.", variant: "destructive" });
+                    toast({ title: errorMessage || t("home.subscribeError"), variant: "destructive" });
                   }
                 } finally {
                   setSubmitting(false);

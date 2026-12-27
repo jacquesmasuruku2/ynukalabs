@@ -81,6 +81,24 @@
     "treesPlanted": "Trees planted"
   },
   "home": {
+    "aboutEyebrow": "About Ynuka Labs",
+    "aboutTitle": "Ynuka Labs imagines a future where technology becomes a true",
+    "aboutTitleHighlight": "driver of change.",
+    "aboutText": "We bring together innovation, Web3, data and creativity to help organisations and communities meet tomorrow's challenges and create new opportunities.",
+    "statYears": "Years of expertise",
+    "statMembers": "Community members",
+    "statEvents": "Events organised",
+    "statProjects": "Projects incubated",
+    "statTrees": "Trees planted",
+    "showcaseTitle": "Solutions for",
+    "showcaseHighlight": "the community",
+    "showcaseText": "Discover our flagship projects, which answer real community needs.",
+    "showcaseOpen": "View project",
+    "showcaseAll": "See all projects",
+    "blogEyebrow": "Research & insights",
+    "blogTitle": "Ideas that",
+    "blogTitleHighlight": "move forward.",
+    "blogAll": "View all publications",
     "subscribeError": "Sign-up did not work. Please try again in a moment.",
     "heroBadge": "Ynuka Labs · Web3 Innovation Hub, Central Africa",
     "heroTitle": "Web3 innovation",
@@ -895,6 +913,7 @@
     "imageAlt": "{{name}} validator profile on {{chain}}"
   },
   "footer": {
+    "tagline": "Building Africa's future through decentralised technologies, AI and ecological resilience.",
     "desc": "Building the Web3 future in Goma, DR Congo. A center for blockchain innovation in Central Africa.",
     "quickLinks": "Quick Links",
     "resources": "Resources",

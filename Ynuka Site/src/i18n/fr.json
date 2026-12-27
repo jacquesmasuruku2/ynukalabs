@@ -81,6 +81,24 @@
     "treesPlanted": "Arbres plantés"
   },
   "home": {
+    "aboutEyebrow": "À propos de Ynuka Labs",
+    "aboutTitle": "Ynuka Labs imagine un avenir où la technologie devient un véritable",
+    "aboutTitleHighlight": "moteur de transformation.",
+    "aboutText": "Nous réunissons innovation, Web3, données et créativité pour aider les organisations et les communautés à relever les défis de demain et à créer de nouvelles opportunités.",
+    "statYears": "Années d'expertise",
+    "statMembers": "Membres de la communauté",
+    "statEvents": "Événements organisés",
+    "statProjects": "Projets incubés",
+    "statTrees": "Arbres plantés",
+    "showcaseTitle": "Des solutions pour",
+    "showcaseHighlight": "la communauté",
+    "showcaseText": "Découvre nos projets phares, qui répondent concrètement aux besoins de la communauté.",
+    "showcaseOpen": "Voir le projet",
+    "showcaseAll": "Découvrir tous les projets",
+    "blogEyebrow": "Articles et analyses",
+    "blogTitle": "Des idées qui",
+    "blogTitleHighlight": "font avancer.",
+    "blogAll": "Voir toutes les publications",
     "subscribeError": "L'inscription n'a pas fonctionné. Réessaie dans un instant.",
     "heroBadge": "Ynuka Labs · Hub d'Innovation Web3, Afrique Centrale",
     "heroTitle": "L'innovation Web3",
@@ -884,6 +902,7 @@
     "imageAlt": "Profil validateur {{name}} sur {{chain}}"
   },
   "footer": {
+    "tagline": "Construire l'avenir de l'Afrique grâce aux technologies décentralisées, à l'IA et à la résilience écologique.",
     "desc": "Construire le futur du Web3 à Goma, RDC. Un centre d'innovation blockchain en Afrique Centrale.",
     "quickLinks": "Liens rapides",
     "resources": "Ressources",

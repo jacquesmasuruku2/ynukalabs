@@ -370,7 +370,7 @@ const Index = () => {
                   </div>
                   <div className="yn-card p-6 flex flex-col items-center justify-center text-center shadow-lg">
                     <span className="text-4xl font-extrabold text-gold mb-1">5+</span>
-                    <span className="text-sm font-medium text-ink/80 uppercase tracking-widest">Années d'Expertise</span>
+                    <span className="text-sm font-medium text-ink/80 uppercase tracking-widest">{t("home.statYears")}</span>
                   </div>
                 </div>
                 {/* Images 2 et 3 (empilées) */}
@@ -396,14 +396,14 @@ const Index = () => {
             {/* Colonne droite : Texte */}
             <BlurFade className="flex flex-col">
               <span className="text-gold text-sm font-bold uppercase tracking-widest mb-4">
-                À propos de Ynuka Labs
+                {t("home.aboutEyebrow")}
               </span>
               <h2 className="font-display text-[clamp(1.8rem,4vw,2.5rem)] leading-tight font-extrabold mb-6">
-                Ynuka Labs imagine un avenir où la technologie devient un véritable{" "}
-                <span className="yn-gradient-text">moteur de transformation.</span>
+                {t("home.aboutTitle")}{" "}
+                <span className="yn-gradient-text">{t("home.aboutTitleHighlight")}</span>
               </h2>
               <p className="text-ink/80 text-lg leading-relaxed mb-8">
-                Nous réunissons innovation, Web3, données et créativité pour aider les organisations et les communautés à relever les défis de demain et à créer de nouvelles opportunités.
+                {t("home.aboutText")}
               </p>
 
               <div>
@@ -413,7 +413,7 @@ const Index = () => {
                   href="/about"
                   className="!bg-[#ffb800] !text-[#0a1128] font-bold shadow-[0_0_20px_-5px_rgba(255,184,0,0.4)] hover:!bg-[#ffb800]/90 transition-all rounded-full px-8 py-3 h-auto"
                 >
-                  En savoir plus
+                  {t("home.learnMore")}
                 </ModernButton>
               </div>
             </BlurFade>
@@ -436,10 +436,10 @@ const Index = () => {
           <i style={{ left: 0, top: "100%" }} />
           <i style={{ left: "100%", top: "100%" }} />
           {[
-            { value: 500, suffix: "+", label: "Membres de la communauté" },
-            { value: 30, suffix: "+", label: "Événements organisés" },
-            { value: 15, suffix: "+", label: "Projets incubés" },
-            { value: 10000, suffix: "+", label: "Arbres plantés" },
+            { value: 500, suffix: "+", label: t("home.statMembers") },
+            { value: 30, suffix: "+", label: t("home.statEvents") },
+            { value: 15, suffix: "+", label: t("home.statProjects") },
+            { value: 10000, suffix: "+", label: t("home.statTrees") },
           ].map((stat) => (
             <div key={stat.label} className="px-3 py-9 text-center md:py-12">
               <HomeStatCounter value={stat.value} suffix={stat.suffix} />
@@ -465,10 +465,10 @@ const Index = () => {
         <Container>
           <BlurFade className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
             <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] leading-tight font-extrabold mb-4 sm:mb-6">
-              Des solutions pour <span className="yn-gradient-text">la communauté</span>
+              {t("home.showcaseTitle")} <span className="yn-gradient-text">{t("home.showcaseHighlight")}</span>
             </h2>
             <p className="text-ink/80 text-base md:text-lg leading-relaxed">
-              Découvrez nos projets phares qui offrent des réponses concrètes aux besoins de la communauté.
+              {t("home.showcaseText")}
             </p>
           </BlurFade>
 
@@ -513,7 +513,7 @@ const Index = () => {
                       to={`/projects/${project.slug}`}
                       className="w-full py-2.5 rounded-xl bg-ink/5 hover:bg-ink/10 border border-ink/10 text-ink text-[0.8rem] font-bold transition-all flex items-center justify-center gap-2 group-hover:bg-[#ffb800] group-hover:text-[#0f2847] group-hover:border-[#ffb800]"
                     >
-                      Voir le projet <ArrowRight className="w-4 h-4" />
+                      {t("home.showcaseOpen")} <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>
@@ -529,7 +529,7 @@ const Index = () => {
               href="/projects"
               className="rounded-full bg-[#ffb800] px-7 py-3 font-bold text-[#0f2847] hover:bg-[#e6a600]"
             >
-              Découvrir tous les projets
+              {t("home.showcaseAll")}
               <ArrowRight className="ml-2 h-4 w-4" />
             </ModernButton>
           </div>
@@ -588,13 +588,13 @@ const Index = () => {
         >
           <div className="mb-10 border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <span className="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">Research & Insights</span>
+              <span className="text-gold font-bold tracking-widest uppercase text-sm mb-4 block">{t("home.blogEyebrow")}</span>
               <h2 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold uppercase tracking-tight text-[#0f2847] dark:text-white leading-[1.1]">
-                Ideas that <br /><span className="yn-gradient-text">Move Forward.</span>
+                {t("home.blogTitle")} <br /><span className="yn-gradient-text">{t("home.blogTitleHighlight")}</span>
               </h2>
             </div>
             <ModernButton href="/blog" variant="outline" className="hidden md:flex rounded-full px-6 py-2 border-slate-300 dark:border-white/20 text-[#0f2847] dark:text-white font-semibold">
-              View all publications <ArrowUpRight className="ml-2 h-4 w-4" />
+              {t("home.blogAll")} <ArrowUpRight className="ml-2 h-4 w-4" />
             </ModernButton>
           </div>
 
