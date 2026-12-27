@@ -578,10 +578,7 @@
     "shareFormNeedFields": "Nom, titre, texte et email sont requis.",
     "shareFormNeedImage": "Ajoute une photo pour ton témoignage.",
     "readMore": "Lire la suite",
-    "readLess": "Réduire",
-    "test1": "Ynuka Labs m'a donné les compétences et le réseau pour lancer ma première DApp. La communauté ici est incroyable !",
-    "test2": "Avant Ynuka Labs, la blockchain semblait impossible à apprendre. Maintenant je construis des smart contracts !",
-    "test3": "Le programme d'incubation m'a aidé à transformer mon idée en un projet financé. Éternellement reconnaissant."
+    "readLess": "Réduire"
   },
   "blockchainJourney": {
     "eyebrow": "COMMUNAUTÉ YNUKA LABS",
@@ -603,18 +600,6 @@
     "step4Text": "Éducateurs, organisations, builders ou partenaires stratégiques : unissons nos forces pour accélérer l’éducation Web3 et développer des solutions locales durables.",
     "step4Action": "Collaborer avec Ynuka Labs",
     "socialMessage": "Bonjour Ynuka Labs, j’aimerais en savoir plus sur la communauté."
-  },
-  "blockchainTestimonials": {
-    "eyebrow": "Témoignages partenaires",
-    "title": "Ce qu’ils disent de nous",
-    "subtitle": "Des collaborations qui donnent de la force à l’écosystème Web3 local.",
-    "previous": "Témoignage précédent",
-    "next": "Témoignage suivant",
-    "partnerLabel": "Partenaire de l’écosystème",
-    "wada": "Un partenaire engagé dans l’adoption de la blockchain et de l’intelligence artificielle en Afrique.",
-    "catalyst": "Une collaboration qui s’inscrit dans une dynamique d’innovation décentralisée et de solutions concrètes.",
-    "ekival": "Un partenariat tourné vers des services numériques accessibles et utiles aux communautés.",
-    "safrochain": "Une vision partagée : construire une infrastructure Web3 ancrée dans les réalités de la région."
   },
   "resources": {
     "title": "Ressources",

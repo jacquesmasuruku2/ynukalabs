@@ -6,7 +6,6 @@ import { EcosystemValidatorsSection } from "@/components/EcosystemValidatorsSect
 import { EcosystemEventsPreview } from "@/components/EcosystemEventsPreview";
 import OpportunitiesSection from "@/components/OpportunitiesSection";
 import { BlockchainCommunityJourney } from "@/components/BlockchainCommunityJourney";
-import { PartnerTestimonialsSection } from "@/components/PartnerTestimonialsSection";
 
 /** Décalage navbar — même logique que la page À propos */
 const NAVBAR_SCROLL_OFFSET = 96;
@@ -60,7 +59,6 @@ const Blockchains = () => {
       <EcosystemEventsPreview showDivider={false} />
       <OpportunitiesSection showHeading />
       <BlockchainCommunityJourney />
-      <PartnerTestimonialsSection />
     </div>
   );
 };
