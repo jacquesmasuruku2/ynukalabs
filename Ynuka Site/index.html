@@ -45,8 +45,10 @@
   <body>
     <div id="root">
       <!-- Instant preloader while JS bundle loads -->
-      <div id="initial-preloader" style="position:fixed;inset:0;background-color:#030712;display:flex;align-items:center;justify-content:center;z-index:99999;">
+      <div id="initial-preloader" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:99999;">
         <style>
+          #initial-preloader { background-color: #030712; }
+          html.light #initial-preloader { background-color: #ffffff; }
           @keyframes init-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
           @keyframes init-pulse { 0%, 100% { transform: scale(0.96); filter: drop-shadow(0 0 10px rgba(56,189,248,0.35)); } 50% { transform: scale(1.04); filter: drop-shadow(0 0 20px rgba(56,189,248,0.65)); } }
         </style>
